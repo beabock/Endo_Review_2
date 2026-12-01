@@ -1,5 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=endo_v6
+#SBATCH --account=gehring
+#SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -9,44 +11,41 @@
 #SBATCH --output=results/logs/v6_%x_%j.out
 #SBATCH --error=results/logs/v6_%x_%j.out
 #
-# BMB 2026-11-05 (Thread B). v6 extraction: serving-throughput benchmark + <=25-paper proof of
-# concept, ONE engine + ONE model per job. NOT submitted yet - Bea has to OK the GPU request
-# first (NPH_v6_poc_plan.md). Local models only; no hosted API anywhere.
+# BMB 2026-11-05 (Thread B), revised 2026-12-01 for the first real PoC run (Bea OK'd arms 0-2).
+# v6 extraction: serving-throughput benchmark + <=25-paper proof of concept, ONE engine + ONE
+# model per job. Local models only; no hosted API anywhere. Run plan: NPH_v6_poc_runplan.md.
 #
-# Choose partition / GPU on the command line (decide from the inventory output), e.g.
-#   --partition=<h200 or a100 partition> --gres=gpu:1
+# Submit FROM the checkout (Slurm writes the log relative to the submit dir, and results/logs must
+# already exist):   cd /scratch/bmb646/Endo_Review_2 && mkdir -p results/logs && sbatch ...
+# Pick the GPU type on the command line, e.g. --gres=gpu:a100:1 (the `gpu` partition also has
+# P100/V100 cards, on which a 32B model would spill onto the CPU).
 #
 # Environment variables (sbatch --export=ALL,KEY=VAL,...):
-#   STEP          bench | poc | both                        (default both)
+#   STEP          bench | poc | both | v5                   (default both; v5 = arm 0 baseline only)
 #   ENGINE        ollama | vllm                             (default ollama)
 #   MODEL         ollama tag (mistral:latest, qwen2.5:32b)  or the vLLM --served-model-name
-#   MODEL_PATH    vllm only: local HF-format model dir (or a hub id if the node has internet)
-#   ARM           label written into every output row       (default = MODEL with : -> _)
+#   MODEL_PATH    vllm only: local HF-format model dir
+#   ARM           label written into every output row and the output dir name
 #   OLLAMA_MODELS ollama store                              (default /scratch/bmb646/ollama_models)
+#   OLLAMA_MODULE module to load                            (default ollama/0.24.0)
 #   NUM_PARALLEL  OLLAMA_NUM_PARALLEL                       (default 8; KV memory = this x NUM_CTX)
 #   NUM_CTX       ollama num_ctx                            (default 16384)
 #   MAX_LEN       vllm --max-model-len                      (default 20480)
-#   VLLM_SETUP    shell snippet that activates the vLLM env (e.g. "source activate vllm")
-#   VLLM_EXTRA_ARGS extra flags for `vllm serve` (quantisation etc.; flags differ by vLLM version)
+#   VLLM_SETUP    shell snippet that activates the vLLM env
+#   VLLM_EXTRA_ARGS extra flags for `vllm serve`
+#   V6_VENV       python venv for the client                (default $HOME/venvs/endo_v6; create it on
+#                 a LOGIN node first - compute nodes may have no internet)
 #   DEV_CSV       default results/manual_validation/dev_set/dev_set_selected.csv
 #   PDF_DIR       default $HOME/dev_pdfs   (staged by copy_dev_pdfs.sh; files are D007b.pdf etc.)
-#   PREFIX        papers from the balanced DEV prefix       (default 25)
-#   CONC          client concurrency for the PoC run        (default 16)
-#   BENCH_CONC    concurrency sweep for the bench           (default 1,4,8,16,32)
-#   RUN_BASELINE_V5=1   also run the existing v5 monsoon_extract.py with the same model (ollama only)
+#   PREFIX        papers from the balanced DEV prefix       (default 25 = poc_prefix_25)
+#   CONC          client concurrency for the PoC run        (default = NUM_PARALLEL; more only queues
+#                 inside Ollama and eats into the per-call timeout)
+#   BENCH_CONC    concurrency sweep for the bench           (default 1,NUM_PARALLEL for ollama)
+#   CALL_TIMEOUT  seconds per model call                    (default 900)
+#   RUN_BASELINE_V5=1   with STEP=poc|both also run the v5 baseline in the same job (old behaviour)
 #   OUT_ROOT      default results/v6_poc
-#
-# Examples (after the inventory tells us what is available):
-#   # arm 1: incumbent 7B on Ollama (v6 staged + v5 baseline for the same model)
-#   sbatch --partition=<p> --export=ALL,ENGINE=ollama,MODEL=mistral:latest,RUN_BASELINE_V5=1 \
-#          scripts/01_data_preproccessing/run_v6_poc.sbatch
-#   # arm 2: qwen2.5:32b (already staged) on Ollama
-#   sbatch --partition=<p> --export=ALL,ENGINE=ollama,MODEL=qwen2.5:32b ...
-#   # arm 3 / engine comparison: same family under vLLM from HF weights
-#   sbatch --partition=<p> --export=ALL,ENGINE=vllm,MODEL=qwen2.5-32b,MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct,VLLM_SETUP="source activate vllm" ...
 
 set -uo pipefail
-trap 'rc=$?; echo "ERROR: line ${LINENO}: ${BASH_COMMAND} (exit ${rc})"; cleanup; exit ${rc}' ERR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
@@ -56,20 +55,25 @@ fi
 cd "$PROJECT_ROOT"; mkdir -p results/logs
 
 STEP="${STEP:-both}"; ENGINE="${ENGINE:-ollama}"
+case "$STEP" in bench|poc|both|v5) ;; *) echo "ERROR: STEP=$STEP (bench|poc|both|v5)"; exit 2;; esac
 MODEL="${MODEL:?set MODEL (ollama tag or vLLM served name)}"
 ARM="${ARM:-${MODEL//[:\/]/_}_${ENGINE}}"
 OUT_ROOT="${OUT_ROOT:-results/v6_poc}"; OUT="$OUT_ROOT/${ARM}_${SLURM_JOB_ID:-manual}"
 DEV_CSV="${DEV_CSV:-results/manual_validation/dev_set/dev_set_selected.csv}"
 PDF_DIR="${PDF_DIR:-$HOME/dev_pdfs}"
-PREFIX="${PREFIX:-25}"; CONC="${CONC:-16}"; BENCH_CONC="${BENCH_CONC:-1,4,8,16,32}"
 NUM_PARALLEL="${NUM_PARALLEL:-8}"; NUM_CTX="${NUM_CTX:-16384}"; MAX_LEN="${MAX_LEN:-20480}"
+PREFIX="${PREFIX:-25}"; CONC="${CONC:-$NUM_PARALLEL}"; CALL_TIMEOUT="${CALL_TIMEOUT:-900}"
+if [ "$ENGINE" = "ollama" ]; then BENCH_CONC="${BENCH_CONC:-1,$NUM_PARALLEL}"; else BENCH_CONC="${BENCH_CONC:-1,4,8,16,32}"; fi
 OLLAMA_MODELS="${OLLAMA_MODELS:-/scratch/bmb646/ollama_models}"
+OLLAMA_MODULE="${OLLAMA_MODULE:-ollama/0.24.0}"
 mkdir -p "$OUT"
 SERVER_PID=""
-cleanup() { [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null && echo "stopped server $SERVER_PID"; return 0; }
+cleanup() { if [ -n "$SERVER_PID" ]; then kill "$SERVER_PID" 2>/dev/null && echo "stopped server $SERVER_PID"; SERVER_PID=""; fi; return 0; }
 trap cleanup EXIT
+die() { echo "ERROR: $*"; exit 1; }
 
-echo "=== v6 job $SLURM_JOB_ID on $(hostname) | step=$STEP engine=$ENGINE model=$MODEL arm=$ARM ==="
+echo "=== v6 job ${SLURM_JOB_ID:-manual} on $(hostname) | step=$STEP engine=$ENGINE model=$MODEL arm=$ARM ==="
+echo "start: $(date -Is)   out: $OUT"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv || true
 echo "compute-node network check (informational; the run itself needs no internet):"
 for u in https://huggingface.co https://registry.ollama.ai https://pypi.org; do
@@ -77,39 +81,68 @@ for u in https://huggingface.co https://registry.ollama.ai https://pypi.org; do
 done
 echo "git: $(git rev-parse --short HEAD 2>/dev/null) dirty=$(git status --porcelain 2>/dev/null | wc -l) files"
 
-[ -f "$DEV_CSV" ] || { echo "ERROR: $DEV_CSV missing - run draw_dev_set.py --stage draw first"; exit 1; }
+[ -f "$DEV_CSV" ] || die "$DEV_CSV missing (git pull?)"
 
-# ---- python client env: whatever python is on PATH + a small venv that also sees its site-packages
-BASE_PY="$(command -v python3 || command -v python)"
-VENV="${V6_VENV:-$PROJECT_ROOT/.venv_v6}"
+# ---- python client env (created on a login node; see NPH_v6_poc_runplan.md step 2)
+VENV="${V6_VENV:-$HOME/venvs/endo_v6}"
 if [ ! -x "$VENV/bin/python" ]; then
-    "$BASE_PY" -m venv --system-site-packages "$VENV" || { echo "ERROR creating venv"; exit 1; }
+    echo "venv $VENV missing - trying to create it here (needs internet on the compute node)"
+    BASE_PY="$(command -v python3 || command -v python)"
+    "$BASE_PY" -m venv --system-site-packages "$VENV" || die "creating venv"
 fi
 PY="$VENV/bin/python"
-"$PY" -m pip install -q requests pandas pymupdf pymupdf4llm rapidfuzz ollama 2>&1 | tail -2 || \
-    echo "WARNING: pip install failed (no internet on compute node?). Create $VENV on a login node first."
-export PYTHONUNBUFFERED=1
+if ! "$PY" -c "import requests, pandas, fitz, pymupdf4llm, rapidfuzz, openpyxl, ollama" 2>/dev/null; then
+    echo "client packages missing - pip install (needs internet on the compute node)"
+    "$PY" -m pip install -q requests pandas pymupdf "pymupdf4llm<1" rapidfuzz openpyxl ollama 2>&1 | tail -2
+    "$PY" -c "import requests, pandas, fitz, pymupdf4llm, rapidfuzz, openpyxl, ollama" \
+        || die "client packages still missing - create $VENV on a login node first"
+fi
+echo "python: $("$PY" -c 'import sys,fitz,pymupdf4llm,rapidfuzz;print(sys.version.split()[0],"pymupdf",fitz.VersionBind,"pymupdf4llm",getattr(pymupdf4llm,"__version__","?"),"rapidfuzz",rapidfuzz.__version__)')"
+export PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+S="$PROJECT_ROOT/scripts/01_data_preproccessing"
+
+# ---- PDFs present? (only the full-text papers inside the prefix are used)
+N_FT_WANT=$("$PY" -c "import pandas as pd;d=pd.read_csv('$DEV_CSV').sort_values('order').head($PREFIX);print((d.doc_type=='full-text').sum())")
+N_FT_HAVE=$("$PY" -c "
+import pandas as pd, pathlib
+d=pd.read_csv('$DEV_CSV').sort_values('order').head($PREFIX); d=d[d.doc_type=='full-text']
+print(sum(pathlib.Path('$PDF_DIR', r + '.pdf').exists() for r in d.row_id))")
+echo "full-text PDFs for the prefix: $N_FT_HAVE of $N_FT_WANT present in $PDF_DIR"
+HAVE_PDFS=0; [ "$N_FT_HAVE" -gt 0 ] && HAVE_PDFS=1
 
 # ---- start the server
 if [ "$ENGINE" = "ollama" ]; then
-    module purge 2>/dev/null || true
-    module load ollama || { echo "ERROR: module load ollama failed"; exit 1; }
+    module load "$OLLAMA_MODULE" 2>/dev/null || module load ollama || die "module load ollama failed"
+    # a free port per job: two jobs (or another user's Ollama) on the same node must not share a server
+    OLLAMA_PORT=$("$PY" -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
     export OLLAMA_MODELS OLLAMA_NUM_PARALLEL="$NUM_PARALLEL" OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=24h
-    export OLLAMA_HOST="127.0.0.1:11434"
-    echo "ollama $(ollama --version 2>&1 | tail -1) | store=$OLLAMA_MODELS | NUM_PARALLEL=$NUM_PARALLEL NUM_CTX=$NUM_CTX"
+    export OLLAMA_HOST="127.0.0.1:$OLLAMA_PORT"
+    BASE_URL="http://127.0.0.1:$OLLAMA_PORT"
+    echo "ollama $(ollama --version 2>&1 | tail -1) | store=$OLLAMA_MODELS | port=$OLLAMA_PORT | NUM_PARALLEL=$NUM_PARALLEL NUM_CTX=$NUM_CTX"
     nohup ollama serve > "$OUT/server.log" 2>&1 & SERVER_PID=$!
-    for i in $(seq 1 60); do curl -s http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
+    for i in $(seq 1 90); do curl -s "$BASE_URL/api/tags" >/dev/null && break; sleep 1; done
+    kill -0 "$SERVER_PID" 2>/dev/null || { tail -20 "$OUT/server.log"; die "ollama serve died"; }
+    curl -s "$BASE_URL/api/tags" >/dev/null || { tail -20 "$OUT/server.log"; die "ollama serve not answering"; }
     ollama list | tee "$OUT/ollama_list.txt"
-    ollama list | grep -q "^${MODEL}" || { echo "ERROR: $MODEL is not in the Ollama store $OLLAMA_MODELS"; exit 1; }
-    BACKEND=ollama; BASE_URL="http://127.0.0.1:11434"
-    "$PY" - <<PY || true
-import requests; r=requests.post("http://127.0.0.1:11434/api/generate", json={"model":"$MODEL","prompt":"hi","stream":False,
- "options":{"num_ctx":$NUM_CTX},"keep_alive":"24h"}, timeout=900); print("warm-up:", r.status_code)
+    grep -q "^${MODEL}[[:space:]]" "$OUT/ollama_list.txt" || die "$MODEL is not in the Ollama store $OLLAMA_MODELS"
+    BACKEND=ollama
+    echo "loading $MODEL (num_ctx=$NUM_CTX x $NUM_PARALLEL slots)..."
+    T_LOAD0=$(date +%s)
+    "$PY" - <<PY || die "warm-up call failed (see $OUT/server.log)"
+import requests; r=requests.post("$BASE_URL/api/generate", json={"model":"$MODEL","prompt":"hi","stream":False,
+ "options":{"num_ctx":$NUM_CTX},"keep_alive":"24h"}, timeout=1200); print("warm-up:", r.status_code); r.raise_for_status()
 PY
+    echo "model load + warm-up: $(( $(date +%s) - T_LOAD0 )) s"
+    ollama ps | tee "$OUT/ollama_ps.txt"
+    nvidia-smi --query-gpu=memory.used,memory.total --format=csv | tee "$OUT/gpu_mem_after_load.txt"
+    if ! grep -q "100% GPU" "$OUT/ollama_ps.txt"; then
+        echo "WARNING: $MODEL is NOT fully on the GPU (see PROCESSOR above). Throughput numbers from this"
+        echo "         job are CPU-offload numbers. Resubmit with a lower NUM_PARALLEL or a bigger GPU."
+    fi
 else
     : "${MODEL_PATH:?set MODEL_PATH for vllm}"
-    [ -n "${VLLM_SETUP:-}" ] && eval "$VLLM_SETUP"
-    command -v vllm >/dev/null || { echo "ERROR: vllm not on PATH (set VLLM_SETUP)"; exit 1; }
+    if [ -n "${VLLM_SETUP:-}" ]; then eval "$VLLM_SETUP"; fi
+    command -v vllm >/dev/null || die "vllm not on PATH (set VLLM_SETUP)"
     echo "vllm $(python -c 'import vllm;print(vllm.__version__)' 2>/dev/null)"
     nohup vllm serve "$MODEL_PATH" --served-model-name "$MODEL" --max-model-len "$MAX_LEN" \
         --gpu-memory-utilization 0.90 --enable-prefix-caching --seed 0 --port 8000 \
@@ -117,50 +150,71 @@ else
     echo "waiting for vLLM (loading weights can take 5-15 min for 32B)..."
     for i in $(seq 1 120); do
         curl -s http://127.0.0.1:8000/health >/dev/null && { echo "vLLM up after ~$((i*10))s"; break; }
-        kill -0 "$SERVER_PID" 2>/dev/null || { echo "ERROR: vllm died"; tail -40 "$OUT/server.log"; exit 1; }
+        kill -0 "$SERVER_PID" 2>/dev/null || { tail -40 "$OUT/server.log"; die "vllm died"; }
         sleep 10
     done
-    curl -s http://127.0.0.1:8000/health >/dev/null || { echo "ERROR: vLLM never became healthy"; tail -40 "$OUT/server.log"; exit 1; }
+    curl -s http://127.0.0.1:8000/health >/dev/null || { tail -40 "$OUT/server.log"; die "vLLM never became healthy"; }
     BACKEND=openai; BASE_URL="http://127.0.0.1:8000/v1"
 fi
 
 COMMON=(--backend "$BACKEND" --base-url "$BASE_URL" --model "$MODEL" --num-ctx "$NUM_CTX")
-S="$PROJECT_ROOT/scripts/01_data_preproccessing"
+RC=0
 
 # ---- STEP bench: serving throughput (no PDFs needed)
 if [ "$STEP" = "bench" ] || [ "$STEP" = "both" ]; then
-    echo "=== bench ==="
-    "$PY" "$S/v6_bench.py" --input "$DEV_CSV" "${COMMON[@]}" --concurrency "$BENCH_CONC" --out-dir "$OUT/bench"
+    echo "=== bench (concurrency $BENCH_CONC) $(date -Is) ==="
+    "$PY" "$S/v6_bench.py" --input "$DEV_CSV" "${COMMON[@]}" --concurrency "$BENCH_CONC" \
+        --out-dir "$OUT/bench" || { echo "WARNING: bench exited non-zero"; RC=1; }
 fi
 
-# ---- STEP poc: staged v6 on the balanced DEV prefix (abstract mode: all PREFIX papers; fulltext: those with PDFs)
+# ---- STEP poc: staged v6 on the balanced DEV prefix (abstract mode: all PREFIX papers; full text: those with PDFs)
 if [ "$STEP" = "poc" ] || [ "$STEP" = "both" ]; then
-    echo "=== v6 staged, abstract mode ==="
-    "$PY" "$S/extract_v6_poc.py" --mode abstract --input "$DEV_CSV" --prefix "$PREFIX" \
-        "${COMMON[@]}" --concurrency "$CONC" --arm "$ARM" --reverify --out-dir "$OUT/v6_abstract"
-    if [ -d "$PDF_DIR" ]; then
-        echo "=== v6 staged, full-text mode ==="
-        "$PY" "$S/extract_v6_poc.py" --mode fulltext --input "$DEV_CSV" --pdf-dir "$PDF_DIR" --prefix "$PREFIX" \
-            "${COMMON[@]}" --concurrency "$CONC" --arm "$ARM" --reverify --out-dir "$OUT/v6_fulltext"
+    V6=(--input "$DEV_CSV" --prefix "$PREFIX" "${COMMON[@]}" --concurrency "$CONC" --timeout "$CALL_TIMEOUT"
+        --arm "$ARM" --reverify)
+    echo "=== v6 staged, abstract mode $(date -Is) ==="
+    "$PY" "$S/extract_v6_poc.py" --mode abstract "${V6[@]}" --out-dir "$OUT/v6_abstract" \
+        || { echo "WARNING: v6 abstract run exited non-zero"; RC=1; }
+    if [ "$HAVE_PDFS" = "1" ]; then
+        echo "=== v6 staged, full-text mode $(date -Is) ==="
+        "$PY" "$S/extract_v6_poc.py" --mode fulltext --pdf-dir "$PDF_DIR" "${V6[@]}" --out-dir "$OUT/v6_fulltext" \
+            || { echo "WARNING: v6 full-text run exited non-zero"; RC=1; }
     else
-        echo "WARNING: PDF_DIR=$PDF_DIR missing - skipped full-text (run results/manual_validation/dev_set/copy_dev_pdfs.sh)"
+        echo "WARNING: no PDFs in $PDF_DIR - skipped full text (run results/manual_validation/dev_set/copy_dev_pdfs.sh)"
     fi
-    if [ "${RUN_BASELINE_V5:-0}" = "1" ] && [ "$ENGINE" = "ollama" ]; then
-        echo "=== v5 baseline (existing monsoon_extract.py, same model) ==="
-        "$PY" - <<PY
+fi
+
+# ---- arm 0: the existing v5 monsoon_extract.py, unchanged, same model (sequential, one call per chunk)
+if [ "$ENGINE" = "ollama" ] && { [ "$STEP" = "v5" ] || [ "${RUN_BASELINE_V5:-0}" = "1" ]; }; then
+    echo "=== v5 baseline (monsoon_extract.py, same model) $(date -Is) ==="
+    "$PY" - <<PY || die "could not write the v5 inputs"
 import pandas as pd
 d = pd.read_csv("$DEV_CSV").sort_values("order").head($PREFIX)
 ft = d[d.doc_type == "full-text"]
 pd.DataFrame({"doi": ft.paper_id, "filename": ft.row_id + ".pdf", "status": "downloaded"}).to_csv("$OUT/dev_manifest.csv", index=False)
 d[["paper_id", "abstract"]].to_csv("$OUT/dev_abstracts.csv", index=False)
 PY
-        "$PY" "$S/monsoon_extract.py" --mode abstract --input "$OUT/dev_abstracts.csv" --model "$MODEL" \
-            --out "$OUT/v5_abstract.csv" --num-ctx "$NUM_CTX"
-        [ -d "$PDF_DIR" ] && "$PY" "$S/monsoon_extract.py" --mode fulltext --manifest "$OUT/dev_manifest.csv" \
-            --pdf-dir "$PDF_DIR" --model "$MODEL" --out "$OUT/v5_fulltext.csv" --num-ctx "$NUM_CTX" --no-ocr
+    T0=$(date +%s)
+    "$PY" "$S/monsoon_extract.py" --mode abstract --input "$OUT/dev_abstracts.csv" --model "$MODEL" \
+        --out "$OUT/v5_abstract.csv" --num-ctx "$NUM_CTX" || { echo "WARNING: v5 abstract exited non-zero"; RC=1; }
+    T1=$(date +%s); T2=$T1
+    if [ "$HAVE_PDFS" = "1" ]; then
+        "$PY" "$S/monsoon_extract.py" --mode fulltext --manifest "$OUT/dev_manifest.csv" --pdf-dir "$PDF_DIR" \
+            --model "$MODEL" --out "$OUT/v5_fulltext.csv" --num-ctx "$NUM_CTX" --no-ocr \
+            || { echo "WARNING: v5 full-text exited non-zero"; RC=1; }
+        T2=$(date +%s)
     fi
+    printf '{"abstract_seconds": %s, "fulltext_seconds": %s, "n_abstract": %s, "n_fulltext": %s, "num_ctx": %s}\n' \
+        $((T1 - T0)) $((T2 - T1)) "$PREFIX" "$N_FT_HAVE" "$NUM_CTX" > "$OUT/v5_timing.json"
+    cat "$OUT/v5_timing.json"
 fi
 
-echo "=== summary ==="
-for f in "$OUT"/bench/bench.md "$OUT"/v6_*/run_stats.json; do [ -f "$f" ] && { echo "--- $f"; cat "$f"; }; done
-echo "Outputs in: $OUT   (paste bench.md and the run_stats.json files back)"
+echo "=== server log checks ==="
+echo "  lines mentioning truncation: $(grep -ci 'truncat' "$OUT/server.log" 2>/dev/null || true)"
+echo "  lines mentioning out of memory / CUDA error: $(grep -ciE 'out of memory|cuda error|oom' "$OUT/server.log" 2>/dev/null || true)"
+nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader 2>/dev/null | sed 's/^/  GPU memory at end: /' || true
+
+echo "=== summary $(date -Is) ==="
+"$PY" "$S/v6_poc_summary.py" "$OUT" --out "$OUT/summary.md" || echo "WARNING: summary script failed"
+echo "Outputs in: $OUT"
+echo "Paste back: the whole of $OUT/summary.md (and this log if anything says ERROR/WARNING)."
+exit $RC

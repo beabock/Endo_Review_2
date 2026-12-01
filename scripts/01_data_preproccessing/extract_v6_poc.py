@@ -258,6 +258,30 @@ def quote_supported(quote: str, source_norm: str) -> str:
     return "none"
 
 
+def best_match(quote: str, source_norm: str) -> dict | None:
+    """For an UNSUPPORTED quote: the closest stretch of the source text and its similarity, so a
+    reader can tell a hallucination (low score, unrelated text) from a PDF-text mismatch (high score,
+    e.g. ligature / hyphen / table-cell differences) without re-opening the PDF."""
+    q = norm_text(quote)
+    if not q or not source_norm:
+        return None
+    try:
+        from rapidfuzz import fuzz
+        al = fuzz.partial_ratio_alignment(q, source_norm)
+        return {"score": round(float(al.score), 1),
+                "source_snippet": source_norm[al.dest_start:al.dest_end][:300]}
+    except Exception:                               # noqa: BLE001
+        return None
+
+
+def load_forbidden_ids(path: Path | None) -> set[str]:
+    """paper_ids of the locked 230-paper TEST set (read-only; never written)."""
+    if not path or not Path(path).exists():
+        return set()
+    t = pd.read_csv(path, usecols=lambda c: c in ("paper_id", "doi_n"), dtype=str)
+    return {v.strip().lower() for c in t.columns for v in t[c].dropna()}
+
+
 STRAIN_CODE = re.compile(r"\b(?:[A-Z]{2,6}[- ]?\d[\w.\-]*|\d+[A-Z]+[\w\-]*|CBS\s*\d+[\d.]*|ATCC\s*\d+)\b")
 
 
@@ -411,6 +435,10 @@ class LLM:
                                  "prompt_chars": len(prompt)}
         obj, raw, status = None, "", "ok"
         for attempt in (1, 2):
+            # attempt 1: temperature 0, fixed seed. A retry with identical settings would just
+            # reproduce a deterministic failure (e.g. a whitespace loop up to max_tokens), so the
+            # retry perturbs the sampler: temperature 0.3, seed + 1. "unrecoverable" = both failed.
+            temp, seed = (0, self.seed) if attempt == 1 else (0.3, self.seed + 1)
             try:
                 if self.backend == "mock":
                     obj = mock_fn(prompt) if mock_fn else {}
@@ -418,7 +446,7 @@ class LLM:
                     meta.update(prompt_tokens=len(prompt) // 4, completion_tokens=len(raw) // 4)
                 elif self.backend == "openai":
                     r = requests.post(self.base + "/chat/completions", timeout=self.timeout, json={
-                        "model": self.model, "temperature": 0, "seed": self.seed,
+                        "model": self.model, "temperature": temp, "seed": seed,
                         "max_tokens": self.max_tokens,
                         "messages": [{"role": "user", "content": prompt}],
                         "response_format": {"type": "json_schema", "json_schema": {
@@ -435,7 +463,7 @@ class LLM:
                     r = requests.post(self.base + "/api/chat", timeout=self.timeout, json={
                         "model": self.model, "stream": False, "format": schema,
                         "messages": [{"role": "user", "content": prompt}],
-                        "options": {"temperature": 0, "seed": self.seed, "num_ctx": self.num_ctx,
+                        "options": {"temperature": temp, "seed": seed, "num_ctx": self.num_ctx,
                                     "num_predict": self.max_tokens}})
                     r.raise_for_status()
                     j = r.json()
@@ -452,6 +480,10 @@ class LLM:
                 status, obj = "timeout", None
             except Exception as e:                                      # noqa: BLE001
                 status, obj = f"error:{type(e).__name__}", None
+            meta.setdefault("first_status", status)   # failure status of attempt 1 (kept through the retry)
+            meta.setdefault("first_finish", meta.get("finish"))
+            meta.setdefault("first_response", raw[:4000])
+        meta.setdefault("first_status", status)       # attempt 1 succeeded
         meta.update(status=status, seconds=round(time.time() - t0, 2))
         with self.lock:
             self.log.append({**meta, "response": raw[:20000]})
@@ -565,6 +597,9 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
         v = free[lab] if lab in free else card.get(lab)
         needs = bool(v) and str(v).strip().lower() not in ABSENCE_LABELS | {"not stated", "[]"}
         qs[lab] = {"needs_quote": needs, "support": quote_supported(card.get(k, ""), s1_norm)}
+        if needs and qs[lab]["support"] == "none":
+            qs[lab]["quote"] = str(card.get(k, ""))[:300]
+            qs[lab]["best"] = best_match(card.get(k, ""), s1_norm)
     rec["card_quote_checks"] = qs
 
     # ---- stage 2 (per chunk), union + dedup
@@ -585,11 +620,13 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
             sup = quote_supported(e.get("evidence_quote", ""), ch_norm)
             key = (fk, hk)
             cur = ents.setdefault(key, {**e, "tissue": set(), "n_chunks": 0, "quote_support": sup,
-                                        "key": key})
+                                        "key": key,
+                                        "quote_best": best_match(e.get("evidence_quote", ""), ch_norm)
+                                        if sup == "none" else None})
             cur["tissue"] |= set(e.get("tissue") or [])
             cur["n_chunks"] += 1
             if cur["quote_support"] == "none" and sup != "none":
-                cur.update(evidence_quote=e.get("evidence_quote", ""), quote_support=sup)
+                cur.update(evidence_quote=e.get("evidence_quote", ""), quote_support=sup, quote_best=None)
     # a fungus listed with a host AND with "not stated" -> drop the host-less duplicate
     byf = {}
     for (fk, hk) in ents:
@@ -646,6 +683,8 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
             need = v is not None and str(v) not in ("unclear", "not_reported", "no_symptoms_not_tested") \
                 and not (lab == "lifestyle" and v == "endophyte" and not q)
             chk[lab] = {"label": v, "needs_quote": need, "support": quote_supported(q, ev_norm)}
+            if need and chk[lab]["support"] == "none":
+                chk[lab]["best"] = best_match(q, ev_norm)
         flags = []
         for lab, c in chk.items():
             if c["needs_quote"] and c["support"] == "none":
@@ -773,6 +812,8 @@ def server_info(llm: LLM) -> dict:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):          # LANG=C on a compute node must not crash a print
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["abstract", "fulltext"], required=True)
     ap.add_argument("--input", type=Path, required=True, help="dev_set_selected.csv (paper_id,row_id,title,abstract,pdf_filename,...)")
@@ -794,6 +835,9 @@ def main() -> int:
                     help="accept a stage-3 quote found anywhere in the paper, not only in the shown evidence")
     ap.add_argument("--genus-list", type=Path, default=None, help="text file, one fungal genus per line (recall audit)")
     ap.add_argument("--arm", default="staged")
+    ap.add_argument("--forbid-ids", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "results/manual_validation/groundtruth/sample_selected.csv",
+                    help="locked TEST-set sample (read only): abort if any input paper is in it")
     ap.add_argument("--out-dir", type=Path, required=True)
     a = ap.parse_args()
     if a.backend != "mock" and requests is None:
@@ -802,11 +846,16 @@ def main() -> int:
     a.out_dir.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(a.input, low_memory=False).sort_values("order")
+    df = df.head(a.prefix)                 # the balanced prefix FIRST (poc_prefix_25), then filter
     if a.only_doc_type:
         df = df[df["doc_type"] == a.only_doc_type]
     if a.mode == "fulltext":
         df = df[df["doc_type"] == "full-text"]
-    df = df.head(a.prefix)
+    forbidden = load_forbidden_ids(a.forbid_ids)
+    clash = sorted(set(df["paper_id"].astype(str).str.strip().str.lower()) & forbidden)
+    if clash:
+        sys.exit(f"ERROR: {len(clash)} input paper(s) are in the locked TEST set ({a.forbid_ids}): {clash[:5]}")
+    print(f"TEST-set guard: {len(forbidden)} locked ids loaded from {a.forbid_ids}; overlap 0")
     genera = set(Path(a.genus_list).read_text().split()) if a.genus_list else None
 
     llm = LLM(a.backend, a.base_url, a.model, a.seed, a.num_ctx, a.timeout, a.max_tokens)
@@ -874,8 +923,21 @@ def main() -> int:
                        "prompt_tokens": int(g.get("prompt_tokens", pd.Series(dtype=float)).fillna(0).sum()),
                        "completion_tokens": int(g.get("completion_tokens", pd.Series(dtype=float)).fillna(0).sum()),
                        "mean_seconds": round(float(g["seconds"].mean()), 2),
-                       "truncated_finish": int((g.get("finish", pd.Series(dtype=str)) == "length").sum())}
+                       "truncated_finish": int((g.get("finish", pd.Series(dtype=str)) == "length").sum()),
+                       "first_attempt_truncated": int((g.get("first_finish", pd.Series(dtype=str)) == "length").sum()),
+                       "first_attempt_failed": int((~g.get("first_status", g["status"]).fillna("ok").astype(str)
+                                                    .str.startswith("ok")).sum())}
         stats["per_stage"] = per
+        first = L.get("first_status", L["status"]).fillna(L["status"])
+        stats["calls_failed_first_attempt"] = int((~first.astype(str).str.startswith("ok")).sum())
+        stats["calls_unrecoverable"] = int((~L["status"].str.startswith("ok")).sum())
+        stats["unrecoverable_rate"] = round(stats["calls_unrecoverable"] / len(L), 4)
+        stats["status_counts"] = {k: int(v) for k, v in L["status"].value_counts().items()}
+        if a.backend == "ollama" and "prompt_tokens" in L:
+            # Ollama silently drops the start of a prompt longer than num_ctx; a prompt_eval_count at
+            # (nearly) num_ctx means the model did not see the whole text.
+            stats["input_truncation_suspects"] = int((L["prompt_tokens"].fillna(0) >= 0.97 * a.num_ctx).sum())
+            stats["max_prompt_tokens"] = int(L["prompt_tokens"].fillna(0).max())
         pt = sum(v["prompt_tokens"] for v in per.values())
         ct = sum(v["completion_tokens"] for v in per.values())
         stats.update(prompt_tokens=pt, completion_tokens=ct,
@@ -889,8 +951,19 @@ def main() -> int:
             pos = s[s != "empty"]
             stats[f"{lab}_quote_support_rate_among_nonempty"] = (
                 round(float(pos.isin(["exact", "fuzzy"]).mean()), 3) if len(pos) else None)
+        s = rows["entity_quote_support"].dropna() if "entity_quote_support" in rows else pd.Series(dtype=str)
+        stats["entity_quote_support_counts"] = {k: int(v) for k, v in s.value_counts().items()}
+        stats["entity_quote_support_rate"] = round(float(s.isin(["exact", "fuzzy"]).mean()), 3) if len(s) else None
         stats["pairs_flagged"] = int((rows["verification_flags"].fillna("") != "").sum())
         stats["pairs_total"] = int(rows["fungus"].notna().sum())
+    # paper-card quotes (stage 1): among labels that NEED a quote, how many are verbatim in the text
+    recs = [json.loads(l) for l in papers_path.read_text(encoding="utf8").splitlines() if l.strip()]
+    cq = [c["support"] for r in recs if r.get("ok") for c in (r.get("card_quote_checks") or {}).values()
+          if c.get("needs_quote")]
+    stats["card_quote_support_counts"] = dict(Counter(cq))
+    stats["card_quote_support_rate"] = round(sum(x in ("exact", "fuzzy") for x in cq) / len(cq), 3) if cq else None
+    stats["papers_ok"] = sum(bool(r.get("ok")) for r in recs)
+    stats["papers_failed"] = {r["paper_id"]: r.get("note") for r in recs if not r.get("ok")}
     (a.out_dir / "run_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf8")
     print(json.dumps(stats, indent=2))
     return 0

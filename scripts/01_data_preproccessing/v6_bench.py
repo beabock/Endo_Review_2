@@ -67,6 +67,8 @@ def run_level(llm: X.LLM, prompts: list[str], conc: int) -> dict:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):          # LANG=C on a compute node must not crash a print
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, required=True, help="dev_set_selected.csv (needs an abstract column)")
     ap.add_argument("--backend", choices=["openai", "ollama", "mock"], required=True)

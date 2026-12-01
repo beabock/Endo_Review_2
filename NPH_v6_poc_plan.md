@@ -1,4 +1,9 @@
-# v6 proof of concept — plan (≤25 papers, 2–3 models). **Nothing submitted; waiting for Bea's OK.**
+# v6 proof of concept — plan (≤25 papers, 2–3 models).
+
+> **2026-12-01:** Bea OK'd the GPU jobs for **arms 0–2** (arm 3/vLLM out of scope — vLLM is not installed;
+> see `NPH_v6_vllm_proposal.md`). The copy-paste run plan is **`NPH_v6_poc_runplan.md`**; it supersedes the
+> commands in §2 and §4 below. The Monsoon checkout is `/scratch/bmb646/Endo_Review_2` (not `~/endo_review`).
+> The DEV draw is already done and committed (seed 20261105) — do **not** re-run `--stage draw`.
 
 2026-11-05, Thread B. Companion to `NPH_extraction_v6_design.md`.
 
@@ -24,7 +29,7 @@ Prerequisite (CPU, no GPU, minutes): run the DEV draw on Monsoon so table-heavin
 the PDFs are staged:
 
 ```bash
-cd ~/endo_review
+cd /scratch/bmb646/Endo_Review_2
 python scripts/04_analyses/draw_dev_set.py --stage draw \
     --pdf-manifest /scratch/bmb646/full_corpus/pdf_manifest.csv --pdf-dir /scratch/bmb646/full_corpus
 bash results/manual_validation/dev_set/copy_dev_pdfs.sh        # -> ~/dev_pdfs/D002b.pdf ...

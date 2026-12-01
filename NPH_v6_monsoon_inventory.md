@@ -9,13 +9,13 @@ Make sure the repo on Monsoon has the new script (the files are in the working t
 copy them or `git pull` once Thread A's branch is pushed):
 
 ```bash
-scp scripts/utils/monsoon_inventory_v6.sh <monsoon>:~/endo_review/scripts/utils/
+cd /scratch/bmb646/Endo_Review_2 && git pull     # (the checkout is NOT ~/endo_review)
 ```
 
 On Monsoon:
 
 ```bash
-bash ~/endo_review/scripts/utils/monsoon_inventory_v6.sh
+bash /scratch/bmb646/Endo_Review_2/scripts/utils/monsoon_inventory_v6.sh
 ```
 
 It prints to the screen and saves `~/v6_inventory_<date>_<time>.txt`. **Paste that file back to
@@ -82,3 +82,15 @@ Output lands in `results/v6_poc/<arm>_<jobid>/bench/bench.md` (paste it back).
 
 I will write the exact download commands (repo ids, `--local-dir`, revision pinning so the manifest
 records the commit) once I see the inventory.
+
+## Inventory result (Bea ran it 2026-11-05 13:13, host `wind`)
+
+* **GPUs** (partition `gpu` or `core`, account `gehring`, QOS incl. `gpu`/`normal`/`debug`, max 14 days): A100 ×7 (nodes with 3 and 4), **H200 ×5** (1 + 2 + 2 nodes), V100 ×4, P100 ×4, RTX6000 ×2. A100 memory (40 vs 80 GB) not shown — needs `nvidia-smi` on a compute node.
+* **Ollama** module `ollama/0.24.0` (the Phase 0 notes said 0.20.5 — the manifest records whichever loads). **Two separate stores** (Ollama sees one at a time → separate jobs, `OLLAMA_MODELS=...`):
+  * `/scratch/bmb646/ollama_models`: `mistral:latest` (7.2B Q4_K_M), `qwen2.5:32b` (32.8B Q4_K_M)
+  * `/common/contrib/ollama_models/2025-12` (shared, read-only): `gpt-oss:20b` (`gpt-oss:latest`, 20.9B MXFP4, 13.8 GB), `gpt-oss:120b` (116.8B MXFP4, 65 GB), `llama4:latest` (108.6B Q4_K_M, 67 GB)
+* **HF weights**: a shared `/common/contrib/huggingface_models/` exists (the search only showed deepseek-prover-v2-671b; top-level listing still needed). No HF cache of ours.
+* **vLLM**: not installed. `module apptainer/1.4.5` exists (not loaded by default); `/common/contrib/containers` has no vLLM image in the first 20 entries (listing was truncated). `cuda/12.8.1` and `cuda/13.0.2` modules. Base python 3.10 with PyMuPDF, pandas, numpy, requests, shapely, pyproj; **missing**: `openpyxl` (the DEV draw needs it), `pymupdf4llm`, `rapidfuzz`, `geopandas`; torch there is 1.11+cu113 (too old for vLLM). `gnfinder`: none.
+* **Network from the login node**: Hugging Face, Ollama registry, PyPI, GitHub, nvcr.io all 200; Docker Hub 401 (reachable; that is its normal auth challenge). So downloads and a `pip install vllm` env are possible on Monsoon.
+* **Disk**: scratch 269 TB free, home 985 GB free. `ls /scratch/bmb646/full_corpus` and `du` timed out at 40 s (slow filesystem listing, not missing: `pdf_manifest.csv` there has 19,586 rows); use `find ... -newer`/stat on named files, not `ls` of the whole folder.
+* `~/endo_review` does not exist; the checkout is `/scratch/bmb646/Endo_Review_2`.
