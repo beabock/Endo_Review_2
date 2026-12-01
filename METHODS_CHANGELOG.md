@@ -10,6 +10,51 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-01 — Kappa block, two raters (BMB x IRM): agreement, pair-matcher fix, proposed reconciliation
+`scripts/04_analyses/two_rater_agreement.py` (new 2026-12-01; matcher rewritten same day). Outputs in
+`results/manual_validation/groundtruth/metrics/two_rater_BMB_IRM/` (gitignored): `agreement.csv`,
+`reconciliation_BMB_IRM.xlsx`, `reconciliation_BMB_IRM_PROPOSED.xlsx`; first run kept in `_run1_raw_matcher/`.
+
+**Why.** Referee 2/3 (validity of the human ground truth). `score_groundtruth.py` needs >=3 raters for
+interaction fields; this gives two-rater agreement (strict vs grouped AC1, Cohen's kappa, bootstrap CI) while
+the other raters finish. Jack's kappa block is still outstanding; Nancy and Kitty may not be needed if
+BMB x IRM agreement is good enough (Bea, 2026-12-01).
+
+**Matcher fix.** Pairs were matched on the raw first word of the fungus and host names, so "corn"/"maize",
+"rice"/"Oryza sativa", "KLAR 5 (Hypocreales)"/"Hypocreales", "Taiwanese Ilex ..."/"Ilex ..." counted as different
+pairs. Now: one-to-one matching per paper x reading stage on a normalised genus-level word (`pair_name_key`:
+code-before-bracketed-name, leading descriptors, common crop names -> genus) with a similarity fallback for
+typos. Pair overlap 0.30 -> 0.38 (all rows) and **0.56 on rows where both raters counted <= 5 pairs**
+(reported separately: above 5 pairs, which 5 get a block is a free choice). Matched interactions 23 -> 33;
+tissue AC1 0.60 -> 0.72, lifestyle 0.72 -> 0.77, effect 0.91 -> 0.93, evidence_basis 0.60 -> 0.56.
+Paper-level fields unchanged. Every remaining unmatched pair on the <= 5 rows is a group word ("AM fungi",
+"dark septate endophytes", "endophyte") entered as a fungus, which the guide already excludes.
+
+**Reconciliation (proposed, not final).** All 165 disagreements answered against the guide and the PDFs:
+87 settled by an existing guide rule, 73 by the paper text, 5 still open (K017 primary aim, K017b
+tissue/effect, K012b pair count; recommended answers filled in). Most disagreement is rule
+application (isolate counts entered as Q9, group words and bacteria listed as fungi, blocks with fungus
+"not stated", the country-adjective/region rules, the gate rule for chemistry/genome papers on an endophyte),
+not rubric ambiguity. Bea's rulings: K010 is complete (fungi originally isolated from living tissue, only
+grown on autoclaved maize later); K020b is complete for both raters. Q9 stays "named fungi only".
+
+**Country and host records (Bea, same day; spec `docs/geography_and_host_records_spec.md`).** An
+inferred-country rule (Washington -> USA) was considered and dropped for the human ground truth: Q6a stays
+text-named (guide unchanged, so Jack's answers stay comparable), and the country used in analyses is
+`country_resolved`, from coordinates or an offline, versioned gazetteer lookup of the verbatim
+`location_text`, with a `country_resolution` flag and a named-only sensitivity check. Unnamed endophytes
+(K011a: seven fungi, none named) become host-level records (`endophytes_found`, `n_fungi_reported`),
+not Q9 pairs; explicit negatives ("no fungi were isolated") become `none_found` records, which the ubiquity
+question needs and nothing captured before. Ground truth for both is coded post hoc from the summary column.
+Schema additions sent to Thread B.
+
+**Still to do.** Bea/Ian sign off the PROPOSED sheet; build the gazetteer step and validate it on the
+reconciled TEST set; post-hoc coding of host/absence records; guide gaps found (oomycetes such as Pythium; seed provenance for lab-grown seedlings; "closest to X" phylotype
+example); port `pair_name_key` into `score_groundtruth.py` so the LLM is matched the same way; never re-score
+these papers with the reconciled answers.
+
+---
+
 ## 2026-11-05 — Extraction v6: staged design, DEV/TEST protocol, DEV-set drawing script, Monsoon PoC tooling (design only; nothing run on Monsoon)
 `scripts/04_analyses/draw_dev_set.py` (new), `scripts/01_data_preproccessing/extract_v6_poc.py` (new,
 mock-tested only), `scripts/01_data_preproccessing/v6_bench.py` (new),

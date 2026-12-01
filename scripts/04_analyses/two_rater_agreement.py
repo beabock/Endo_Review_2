@@ -9,7 +9,10 @@
 # "no" vs "unclear"). A yes/no flip is never merged - that is the disagreement that matters.
 # Metrics per field: % agreement, Cohen's kappa, Gwet's AC1 (primary, as in score_groundtruth.py)
 # with a bootstrap 95% CI on AC1. Papers are the unit for paper-level fields; for interaction
-# fields the unit is a fungus-genus x host-genus pair that BOTH raters listed.
+# fields the unit is a fungus x host pair that BOTH raters listed, matched one-to-one on genus-level
+# names after normalisation (pair_name_key: codes, prefixes and common crop names handled; near-identical
+# spellings matched). Pair overlap is also reported for rows where both raters counted <= 5 pairs,
+# since above 5 the choice of which pairs get a block is free.
 #
 # Typed-in (non-dropdown) answers are first mapped to the nearest dropdown token (RECODE, logged
 # to recode_log.csv); --no-recode scores them as-is.
@@ -30,8 +33,10 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import warnings
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -97,6 +102,94 @@ RECODE_LOG: list[dict] = []
 
 def grp(field: str, tok: str) -> str:
     return GROUPS.get(field, {}).get(tok, tok)
+
+
+# ------------------------------------------------------------------ pair matching
+# Two raters often write the same pair differently ("corn" / "maize", "KLAR 5 (Hypocreales)" /
+# "Hypocreales", "Taiwanese Ilex formosana" / "Ilex formosana"). Matching on the raw first word
+# (score_groundtruth.genus) counts those as two different pairs. pair_name_key() reduces each name to
+# one comparable genus-level word; names that still differ by a typo are matched by similarity.
+# Edit the maps here, nowhere else.
+COMMON_TO_GENUS = {
+    "corn": "zea", "maize": "zea", "rice": "oryza", "mango": "mangifera", "wheat": "triticum",
+    "barley": "hordeum", "oat": "avena", "oats": "avena", "sorghum": "sorghum", "soybean": "glycine",
+    "soy": "glycine", "tomato": "solanum", "potato": "solanum", "grapevine": "vitis", "grape": "vitis",
+    "tea": "camellia", "coffee": "coffea", "cacao": "theobroma", "cocoa": "theobroma",
+    "banana": "musa", "sugarcane": "saccharum", "cotton": "gossypium", "citrus": "citrus",
+    "pine": "pinus", "oak": "quercus", "spruce": "picea", "bermuda": "cynodon",
+}
+# words that can precede the name but are not part of it
+NAME_PREFIX_STOP = {"taiwanese", "chinese", "indian", "brazilian", "japanese", "korean", "thai",
+                    "the", "a", "an", "wild", "cultivated", "endophytic", "fungus", "fungal", "isolate",
+                    "strain", "powdery", "mildew", "red", "green", "brown", "marine", "and", "or"}
+SIMILAR = 0.85          # difflib ratio at which two genus words count as the same (typos, -a/-ae)
+
+
+def pair_name_key(name) -> str:
+    """One genus-level word for a fungus or host name, for matching the two raters' pairs."""
+    if _blank_name(name):
+        return ""
+    s = str(name).strip()
+    # "powdery mildew fungus, Oidium mangiferae" -> last comma part that looks like a Latin name
+    parts = [p.strip() for p in s.split(",") if p.strip()]
+    latin = [p for p in parts if re.match(r"^[A-Z][a-z]+", p)]
+    if len(parts) > 1 and latin:
+        s = latin[-1]
+    # "KLAR 5 (Hypocreales)": code before a parenthesised name -> the name in brackets
+    m = re.match(r"^\s*([^()]*)\(([^()]*)\)", s)
+    if m and (re.search(r"\d", m.group(1)) or m.group(1).strip().isupper()) and re.search(r"[A-Za-z]{3}", m.group(2)):
+        s = m.group(2)
+    s = re.sub(r"\([^()]*\)", " ", s)                       # drop other bracketed bits (codes, families)
+    words = [w for w in re.sub(r"[^a-z ]", " ", s.lower()).split() if w]
+    while words and words[0] in NAME_PREFIX_STOP:
+        words = words[1:]
+    if not words:
+        return S.norm(name)
+    joined = " ".join(words)
+    for common, g in COMMON_TO_GENUS.items():
+        if joined == common or joined.startswith(common + " "):
+            return g
+    return words[0]
+
+
+def _blank_name(x) -> bool:
+    return x is None or (isinstance(x, float) and np.isnan(x)) or str(x).strip() in ("", "nan", "None")
+
+
+def _same(a: str, b: str) -> bool:
+    return a == b or (len(a) > 4 and len(b) > 4 and SequenceMatcher(None, a, b).ratio() >= SIMILAR)
+
+
+def match_pairs(ia: pd.DataFrame, ib: pd.DataFrame, rows: set[str]):
+    """Greedy one-to-one matching of the two raters' pairs within each paper x reading stage.
+    -> (matched [(row_a, row_b)], only_a [row], only_b [row])"""
+    def grouped(df):
+        d: dict = {}
+        for _, r in df.iterrows():
+            if r["row_id"] in rows:
+                r = r.copy()
+                r["fk"], r["hk"] = pair_name_key(r["fungus"]), pair_name_key(r["host"])
+                d.setdefault((r["paper_id"], r["reading_stage"]), []).append(r)
+        return d
+    ga, gb = grouped(ia), grouped(ib)
+    matched, only_a, only_b = [], [], []
+    for key in sorted(set(ga) | set(gb), key=str):
+        la, lb = list(ga.get(key, [])), list(gb.get(key, []))
+        used = set()
+        for ra in la:
+            # exact keys first, then similar spelling
+            hit = next((j for j, rb in enumerate(lb) if j not in used and ra["fk"] == rb["fk"] and ra["hk"] == rb["hk"]),
+                       None)
+            if hit is None:
+                hit = next((j for j, rb in enumerate(lb) if j not in used
+                            and _same(ra["fk"], rb["fk"]) and _same(ra["hk"], rb["hk"])), None)
+            if hit is None:
+                only_a.append(ra)
+            else:
+                used.add(hit)
+                matched.append((ra, lb[hit]))
+        only_b.extend(rb for j, rb in enumerate(lb) if j not in used)
+    return matched, only_a, only_b
 
 
 # ------------------------------------------------------------------ statistics
@@ -291,39 +384,41 @@ def run(path_a: Path, path_b: Path, out_dir: Path, name_a: str, name_b: str, do_
                 row_id=r, title=titles.get(r, "")[:120], **{name_a: x, name_b: y},
                 kind="HARD" if n_bin(x) != n_bin(y) else "soft (same bin)", agreed_answer="", notes=""))
 
-    # ---- interactions: match on paper + stage + fungus genus x host genus
-    def keyed(df):
-        d = {}
-        for _, r in df.iterrows():
-            if r["row_id"] in set(cr):
-                d.setdefault((r["paper_id"], r["reading_stage"], r["g_key"]), r)
-        return d
-    ka, kb = keyed(ia), keyed(ib)
-    matched = sorted(set(ka) & set(kb), key=str)
-    union = set(ka) | set(kb)
-    print(f"interaction pairs: {name_a}={len(ka)} {name_b}={len(kb)} matched={len(matched)} "
-          f"(overlap {len(matched) / max(len(union), 1):.2f})")
+    # ---- interactions: one-to-one matching within paper x stage on normalised genus-level names
+    matched, only_a, only_b = match_pairs(ia, ib, set(cr))
+    n_union = len(matched) + len(only_a) + len(only_b)
+    print(f"interaction pairs: {name_a}={len(matched) + len(only_a)} {name_b}={len(matched) + len(only_b)} "
+          f"matched={len(matched)} (overlap {len(matched) / max(n_union, 1):.2f})")
     results.append(dict(level="pairs_listed", field="fungus-host pairs both listed / either listed",
-                        n=len(union), strict_pct=round(len(matched) / max(len(union), 1), 2)))
-    for k in sorted(set(ka) ^ set(kb), key=str):
-        r = ka.get(k) if k in ka else kb.get(k)
+                        n=n_union, strict_pct=round(len(matched) / max(n_union, 1), 2)))
+    # With more than 5 pairs, WHICH 5 a rater puts in blocks is a free choice, so overlap there says
+    # little about agreement. Report overlap separately for rows where both raters counted <= 5 pairs.
+    small = {r for r, x, y in pn if x <= 5 and y <= 5}
+    m_s = sum(ra["row_id"] in small for ra, _ in matched)
+    u_s = m_s + sum(r["row_id"] in small for r in only_a) + sum(r["row_id"] in small for r in only_b)
+    print(f"  rows where both Q9 <= 5 ({len(small)} rows): matched={m_s} of {u_s} "
+          f"(overlap {m_s / max(u_s, 1):.2f})")
+    results.append(dict(level="pairs_listed", field="... rows where both raters' Q9 <= 5 (block choice not arbitrary)",
+                        n=u_s, strict_pct=round(m_s / max(u_s, 1), 2)))
+    for r, who in sorted([(r, name_a) for r in only_a] + [(r, name_b) for r in only_b],
+                         key=lambda t: (t[0]["row_id"], str(t[0]["fungus"]))):
         recon["pairs_listed_by_one"].append(dict(
             row_id=r["row_id"], title=titles.get(r["row_id"], "")[:120],
-            listed_by=name_a if k in ka else name_b, fungus=r["fungus"], host=r["host"],
-            keep_pair="", notes=""))
+            listed_by=who, fungus=r["fungus"], host=r["host"],
+            q9_both_le5=r["row_id"] in small, keep_pair="", notes=""))
     for f in S.INTERACTION_FIELDS:
-        xs, ys, ids, ks = [], [], [], []
-        for k in matched:
-            x, y = tok_str(ka[k][f]), tok_str(kb[k][f])
+        xs, ys, ids, ps = [], [], [], []
+        for ra, rb in matched:
+            x, y = tok_str(ra[f]), tok_str(rb[f])
             if x is None or y is None:
                 continue
-            xs.append(x); ys.append(y); ids.append(ka[k]["row_id"]); ks.append(k)
+            xs.append(x); ys.append(y); ids.append(ra["row_id"]); ps.append(ra)
         xg, yg = [grp(f, v) for v in xs], [grp(f, v) for v in ys]
         results.append(summarise("interaction", f, xs, ys, xg, yg))
-        for r, k, x, y, gx_, gy_ in zip(ids, ks, xs, ys, xg, yg):
+        for r, ra, x, y, gx_, gy_ in zip(ids, ps, xs, ys, xg, yg):
             if x != y:
                 recon["pair_fields"].append(dict(
-                    row_id=r, title=titles.get(r, "")[:120], fungus=ka[k]["fungus"], host=ka[k]["host"],
+                    row_id=r, title=titles.get(r, "")[:120], fungus=ra["fungus"], host=ra["host"],
                     field=f, **{name_a: x, name_b: y},
                     kind="HARD" if gx_ != gy_ else "soft (merged by grouping)", agreed_answer="", notes=""))
 
@@ -340,7 +435,7 @@ def run(path_a: Path, path_b: Path, out_dir: Path, name_a: str, name_b: str, do_
             f"Disagreements between {name_a} and {name_b}. Fill 'agreed_answer' after talking each one through.",
             "HARD = still differs after merging answers that are hard to tell apart (see GROUPS in two_rater_agreement.py).",
             "soft = the two answers fall in the same group (e.g. no vs not stated); lower priority.",
-            "Do not reconcile until all five raters have finished the block (independence).",
+            "Do not show reconciled answers (or rubric changes they lead to) to any rater who has not yet finished the block.",
             "Reconciled answers feed the final ground truth only - never re-score agreement on the same papers."]})
         readme.to_excel(xw, sheet_name="README", index=False)
         for sheet, recs in recon.items():
