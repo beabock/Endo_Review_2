@@ -91,8 +91,9 @@ A100-80. Whichever partition is chosen, **ask first** — I will not submit.
 * field distributions per arm (a field stuck on one value = infeasible vocab);
 * uncovered-name candidates per paper (the recall-risk proxy);
 * once Bea has annotated the first 25: P/R/F1 and per-field AC1 via `score_groundtruth.py` on
-  `devset_bea.xlsx` (needs the S1 decision first — the scorer currently reads the LIFESTYLE column as
-  `evidence_basis`), reported as *descriptive*, not as a ranking.
+  `devset_bea.xlsx` (S1 resolved 2026-12-02: `evidence_basis_effect` and `evidence_basis_lifestyle`
+  scored separately; the scorer now reads both columns by header), reported as *descriptive*, not as a
+  ranking.
 
 ## 6. Acceptance for moving on to the DEV bake-off
 

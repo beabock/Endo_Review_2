@@ -1,7 +1,9 @@
 # Extraction v6 — staged architecture, serving, and a pre-specified model bake-off
 
-Status: **design for review (Thread B), 2026-11-05.** Nothing has been run on Monsoon. Local
-models only (vLLM / Ollama); no Claude or hosted API anywhere in the pipeline.
+Status: **design for review (Thread B), 2026-11-05; amended 2026-12-01** (geography + host-level
+records, Bea's decision; §2 S6, §3, §3.1, §3.2, §3.5, §4). The PoC (arms 0–2) runs the 2026-11 schema
+(`--schema-version poc`); the additions are schema `dev1` for the DEV bake-off. Local models only
+(vLLM / Ollama); no Claude or hosted API anywhere in the pipeline.
 Companion files: `NPH_v6_monsoon_inventory.md` (commands for Bea), `NPH_v6_poc_plan.md`
 (≤25-paper proof of concept), `scripts/04_analyses/draw_dev_set.py`,
 `scripts/01_data_preproccessing/{extract_v6_poc.py, v6_bench.py, run_v6_poc.sbatch}`,
@@ -20,14 +22,14 @@ DEV/TEST split. I changed eight things; the reasons are in §3.
 | 2 | Stage 2 per chunk, union + dedup | Same, but each chunk call gets the Stage-1 **study hosts**; name-finder is a **recall audit**, not a generator | Results chunks name the fungus but not the plant; gnfinder-style hits would add noise as entities |
 | 3 | Stage 3 per interaction | Per **group of ≤5 pairs**, plus the paper card | ~100k extra calls otherwise; humans use paper-level context (fungus source, methods) for `evidence_basis` |
 | 4 | Stage 4 mandatory quote + substring check | Keep, but (a) absence labels are exempt, (b) add quote-only **re-derivation**, (c) never use quote-support rate alone to rank models | A model that says "not reported" everywhere has 100% support; verbatim ≠ entailment |
-| 5 | Country/biome deterministic from coordinates | **Two columns each**: `*_named` (scored against the human) and `*_resolved` (analysis) | Human Q6a/Q8 are "what the text says", not "where the point falls"; most papers will have no coordinates |
+| 5 | Country/biome deterministic from coordinates | **Two columns each**: `*_named` (scored against the human) and `*_resolved` (analysis); since 2026-12-01 `country_resolved` = coordinates → `country_named` → offline gazetteer of the verbatim `location_text`, with a `country_resolution` class | Human Q6a/Q8 are "what the text says", not "where the point falls"; most papers will have no coordinates; the LLM never uses world knowledge for a country |
 | 6 | vLLM from HF weights | Agreed; **selection must be done on the engine that will run production** | Q4 GGUF on Ollama ≠ bf16/FP8 on vLLM; "the model" = weights + quantisation + engine + version |
 | 7 | Staging everywhere | Staging for full text; **abstracts get an A/B arm** (1 call vs staged) | Staging solves long-document problems; abstracts may not need it |
 | 8 | DEV ≈ 40 papers | Keep, but be explicit: **underpowered for small differences** → margins fixed in advance, ≤3 prompt revisions | n≈40 papers / ~150 pairs gives ±0.07 on F1 |
 
 **Four schema/vocabulary mismatches I found and did NOT fix (need Bea, §2):** the workbooks split
 `evidence_basis` in two; `extract_schema.py` has one; the scorer reads whichever column comes
-last. Q11 (ubiquity), the 4-level inoculation answer and yes/no/not-stated methods exist in the
+last *(resolved 2026-12-02: two fields, scorer fixed; §2 S1)*. Q11 (ubiquity), the 4-level inoculation answer and yes/no/not-stated methods exist in the
 workbooks but not in `extract_schema.py`. And v5 never writes `sampling_country`,
 `coordinates_given` or `fungus_source` to its CSV.
 
@@ -61,10 +63,11 @@ cannot drift from it) and compared them with the Review headers and Lists sheet 
 
 | # | Finding | Evidence | Needs |
 |---|---|---|---|
-| S1 | **`evidence_basis` is two columns in every workbook** (`evidence_basis_n (how the EFFECT was shown)` and `… (how the LIFESTYLE was shown)`), but `extract_schema.py` has one field, `reviewer_guide.md/.docx` still describe one field with the rule "effect, else lifestyle", and `score_groundtruth.py`'s `SLOT_RE` keeps the **last** matching column per slot → it silently scores the LIFESTYLE column as `evidence_basis`. | all 7 workbooks have 5 `LIFESTYLE was` columns | **Bea: which is canonical?** v6 PoC emits both (`evidence_basis_effect`, `evidence_basis_lifestyle`) plus the legacy single field computed by the guide's rule. The scorer needs the matching fix (not made here). |
+| S1 | **RESOLVED 2026-12-02 (Bea): two fields.** `evidence_basis_effect` and `evidence_basis_lifestyle` are the canonical fields, each scored separately against its own workbook column (`… (how the EFFECT was shown)` / `… (how the LIFESTYLE was shown)`). The single `evidence_basis` is a **derived** field only (guide rule: effect evidence, else lifestyle evidence when effect is `not_reported`), kept for comparison with the v5 baseline and never used for ranking. *(Was: workbooks had two columns, `extract_schema.py` / guide / scorer assumed one, and `score_groundtruth.py`'s `SLOT_RE` silently scored the LIFESTYLE column as `evidence_basis`.)* | all 7 workbooks have 5 `LIFESTYLE was` columns; kappa block BMB×IRM: effect-evidence AC1 0.87, lifestyle-evidence AC1 0.56 | **Done.** The master thread fixed `score_groundtruth.py` (reads both columns by header; `MODEL_COMPARE_FIELDS`). v6 already emits both plus the derived field, so the PoC run is unchanged. Ranking: §6.2 R2. |
 | S2 | Workbook has **Q11 ubiquity** (`all or nearly all plants`), a **4-level inoculation** answer (confirmed / not confirmed / no / not stated) and **methods as yes/no/unclear/not stated**. `extract_schema.py` v5.4 has none of Q11/inoculation levels, and `detection_methods` is a *set* (cannot say "no" vs "not stated"). | Lists sheet: `inoculation`, `method_status` | **Approve adding** `ubiquity_claim`, `inoculation`, per-method yes/no/not_stated to the extraction schema (additions, no existing vocab changed). PoC already emits them as proposed fields. |
 | S3 | Lifestyle/effect/evidence lists now end with **"other (type over this cell…)"**; the extractor has no `other`. | Lists sheet | Scorer already passes typed values through; the model's enums stay closed. Disagreement on typed "other" counts as a miss — acceptable, but know it. |
 | S4 | v5 drops three scored fields (§1). | `monsoon_extract.py` | v6 fixes by construction. |
+| S6 | **Decided 2026-12-01 (Bea, master thread)**, spec `docs/geography_and_host_records_spec.md`: (a) Stage 1 adds verbatim `location_text`; `country_resolved` is resolved in code (coordinates → `country_named` → offline gazetteer), with `country_resolution` and `country_conflict`; (b) Stage 2 adds one **host-level record** per host (`endophytes_found` named / unnamed_only / none_found / not_stated, `n_fungi_reported`, `n_unit`, `quote`), so hosts with only unnamed fungi, and explicit negatives, are recorded. | kappa block: hosts with unnamed fungi had no record (Q9 = 0); places named without a country | **Done in code as schema `dev1`** (`extract_v6_poc.py --schema-version dev1`, `v6_geo.py`); adds fields only, no vocabulary changes. Ground truth is coded afterwards by Bea from Q9, the blocks and the summary column; workbooks unchanged. |
 | S5 | `extract_schema.py` still emits `sampling_approach`, `n_distinct_pairs`, `is_fungus_in_plant_study`; the workbook dropped Q1/sampling approach/n pairs is now Q9. | headers | Harmless extras; v6 derives `n_distinct_pairs` from the entity list instead of asking the model. |
 
 I have **not** changed any field name or value in `extract_schema.py`, the workbooks, the guide or
@@ -84,13 +87,14 @@ PDF / abstract
    ├─ Stage 1  PAPER CARD  (1 call)   input: title + abstract + intro start + methods + table/
    │           figure captions + keyword windows.  Output (quote BEFORE label for every judgment):
    │           text_status, primary_aim, fungus_source, sampling_approach, uncultured_taxa,
-   │           strain_variation, country_named, coordinates_text, location_status, habitat_text,
-   │           biome_text, sterilisation_checked, methods ×4, inoculation, ubiquity_claim,
-   │           study_hosts[], community_summary
+   │           strain_variation, [dev1: location_text], country_named, coordinates_text,
+   │           location_status, habitat_text, biome_text, sterilisation_checked, methods ×4,
+   │           inoculation, ubiquity_claim, study_hosts[], community_summary
    │
    ├─ Stage 2  ENTITIES  (1 call per chunk, N chunks)  input: chunk + study_hosts.
-   │           Output: {evidence_quote, fungus, host_plant, tissue[]}.  Union + dedup on
-   │           (name_key(fungus), host_key).  Every entity must quote the sentence/table row that
+   │           Output: {evidence_quote, fungus, host_plant, tissue[]}  [dev1: + hosts[] =
+   │           {quote, host_plant, endophytes_found, n_fungi_reported, n_unit}, merged per host].
+   │           Union + dedup on (name_key(fungus), host_key).  Every entity must quote the sentence/table row that
    │           names it.  Then RECALL AUDIT: binomials in the text that no entity covers are
    │           listed (never auto-added) → counted as a recall-risk metric, optionally a 2b pass.
    │
@@ -106,8 +110,11 @@ PDF / abstract
    │           k=3 self-consistency (budget ≤10 % of items).  Nothing is silently overwritten:
    │           raw label + `verification_flags` are both kept; analysis uses a policy fixed in advance.
    │
-   └─ Geography (CPU)  coordinates → country / WWF biome by polygon lookup (`*_resolved`);
-               `country_named` / `biome_text` stay the text-derived values scored against humans.
+   └─ Geography (CPU, v6_geo.py)  country_resolved = coordinates → polygon, else country_named,
+               else offline gazetteer lookup of location_text (one country only; several →
+               `ambiguous`); + country_resolution, country_conflict.  WWF biome by polygon
+               (`wwf_biome_coords`).  `country_named` / `biome_text` stay the text-derived values
+               scored against humans.
 ```
 
 ### 3.1 Stage 1 — what goes in, and "regex proposes, LLM decides, quote verifies"
@@ -122,6 +129,11 @@ PDF / abstract
   the *sampling* site and copies it. Language (Q3) is a detector, not a prompt.
 * One call vs two (card vs geography) is an ablation, not a decision: start with one.
 * `study_hosts[]` is new and exists for Stage 2.
+* **`location_text` (dev1)**: the sampling place(s) copied verbatim (site, region, country, coordinates as
+  written; several joined with ` ; `; never the institution). It is checked like a quote (each ` ; ` part
+  must be found in the Stage-1 text) and is the input to gazetteer resolution (§3.5). `country_named` keeps
+  the reviewer-guide Q6a rule unchanged: a country the text names, or a country adjective for the plants;
+  "Arizona" alone gives `country_named = not stated`, `location_text = Arizona`.
 
 ### 3.2 Stage 2 — recall
 
@@ -141,6 +153,19 @@ PDF / abstract
   bacteria; 7B models list *Bacillus* and host plants as fungi).
 * Metabarcoding: a table can name 100+ genera. Cap 40 per chunk; `community_summary` carries the
   rest (as the humans do).
+* **Host-level records (dev1).** Pairs are the unit for pair matching, scoring and COL taxonomy, and they
+  need a *named* fungus. The ubiquity question also needs "this host had endophytes" (named or not) and
+  explicit negatives. So each Stage-2 call also returns `hosts[]`, one record per host examined:
+  `quote` (first), `host_plant`, `endophytes_found` (`named` / `unnamed_only` / `none_found` /
+  `not_stated`), `n_fungi_reported` (the text's own number; −1 = none given, stored as null) and `n_unit`
+  (isolates / taxa / OTUs / morphotypes). Named pairs are unchanged. Merge across chunks is deterministic
+  (`merge_hosts`): a host with ≥1 named pair is `named` whatever the model said; otherwise precedence
+  unnamed_only > none_found > not_stated, with `host_conflict` when chunks disagree; `none_found` only on
+  an explicit negative, and a `none_found` whose quote is not in the text keeps the label but gets
+  `none_found_unsupported` (never inferred from silence); hosts seen only in pair rows get a `named`
+  record. Output: `v6_hosts.csv` (one row per paper × host). Ground truth: coded afterwards by Bea from
+  Q9, the interaction blocks and `extra_pairs_or_NGS_community_summary` (second coder on a subset);
+  absences are reported with the caveat that raters were not asked for them.
 
 ### 3.3 Stage 3 — grouped, with the paper card
 
@@ -173,8 +198,11 @@ coordinates→WWF lookup is therefore a *different construct*. So:
 
 | column | source | scored against human? | used for |
 |---|---|---|---|
-| `country_named` / `sampling_country` | model + quote check | yes (Q6a) | agreement |
-| `country_resolved` | polygon lookup of coordinates; else `country_named`; else null | no | analysis |
+| `location_text` (dev1) | model, verbatim (checked like a quote) | no | input to resolution, audit |
+| `country_named` / `sampling_country` | model + quote check (Q6a rule unchanged) | yes (Q6a) | agreement |
+| `country_resolved` | code (`v6_geo.py`), first match: (1) coordinates → Natural Earth admin-0 polygon; (2) `country_named` → canonical country (historical names through an explicit table: Zaire → COD; USSR / Yugoslavia / Czechoslovakia only via the place text, else ambiguous); (3) offline gazetteer lookup of `location_text`; else null | no | **all country / realm analyses** |
+| `country_resolution` | code: `coordinates` / `named` / `named_adjective` / `place_lookup` / `ambiguous` / `unresolved` | no | Methods counts; sensitivity analysis on `named` + `coordinates` only |
+| `country_conflict` | code: coordinates country ≠ named country | no | QC list for manual check |
 | `biome_text` / `biome` | model mapping of the text's habitat words (guide table) | yes (Q8) | agreement |
 | `wwf_biome_coords` | WWF/Olson polygon lookup | no (diagnostic where both exist) | Task-4 realm/biome analyses |
 
@@ -182,8 +210,23 @@ Coverage reality: the share of papers with coordinates is the human Q6b "yes" ra
 annotation finishes; I expect a minority. Papers without coordinates fall back to the existing
 `country → realm` table (`scripts/utils/country_biogeographic_realm.csv`). The WWF terrestrial
 ecoregion shapefile (Olson et al. 2001 / Dinerstein et al. 2017) needs a one-time download and
-`geopandas`/`shapely`; plan, not done. Optional offline GeoNames locality lookup is a later
-extension (flag `geocode_confidence`), not part of the first build.
+`geopandas`/`shapely`; plan, not done.
+
+**Gazetteer lookup is part of the first build (changed 2026-12-01; was "later extension").** Fixed,
+offline, versioned files, never a web geocoder and never the LLM's world knowledge: a country
+names/aliases table (from Natural Earth admin-0), and a gazetteer built once from a GeoNames snapshot
+(`admin1CodesASCII` + populated places, e.g. `cities1000`; or Natural Earth admin-1 for regions) with one
+row per (name, country). Matching is case- and accent-insensitive; each ` ; ` place is resolved on its
+own; within a place the comma segments must agree (`Atlanta, Georgia` → USA; `Tbilisi, Georgia` →
+GEO); a place with several possible countries (`Georgia` alone) is `ambiguous` with the candidates listed,
+never a guess. Coordinates and the WWF biome share one spatial stack (Natural Earth admin-0 + Olson
+ecoregions). File paths and SHA-256 go into the run manifest (`geo_layers`); a missing layer is recorded
+as `disabled` and its step skipped, so the code runs before the files are staged. **Staging the files is
+a download (≈ 10–40 MB Natural Earth, ≈ 30–100 MB GeoNames extracts) and waits for Bea's OK**; the
+builder script that turns them into `--country-table` / `--gazetteer` is not written yet. Choice GeoNames
+vs Natural Earth admin-1: open (both offline and citable). Validation: on the frozen, reconciled TEST
+set, resolution accuracy of `country_resolved` against a hand-checked country, by `country_resolution`
+class (spec §1).
 
 ### 3.6 Abstracts
 
@@ -197,7 +240,11 @@ the quote fields; **B** = the staged pipeline on the abstract. Pick on DEV with 
 Per run directory: `run_manifest.json`, `raw_calls.jsonl.gz` (every call: stage, paper, prompt hash,
 status, latency, tokens, response), `papers.jsonl` (full structured record; **resume key**),
 `v6_rows.csv` (flat, `extract_schema.CSV_COLUMNS` + extra columns so `score_groundtruth.py` can read
-it), `run_stats.json` (calls, malformed, tokens, quote-support, flags, s/paper).
+it; dev1 adds `location_text`, `country_resolution`, `country_conflict`, `country_candidates`, `n_hosts`,
+`n_hosts_unnamed_only`, `n_hosts_none_found` and fills `country_resolved`), **`v6_hosts.csv`** (dev1: one
+row per paper × host: `endophytes_found`, `n_fungi_reported`, `n_unit`, `n_named_pairs`, quote + support,
+flags, resolved country), `run_stats.json` (calls, malformed, tokens, quote-support, flags, s/paper;
+dev1: host counts by `endophytes_found`, host flags, `country_resolution` counts, conflicts).
 
 `data_source` is `abstract-reextract-v6` / `fulltext-reextract-v6` (the scorer decides the stage by
 the substring "full"). Output rows carry `run_id`, `arm`, `model`, `pipeline_version`.
@@ -206,7 +253,8 @@ the substring "full"). Output rows carry `run_id`, `arm`, `model`, `pipeline_ver
 
 `run_id`, git commit + dirty flag, SHA-256 of the script, `extract_schema.py` and the input file,
 **prompt hashes per stage**, schema version, seed, sampling parameters, host / SLURM job / GPU,
-Python version, and the **server's own answer**: vLLM `/version` + `/v1/models` (HF snapshot path =
+Python version, schema variant (`poc` / `dev1`, with the matching prompt hashes), the geography layers
+(path + SHA-256 + active/disabled), and the **server's own answer**: vLLM `/version` + `/v1/models` (HF snapshot path =
 revision hash) or Ollama `/api/version` + model digest + quantisation. The SI table of "which model"
 is generated from these, not typed.
 
@@ -276,8 +324,13 @@ papers drawn by `draw_dev_set.py`, annotated by Bea only, blind, same workbook l
   budget B (**Bea to set; I suggest 60**), projected from *measured* production-engine throughput.
 * **Ranking among eligible models**, in this order: (R1) pair **recall and F1**, genus-level key,
   partial-list rule, abstract and full-text rows macro-averaged; (R2) macro-AC1 over the
-  interaction judgments on matched pairs (fungal_lifestyle, effect_on_host, evidence_basis[×2],
-  tissue); (R3) macro-AC1 over paper-level fields (primary_aim, fungus_source,
+  interaction judgments on matched pairs: fungal_lifestyle, effect_on_host,
+  **evidence_basis_effect** and **evidence_basis_lifestyle** (two separate, equally weighted
+  primary fields, each against its own workbook column; S1), tissue. The derived single
+  `evidence_basis` is reported for the v5 comparison only and is not in R2. Read R2 per field
+  against the human ceiling: on the kappa block lifestyle evidence is where reviewers disagree
+  (AC1 0.56 vs 0.87 for effect evidence), so expect it to be the hardest field for models too and
+  do not let one weak field decide a tie on its own; (R3) macro-AC1 over paper-level fields (primary_aim, fungus_source,
   location_status, country_named, biome_text, sterilisation, uncultured, strain, ubiquity,
   inoculation). AC1 (Gwet) is primary, κ reported (κ is unstable at these prevalences).
 * **Decision**: the best R1 model, unless a cheaper model is within **δ₁ = 0.03 F1 and δ₂ = 0.05
@@ -354,6 +407,9 @@ too).
 | full text, staged: S1 ~9k in; S2 ~2.5 chunks × 5k; S3 ~2 calls × 3k; S4 ~1k → ~28k in, ~1.5k out × 6k | ~39k | ~168 M | ~9 M |
 | **staged total (abstract + full text)** | **~100k** | **~260 M** | **~25 M** |
 
+(dev1 adds a `hosts[]` list to each Stage-2 answer — a few dozen output tokens per host, small next to
+the entity list — and no extra calls; geography resolution is CPU-only.)
+
 Assumed sustained throughput (**guesses, factor-2 error bars; the bench replaces them**):
 
 | setup | prefill | decode (aggregate) | ⇒ full-corpus GPU-h |
@@ -391,9 +447,12 @@ benchmark against human Q11 is already covered by TEST.
 
 ## 10. Decisions I need from Bea
 
-1. **S1** — one `evidence_basis` or two (effect / lifestyle)? (Workbooks have two; guide, schema and scorer assume one; scorer currently reads the wrong one.)
+1. ~~**S1** — one `evidence_basis` or two (effect / lifestyle)?~~ **Resolved 2026-12-02: two fields** (`evidence_basis_effect`, `evidence_basis_lifestyle`), scored separately; single `evidence_basis` derived for the v5 comparison only. Scorer fixed by the master thread (§2 S1, §6.2 R2).
 2. **S2** — OK to *add* `ubiquity_claim`, `inoculation` (4-level) and per-method yes/no/not_stated to the extraction schema, to match the workbook?
 3. **DEV size/load** — 40 papers ≈ 8.5 h annotation, or 30 (≈ 6.5 h, wider CIs)?
 4. **GPU budget B** for gate G4 (suggest 60 GPU-h for the full corpus) and which partition(s) to use.
 5. **Downloads** — after the inventory: OK to pull HF weights (≈ 66 GB for a 32B; ≈ 100–150 GB for a full three-tier grid) and, if vLLM is missing, ≈ 10 GB for a container/env?
-6. **Geography** — OK with two columns (`*_named` scored vs human, `*_resolved` for analysis)?
+6. **Geography** — OK with two columns (`*_named` scored vs human, `*_resolved` for analysis)? **Decided
+   2026-12-01: yes, extended** with `location_text`, gazetteer resolution, `country_resolution`,
+   `country_conflict`, plus host-level records (S6). Still open: OK to download the Natural Earth /
+   GeoNames files (≈ 50–150 MB in total), and GeoNames vs Natural Earth admin-1.

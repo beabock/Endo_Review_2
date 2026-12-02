@@ -181,6 +181,16 @@ def v6_section(run: Path, label: str, row_of: dict) -> tuple[str, dict]:
             L.append(f"best-match score over all {len(sc)} unsupported quotes: ≥85: {sum(s >= 85 for s in sc)}, "
                      f"70–85: {sum(70 <= s < 85 for s in sc)}, <70: {sum(s < 70 for s in sc)}\n")
 
+    # ---- schema dev1: host-level records + country resolution
+    if "hosts_total" in st:
+        L.append(f"**Host records / geography (schema dev1)**\n\n- hosts: {st.get('hosts_total')} · by endophytes_found "
+                 f"{st.get('hosts_by_endophytes_found')} · flags {st.get('host_flags')} · host-quote support "
+                 f"{st.get('host_quote_support_counts')}\n- country_resolution: {st.get('country_resolution_counts')} · "
+                 f"conflicts {st.get('country_conflicts')} · layers {st.get('geo_layers')}\n")
+        lt = [c.get("support") for r in recs if r.get("ok") for k, c in (r.get("card_quote_checks") or {}).items()
+              if k == "location_text" and c.get("needs_quote")]
+        L.append(f"- location_text verbatim check: {dict(Counter(lt))}\n")
+
     # ---- field distributions
     cards = [r.get("card") or {} for r in recs if r.get("ok")]
     L.append(f"**Field distributions** (paper card, n={len(cards)} papers; STUCK = one value in every paper)\n")

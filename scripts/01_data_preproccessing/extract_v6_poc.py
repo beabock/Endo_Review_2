@@ -82,7 +82,16 @@ def judged(props: dict, req: list, name: str, vals) -> None:
     req += [f"{name}_quote", name]
 
 
-def stage1_schema() -> dict:
+SCHEMA_VERSIONS = ("poc", "dev1")
+# poc  = the schema the 2026-12 PoC jobs run (unchanged, default).
+# dev1 = + location_text (stage 1) + host-level records (stage 2) + deterministic country resolution
+#        (v6_geo.py); Bea approved 2026-12-01, spec docs/geography_and_host_records_spec.md. Adds fields
+#        only; no existing vocabulary changes.
+ENDOPHYTES_FOUND = ["named", "unnamed_only", "none_found", "not_stated"]
+N_UNIT = ["isolates", "taxa", "OTUs", "morphotypes", "not_given"]
+
+
+def stage1_schema(version: str = "poc") -> dict:
     p, r = {}, []
     judged(p, r, "text_status", TEXT_STATUS)
     judged(p, r, "primary_aim", S.PRIMARY_AIM)
@@ -96,6 +105,9 @@ def stage1_schema() -> dict:
     judged(p, r, "inoculation", INOCULATION)
     for m in ("culture_sterilised", "microscopy_in_tissue", "direct_sequencing", "isolate_id_sequencing"):
         judged(p, r, f"method_{m}", METHOD_STATUS)
+    if version == "dev1":
+        p["location_text"] = {"type": "string"}      # verbatim sampling place(s), " ; "-joined; "" if none
+        r.append("location_text")
     p["country_quote"] = {"type": "string"}
     p["country_named"] = {"type": "string"}          # as the text names it, else "not stated"
     p["coordinates_quote"] = {"type": "string"}
@@ -110,14 +122,24 @@ def stage1_schema() -> dict:
     return {"type": "object", "properties": p, "required": r}
 
 
-def stage2_schema() -> dict:
+def stage2_schema(version: str = "poc") -> dict:
     item = {"type": "object", "properties": {
         "evidence_quote": {"type": "string"},        # sentence / table row naming the fungus
         "fungus": {"type": "string"}, "host_plant": {"type": "string"},
         "tissue": {"type": "array", "items": _enum(S.TISSUE)}},
         "required": ["evidence_quote", "fungus", "host_plant", "tissue"]}
-    return {"type": "object", "properties": {"entities": {"type": "array", "items": item}},
-            "required": ["entities"]}
+    props, req = {"entities": {"type": "array", "items": item}}, ["entities"]
+    if version == "dev1":
+        # one record per host examined, named fungi or not (quote first, then the judgment).
+        # n_fungi_reported: the text's own number, -1 = no number given (anyOf-free: no nullable ints)
+        host = {"type": "object", "properties": {
+            "quote": {"type": "string"}, "host_plant": {"type": "string"},
+            "endophytes_found": _enum(ENDOPHYTES_FOUND), "n_fungi_reported": {"type": "integer"},
+            "n_unit": _enum(N_UNIT)},
+            "required": ["quote", "host_plant", "endophytes_found", "n_fungi_reported", "n_unit"]}
+        props["hosts"] = {"type": "array", "items": host}
+        req.append("hosts")
+    return {"type": "object", "properties": props, "required": req}
 
 
 def stage3_schema() -> dict:
@@ -222,8 +244,40 @@ card. Two SEPARATE questions:
 lifestyle_quote / effect_quote: copy the supporting sentence exactly, or "" when the label is an absence.
 """
 
+# ---- schema dev1 additions (appended to the poc prompts, so the poc prompts and their hashes stay as run)
+STAGE1_DEV1_ADD = """
+- location_text: the place(s) where the PLANTS were sampled, copied exactly as written (site, town, region,
+  country, coordinates - whatever the text gives); several places joined with " ; "; "" if the text gives none.
+  Never the authors' institution. Copy only: do not add a country or region the text does not write.
+  country_named stays the rule above: a country the text names (or a country adjective for the plants),
+  never inferred from a place name ("Arizona" alone -> country_named "not stated", location_text "Arizona").
+"""
+
+STAGE2_DEV1_ADD = """
+ALSO fill "hosts": one object per host plant this segment says was examined for fungi, whether or not any
+fungus is named.
+- endophytes_found: named = this segment names at least one fungus from this host; unnamed_only = it reports
+  fungi from this host without naming any ("seven endophytic fungi were isolated from the leaves");
+  none_found = ONLY when the text explicitly says no fungi were found / isolated / detected in this host;
+  not_stated = the host is mentioned but no result is given. Never infer absence from silence.
+- n_fungi_reported: the number the text itself gives for this host (isolates, taxa, OTUs or morphotypes),
+  -1 if it gives no number; n_unit says which ("not_given" when -1).
+- quote: the sentence that supports this record, copied exactly.
+If the segment examines no host, return "hosts": [].
+"""
+
+
+def stage_prompt(stage: str, version: str = "poc") -> str:
+    base = {"stage1": STAGE1_PROMPT, "stage2": STAGE2_PROMPT, "stage3": STAGE3_PROMPT}[stage]
+    if version == "dev1":
+        base += {"stage1": STAGE1_DEV1_ADD, "stage2": STAGE2_DEV1_ADD}.get(stage, "")
+    return base
+
+
 PROMPT_HASHES = {n: hashlib.sha256(t.encode()).hexdigest()[:12] for n, t in
                  (("stage1", STAGE1_PROMPT), ("stage2", STAGE2_PROMPT), ("stage3", STAGE3_PROMPT))}
+PROMPT_HASHES_DEV1 = {s: hashlib.sha256(stage_prompt(s, "dev1").encode()).hexdigest()[:12]
+                      for s in ("stage1", "stage2", "stage3")}
 
 # ============================================================================ deterministic helpers
 
@@ -491,7 +545,8 @@ class LLM:
 
 
 def _mock_stage1(_p):
-    d = {"text_status": "complete", "primary_aim": "endophyte_ecology", "fungus_source": "from_study_plants",
+    d = {"location_text": ""} if "- location_text:" in _p else {}
+    d |= {"text_status": "complete", "primary_aim": "endophyte_ecology", "fungus_source": "from_study_plants",
          "sampling_approach": "culture_survey", "uncultured_taxa": "no", "strain_variation": "no",
          "location_status": "none", "sterilisation_checked": "cannot_tell", "ubiquity_claim": "no",
          "inoculation": "not_stated", "country_named": "not stated", "coordinates_text": "",
@@ -507,8 +562,12 @@ def _mock_stage1(_p):
 def _mock_stage2(prompt):
     m = re.search(r'"""\n(.*?)\n"""', prompt, re.S)
     first = (sentences(m.group(1)) or [""])[0][:200] if m else ""
-    return {"entities": [{"evidence_quote": first, "fungus": "Xylaria sp.", "host_plant": "not stated",
-                          "tissue": ["leaf"]}]}
+    out = {"entities": [{"evidence_quote": first, "fungus": "Xylaria sp.", "host_plant": "not stated",
+                         "tissue": ["leaf"]}]}
+    if 'ALSO fill "hosts"' in prompt:
+        out["hosts"] = [{"quote": first, "host_plant": "Mockus plantus", "endophytes_found": "unnamed_only",
+                         "n_fungi_reported": 7, "n_unit": "isolates"}]
+    return out
 
 
 def _mock_stage3(prompt):
@@ -568,6 +627,59 @@ def card_text(c: dict) -> str:
     return "; ".join(f"{k}={c.get(k)}" for k in keys) + f"; study_hosts={hosts}"
 
 
+HOST_PRECEDENCE = ["unnamed_only", "none_found", "not_stated"]
+
+
+def merge_hosts(host_recs: list[dict], ranked: list[dict]) -> list[dict]:
+    """One record per host across chunks (dev1). Deterministic rules, nothing silently dropped:
+    - endophytes_found = "named" whenever the host has at least one named pair (from the pair list, not
+      from the model's word); otherwise the model's values with precedence unnamed_only > none_found >
+      not_stated, and `host_conflict` when chunks disagree (e.g. one says none_found, another unnamed_only);
+    - none_found whose quote is not found in the text keeps its label but gets `none_found_unsupported`;
+    - n_fungi_reported = the largest number given (-1 -> None), all values kept in n_fungi_values;
+    - hosts that only appear in pair rows get a record too (endophytes_found = named)."""
+    paired = {}
+    for e in ranked:
+        hk = e["key"][1]
+        if hk and hk.replace(" ", "") != "notstated":
+            paired.setdefault(hk, []).append(e)
+    by = {}
+    for h in host_recs:
+        hk = host_key(h.get("host_plant"))
+        if not hk or hk.replace(" ", "") == "notstated":
+            continue
+        by.setdefault(hk, []).append(h)
+    out = []
+    for hk in list(dict.fromkeys(list(by) + list(paired))):
+        hs = by.get(hk, [])
+        labels = [h.get("endophytes_found") for h in hs if h.get("endophytes_found") in ENDOPHYTES_FOUND]
+        flags = []
+        if hk in paired:
+            ef = "named"
+        else:
+            model = [l for l in labels if l != "named"]   # "named" without a pair row = names not kept
+            if "named" in labels:
+                flags.append("named_without_pair")
+            ef = next((l for l in HOST_PRECEDENCE if l in model), "not_stated")
+            if len(set(model)) > 1:
+                flags.append("host_conflict")
+        nums = [int(h["n_fungi_reported"]) for h in hs if isinstance(h.get("n_fungi_reported"), (int, float))
+                and h["n_fungi_reported"] >= 0]
+        units = [h.get("n_unit") for h in hs if h.get("n_unit") not in (None, "not_given")]
+        best = next((h for h in hs if h.get("endophytes_found") == ef), hs[0] if hs else None)
+        if ef == "none_found" and best and best.get("quote_support") in ("none", "empty"):
+            flags.append("none_found_unsupported")
+        out.append({"host_plant": (best or {}).get("host_plant") or paired[hk][0].get("host_plant"),
+                    "host_key": hk, "endophytes_found": ef,
+                    "n_fungi_reported": max(nums) if nums else None, "n_fungi_values": sorted(set(nums)),
+                    "n_unit": units[0] if units else None,
+                    "quote": (best or {}).get("quote") or (paired[hk][0].get("evidence_quote") if hk in paired else ""),
+                    "quote_support": (best or {}).get("quote_support") or (paired[hk][0].get("quote_support") if hk in paired else "empty"),
+                    "n_named_pairs": len(paired.get(hk, [])), "n_chunks": len({h["chunk"] for h in hs}),
+                    "flags": flags})
+    return out
+
+
 def run_paper(row: dict, llm: LLM, a, genera) -> dict:
     pid = str(row["paper_id"])
     rec = {"paper_id": pid, "row_id": row.get("row_id"), "mode": a.mode, "ok": False, "note": ""}
@@ -582,10 +694,11 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
     rec["coord_candidates"] = coords[:10]
 
     # ---- stage 1
-    p1 = (STAGE1_PROMPT + (f"\nREGEX-FOUND COORDINATE CANDIDATES (may not be the sampling site): "
+    V = getattr(a, "schema_version", "poc")
+    p1 = (stage_prompt("stage1", V) + (f"\nREGEX-FOUND COORDINATE CANDIDATES (may not be the sampling site): "
                            f"{[c['text'] for c in coords[:6]]}\n" if coords else "")
           + f'\nTEXT TO ANALYSE:\n"""\n{prep["stage1_text"]}\n"""\n')
-    s1, m1 = llm.call("stage1", pid, p1, stage1_schema(), _mock_stage1)
+    s1, m1 = llm.call("stage1", pid, p1, stage1_schema(V), _mock_stage1)
     s1_norm = norm_text(prep["stage1_text"])
     card = s1 or {}
     rec["card"], rec["stage1_status"] = card, m1["status"]
@@ -600,19 +713,30 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
         if needs and qs[lab]["support"] == "none":
             qs[lab]["quote"] = str(card.get(k, ""))[:300]
             qs[lab]["best"] = best_match(card.get(k, ""), s1_norm)
+    if V == "dev1":                       # location_text is itself a verbatim copy -> check it like a quote
+        lt = str(card.get("location_text") or "")
+        qs["location_text"] = {"needs_quote": bool(lt.strip()),
+                               "support": "empty" if not lt.strip() else
+                               min((quote_supported(x, s1_norm) for x in lt.split(" ; ") if x.strip()),
+                                   key=["none", "fuzzy", "exact", "empty"].index)}
+        if qs["location_text"]["support"] == "none":
+            qs["location_text"]["quote"] = lt[:300]
+            qs["location_text"]["best"] = best_match(lt, s1_norm)
     rec["card_quote_checks"] = qs
 
     # ---- stage 2 (per chunk), union + dedup
-    ents, n_chunk_bad = {}, 0
+    ents, n_chunk_bad, host_recs = {}, 0, []
     host_ctx = "; ".join(card.get("study_hosts") or []) or "not stated"
     for ci, ch in enumerate(prep["chunks"]):
-        p2 = (STAGE2_PROMPT + f"\nSTUDY HOSTS (from the methods): {host_ctx}\n"
+        p2 = (stage_prompt("stage2", V) + f"\nSTUDY HOSTS (from the methods): {host_ctx}\n"
               f'\nTEXT SEGMENT:\n"""\n{ch}\n"""\n')
-        o2, m2 = llm.call("stage2", f"{pid}#{ci}", p2, stage2_schema(), _mock_stage2)
+        o2, m2 = llm.call("stage2", f"{pid}#{ci}", p2, stage2_schema(V), _mock_stage2)
         if o2 is None:
             n_chunk_bad += 1
             continue
         ch_norm = norm_text(ch)
+        for h in (o2.get("hosts") or [])[:40] if V == "dev1" else []:
+            host_recs.append({**h, "chunk": ci, "quote_support": quote_supported(h.get("quote", ""), ch_norm)})
         for e in (o2.get("entities") or [])[:60]:
             fk, hk = name_key(e.get("fungus")), host_key(e.get("host_plant"))
             if not fk:
@@ -646,6 +770,9 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
         e["listed_rank"] = i + 1
         e["tissue"] = sorted(e["tissue"])
     rec["n_entities"], rec["n_chunk_calls_bad"], rec["n_chunks"] = len(ranked), n_chunk_bad, len(prep["chunks"])
+    if V == "dev1":
+        rec["hosts"] = merge_hosts(host_recs, ranked)
+        rec["geo"] = a.geo.resolve(card, coords)
 
     # recall audit: capitalised binomials in the text that no entity covers (never auto-added)
     covered = {e["key"][0].split()[0] for e in ranked}
@@ -717,6 +844,22 @@ EXTRA_COLS = ["pipeline_version", "run_id", "arm", "listed_rank", "n_chunks_supp
               "verification_flags", "text_status", "country_named", "country_resolved", "coordinates_text",
               "habitat_text", "biome_text", "wwf_biome_coords", "contains_ubiquity_claim", "inoculation",
               "study_hosts", "language_guess", "uncovered_name_candidates"]
+EXTRA_COLS_DEV1 = ["location_text", "country_resolution", "country_conflict", "country_candidates",
+                   "n_hosts", "n_hosts_unnamed_only", "n_hosts_none_found"]
+HOST_COLS = ["paper_id", "row_id", "run_id", "arm", "model", "data_source", "host_plant", "endophytes_found",
+             "n_fungi_reported", "n_fungi_values", "n_unit", "n_named_pairs", "quote", "quote_support",
+             "n_chunks", "flags", "country_resolved", "country_resolution"]
+
+
+def host_rows(rec: dict, run_id: str, arm: str, model: str = "") -> list[dict]:
+    geo = rec.get("geo") or {}
+    ds = "fulltext-reextract-v6" if rec["mode"] == "fulltext" else "abstract-reextract-v6"
+    return [{"paper_id": rec["paper_id"], "row_id": rec.get("row_id"), "run_id": run_id, "arm": arm, "model": model,
+             "data_source": ds, **{k: h.get(k) for k in ("host_plant", "endophytes_found", "n_fungi_reported",
+                                                          "n_unit", "n_named_pairs", "quote", "quote_support", "n_chunks")},
+             "n_fungi_values": "|".join(map(str, h.get("n_fungi_values") or [])), "flags": "|".join(h.get("flags") or []),
+             "country_resolved": geo.get("country_resolved"), "country_resolution": geo.get("country_resolution")}
+            for h in rec.get("hosts") or []]
 
 
 def to_rows(rec: dict, run_id: str, arm: str, model: str = "") -> list[dict]:
@@ -753,6 +896,14 @@ def to_rows(rec: dict, run_id: str, arm: str, model: str = "") -> list[dict]:
         "language_guess": rec.get("language_guess"),
         "uncovered_name_candidates": "|".join(rec.get("uncovered_name_candidates") or []),
     }
+    if "geo" in rec:                                        # schema dev1
+        geo, hosts = rec.get("geo") or {}, rec.get("hosts") or []
+        base.update(schema_version=S.SCHEMA_VERSION + "+v6dev1", location_text=card.get("location_text"),
+                    country_resolved=geo.get("country_resolved") or "",
+                    country_resolution=geo.get("country_resolution"), country_conflict=geo.get("country_conflict"),
+                    country_candidates=geo.get("country_candidates"), n_hosts=len(hosts),
+                    n_hosts_unnamed_only=sum(h["endophytes_found"] == "unnamed_only" for h in hosts),
+                    n_hosts_none_found=sum(h["endophytes_found"] == "none_found" for h in hosts))
     out = []
     for it in rec.get("interactions") or []:
         e, c = it["entity"], it["cls"]
@@ -835,6 +986,12 @@ def main() -> int:
                     help="accept a stage-3 quote found anywhere in the paper, not only in the shown evidence")
     ap.add_argument("--genus-list", type=Path, default=None, help="text file, one fungal genus per line (recall audit)")
     ap.add_argument("--arm", default="staged")
+    ap.add_argument("--schema-version", choices=SCHEMA_VERSIONS, default="poc",
+                    help="poc = as run in the 2026-12 PoC (default); dev1 = + location_text, host records, "
+                         "country resolution (docs/geography_and_host_records_spec.md)")
+    ap.add_argument("--country-table", type=Path, default=None, help="dev1: CSV iso_a3,name,aliases (v6_geo.py)")
+    ap.add_argument("--gazetteer", type=Path, default=None, help="dev1: TSV name,iso_a3,kind from a GeoNames snapshot")
+    ap.add_argument("--country-polygons", type=Path, default=None, help="dev1: Natural Earth admin-0 (needs geopandas)")
     ap.add_argument("--forbid-ids", type=Path,
                     default=Path(__file__).resolve().parents[2] / "results/manual_validation/groundtruth/sample_selected.csv",
                     help="locked TEST-set sample (read only): abort if any input paper is in it")
@@ -859,6 +1016,10 @@ def main() -> int:
     genera = set(Path(a.genus_list).read_text().split()) if a.genus_list else None
 
     llm = LLM(a.backend, a.base_url, a.model, a.seed, a.num_ctx, a.timeout, a.max_tokens)
+    a.geo = None
+    if a.schema_version == "dev1":
+        import v6_geo
+        a.geo = v6_geo.Geo(a.country_table, a.gazetteer, a.country_polygons)
     run_id = time.strftime("%Y%m%dT%H%M%S") + "-" + hashlib.sha1(f"{a.model}{a.arm}{time.time()}".encode()).hexdigest()[:6]
     papers_path = a.out_dir / "papers.jsonl"
     done = set()
@@ -872,7 +1033,8 @@ def main() -> int:
         "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "args": {k: str(v) for k, v in vars(a).items()},
         "git_commit": sh("git rev-parse HEAD"), "git_dirty": bool(sh("git status --porcelain")),
         "script_sha256": file_sha(__file__), "extract_schema_sha256": file_sha(Path(__file__).parent / "extract_schema.py"),
-        "input_sha256": file_sha(a.input), "prompt_hashes": PROMPT_HASHES, "seed": a.seed,
+        "input_sha256": file_sha(a.input), "prompt_hashes": PROMPT_HASHES if a.schema_version == "poc" else PROMPT_HASHES_DEV1,
+        "schema_variant": a.schema_version, "geo_layers": a.geo.layer_info() if a.geo else None, "seed": a.seed,
         "host": platform.node(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
         "gpu": sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"),
         "python": sys.version.split()[0], "server": server_info(llm),
@@ -901,7 +1063,7 @@ def main() -> int:
             print(f"  done {rec['paper_id']} ok={rec.get('ok')} {rec.get('seconds', '')}s {rec.get('note', '')[:60]}")
     wall = time.time() - t0
 
-    cols = list(dict.fromkeys(S.CSV_COLUMNS + EXTRA_COLS))
+    cols = list(dict.fromkeys(S.CSV_COLUMNS + EXTRA_COLS + (EXTRA_COLS_DEV1 if a.schema_version == "dev1" else [])))
     out_csv = a.out_dir / "v6_rows.csv"
     new = pd.DataFrame(all_rows).reindex(columns=cols)
     if out_csv.exists() and done:
@@ -964,6 +1126,19 @@ def main() -> int:
     stats["card_quote_support_rate"] = round(sum(x in ("exact", "fuzzy") for x in cq) / len(cq), 3) if cq else None
     stats["papers_ok"] = sum(bool(r.get("ok")) for r in recs)
     stats["papers_failed"] = {r["paper_id"]: r.get("note") for r in recs if not r.get("ok")}
+    if a.schema_version == "dev1":
+        # host-level records (rewritten from papers.jsonl each time, so a resumed run stays complete;
+        # run_id is the current run's) + country-resolution counts
+        hr = [h for r in recs if r.get("ok") for h in host_rows(r, run_id, a.arm, a.model)]
+        pd.DataFrame(hr).reindex(columns=HOST_COLS).to_csv(a.out_dir / "v6_hosts.csv", index=False)
+        stats["hosts_total"] = len(hr)
+        stats["hosts_by_endophytes_found"] = dict(Counter(h["endophytes_found"] for h in hr))
+        stats["host_flags"] = dict(Counter(f for h in hr for f in str(h["flags"]).split("|") if f))
+        stats["host_quote_support_counts"] = dict(Counter(h["quote_support"] for h in hr))
+        geos = [r.get("geo") or {} for r in recs if r.get("ok")]
+        stats["country_resolution_counts"] = dict(Counter(g.get("country_resolution") for g in geos))
+        stats["country_conflicts"] = sum(bool(g.get("country_conflict")) for g in geos)
+        stats["geo_layers"] = {k: v["status"] for k, v in (a.geo.layer_info() if a.geo else {}).items()}
     (a.out_dir / "run_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf8")
     print(json.dumps(stats, indent=2))
     return 0
