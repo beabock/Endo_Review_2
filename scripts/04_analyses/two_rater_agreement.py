@@ -33,10 +33,8 @@
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 import warnings
-from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -107,59 +105,10 @@ def grp(field: str, tok: str) -> str:
 
 
 # ------------------------------------------------------------------ pair matching
-# Two raters often write the same pair differently ("corn" / "maize", "KLAR 5 (Hypocreales)" /
-# "Hypocreales", "Taiwanese Ilex formosana" / "Ilex formosana"). Matching on the raw first word
-# (score_groundtruth.genus) counts those as two different pairs. pair_name_key() reduces each name to
-# one comparable genus-level word; names that still differ by a typo are matched by similarity.
-# Edit the maps here, nowhere else.
-COMMON_TO_GENUS = {
-    "corn": "zea", "maize": "zea", "rice": "oryza", "mango": "mangifera", "wheat": "triticum",
-    "barley": "hordeum", "oat": "avena", "oats": "avena", "sorghum": "sorghum", "soybean": "glycine",
-    "soy": "glycine", "tomato": "solanum", "potato": "solanum", "grapevine": "vitis", "grape": "vitis",
-    "tea": "camellia", "coffee": "coffea", "cacao": "theobroma", "cocoa": "theobroma",
-    "banana": "musa", "sugarcane": "saccharum", "cotton": "gossypium", "citrus": "citrus",
-    "pine": "pinus", "oak": "quercus", "spruce": "picea", "bermuda": "cynodon",
-}
-# words that can precede the name but are not part of it
-NAME_PREFIX_STOP = {"taiwanese", "chinese", "indian", "brazilian", "japanese", "korean", "thai",
-                    "the", "a", "an", "wild", "cultivated", "endophytic", "fungus", "fungal", "isolate",
-                    "strain", "powdery", "mildew", "red", "green", "brown", "marine", "and", "or"}
-SIMILAR = 0.85          # difflib ratio at which two genus words count as the same (typos, -a/-ae)
-
-
-def pair_name_key(name) -> str:
-    """One genus-level word for a fungus or host name, for matching the two raters' pairs."""
-    if _blank_name(name):
-        return ""
-    s = str(name).strip()
-    # "powdery mildew fungus, Oidium mangiferae" -> last comma part that looks like a Latin name
-    parts = [p.strip() for p in s.split(",") if p.strip()]
-    latin = [p for p in parts if re.match(r"^[A-Z][a-z]+", p)]
-    if len(parts) > 1 and latin:
-        s = latin[-1]
-    # "KLAR 5 (Hypocreales)": code before a parenthesised name -> the name in brackets
-    m = re.match(r"^\s*([^()]*)\(([^()]*)\)", s)
-    if m and (re.search(r"\d", m.group(1)) or m.group(1).strip().isupper()) and re.search(r"[A-Za-z]{3}", m.group(2)):
-        s = m.group(2)
-    s = re.sub(r"\([^()]*\)", " ", s)                       # drop other bracketed bits (codes, families)
-    words = [w for w in re.sub(r"[^a-z ]", " ", s.lower()).split() if w]
-    while words and words[0] in NAME_PREFIX_STOP:
-        words = words[1:]
-    if not words:
-        return S.norm(name)
-    joined = " ".join(words)
-    for common, g in COMMON_TO_GENUS.items():
-        if joined == common or joined.startswith(common + " "):
-            return g
-    return words[0]
-
-
-def _blank_name(x) -> bool:
-    return x is None or (isinstance(x, float) and np.isnan(x)) or str(x).strip() in ("", "nan", "None")
-
-
-def _same(a: str, b: str) -> bool:
-    return a == b or (len(a) > 4 and len(b) > 4 and SequenceMatcher(None, a, b).ratio() >= SIMILAR)
+# The name normalisation (pair_name_key, COMMON_TO_GENUS, NAME_PREFIX_STOP, similarity) lives in
+# score_groundtruth.py so both scripts and the model scoring match pairs the same way. Edit it there.
+pair_name_key = S.pair_name_key
+_same = S.same_name
 
 
 def match_pairs(ia: pd.DataFrame, ib: pd.DataFrame, rows: set[str]):

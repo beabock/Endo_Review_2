@@ -10,6 +10,92 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-02 — one pair matcher for all scoring (raters and model); three-rater interaction agreement
+`scripts/04_analyses/score_groundtruth.py`, `scripts/04_analyses/two_rater_agreement.py`.
+
+**What changed.**
+- The name normalisation from the two-rater script now lives in `score_groundtruth.py`, the only copy:
+  `pair_name_key`, `COMMON_TO_GENUS`, `NAME_PREFIX_STOP` and the 0.85 similarity fallback.
+- `g_key` is now `(pair_name_key(fungus), pair_name_key(host))`, for both rater rows and model rows. It used to
+  be the raw first word.
+- New `cluster_pairs` extends the one-to-one matcher to any number of raters. Within a paper × reading stage,
+  each rater's row joins a cluster that has no row of theirs yet: exact key first, then similar spelling.
+- The three-rater interaction items and the consensus reference are both built from these clusters.
+
+The two-rater results are byte-identical before and after (pure refactor).
+
+**Effect on the kappa block (three raters, measurement phase).** Items rated by all three:
+
+| Field | Before: items, AC1 | After: items, AC1 (95% CI) |
+|---|---|---|
+| tissue | 10, 0.82 | 19, 0.91 (0.76–1.00) |
+| fungal_lifestyle | 10, 0.93 | 19, 0.92 (0.79–1.00) |
+| effect_on_host | 10, 0.36 | 19, 0.50 (0.33–0.68) |
+| evidence_basis_effect | 10, 0.32 | 19, 0.46 (0.29–0.65) |
+| evidence_basis_lifestyle | 10, 0.78 | 19, 0.59 (0.36–0.80) |
+
+Paper-level fields are unchanged. Model scoring (P/R/F1, field accuracy) also matches on the new key, which
+merges spellings the old key split. No model run has been scored on TEST, so no reported number moves.
+Old outputs are in `metrics/_pre_matcher_port/`.
+
+---
+
+## 2026-12-02 — kappa block, third rater (JS): gate recodes from the rater's own answers; scorer now reads him
+`results/manual_validation/groundtruth/gate_recodes.csv` (new), `scripts/04_analyses/score_groundtruth.py`.
+
+**Gate recode (decision Bea).** JS returned the block on 2026-10-31. He chose `complete` in the gate
+(`text_reviewed`) for every row he finished, including papers his own answers exclude. Six rows are recoded
+from his own Q1 and notes, never from the other raters' answers:
+- K004a/b → not a fungus-in-plant study. His Q1 says "Bacterial endophyte community", and his note says "only
+  studied endophytic bacteria".
+- K008a/b → not a fungus-in-plant study. His Q1 says "Fungicide retention in plant tissue", and his note says
+  "does not even mention fungal endophytes".
+- K019a/b → review. His Q1 says "Review", and his note says "Review paper. No original research reported."
+
+Rows where he wrote no such evidence keep `complete`, even where both other raters excluded the paper.
+These are K003, K005, K009, K016 and K018a, and they stay as real disagreements. Four blank or
+"in progress" gates on fully answered rows (JS K007a/b, BMB K020b, IRM K020b) are recoded to `complete`.
+`two_rater_agreement.py` already did this automatically; the table now records it explicitly for both scripts.
+
+The workbooks are not edited. `load_completed` applies the table and stops with an error if a gate no longer
+holds the value the table expects. Methods should say how many gate cells were recoded, and on what basis.
+
+**Bug fixed.** `score_groundtruth.run` matched only `groundtruth_*.xlsx`, so JS's date-prefixed file was
+skipped. The "three-rater" figures reported in the master thread before this fix were BMB x IRM only.
+The pattern is now `*groundtruth_*.xlsx`.
+
+**Effect (Gwet's AC1).**
+
+| Comparison | Measure | Before recode | After recode |
+|---|---|---|---|
+| Three raters | gate-derived q1 | 0.59 | 0.73 |
+| BMB x JS | gate, 3-class | 0.78 | 0.94 |
+| BMB x JS | complete vs excluded | 0.76 | 0.93 |
+| IRM x JS | gate, 3-class | 0.52 | 0.68 |
+| IRM x JS | complete vs excluded | 0.41 | 0.58 |
+
+No paper-level or interaction field changes. Those fields are scored only on rows that both or all raters
+marked complete, and the recoded rows had already dropped out because the other raters excluded them.
+
+Three-rater paper-level AC1 (32 rows):
+- primary_aim 0.65
+- fungus_source 0.58
+- uncultured_taxa 0.68
+- strain_variation 0.65
+- sampling_country 0.80
+- coordinates_given 0.97
+- location_status 0.65
+- biome 0.89
+- sterilisation_checked 0.72
+- ubiquity_claim 0.98
+- inoculation 0.52
+
+Interaction-level three-rater agreement covers only 10 items, because `score_groundtruth` still keys pairs
+by the raw first word. Port `pair_name_key` / `match_pairs` from `two_rater_agreement.py`. Old outputs are in
+`metrics/_pre_gate_recode/`, and the unrecoded three-rater run is in `metrics/kappa_3rater_noRecode/`.
+
+---
+
 ## 2026-12-02 — evidence_basis is two fields (effect / lifestyle), scored separately (decision S1)
 `scripts/04_analyses/score_groundtruth.py`, `scripts/04_analyses/two_rater_agreement.py`.
 

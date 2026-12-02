@@ -1,0 +1,11 @@
+annotator,row_id,original,recoded,reason,evidence
+2026_10_31_Scherer,K004a,complete,not a fungus-in-plant study,gate_used_as_done,"Rater's own Q1 = 'Bacterial endophyte community'; note: 'This study only studied endophytic bacteria.'"
+2026_10_31_Scherer,K004b,complete,not a fungus-in-plant study,gate_used_as_done,"Rater's own Q1 = 'Bacterial endophyte community'; note: 'This study only studied endophytic bacteria.'"
+2026_10_31_Scherer,K008a,complete,not a fungus-in-plant study,gate_used_as_done,"Rater's own Q1 = 'Fungicide retention in plant tissue'; note on K008b: 'This paper does not even mention fungal endophytes.'"
+2026_10_31_Scherer,K008b,complete,not a fungus-in-plant study,gate_used_as_done,"Rater's own Q1 = 'Fungicide retention in plant tissue'; note: 'This paper does not even mention fungal endophytes.'"
+2026_10_31_Scherer,K019a,complete,review or secondary compilation - no primary data of its own,gate_used_as_done,"Rater's own Q1 = 'Review'; note on K019b: 'Review paper. No original research reported.'"
+2026_10_31_Scherer,K019b,complete,review or secondary compilation - no primary data of its own,gate_used_as_done,"Rater's own Q1 = 'Review'; note: 'Review paper. No original research reported.'"
+2026_10_31_Scherer,K007a,,complete,gate_left_blank,Gate cell blank; every question on the row answered.
+2026_10_31_Scherer,K007b,,complete,gate_left_blank,Gate cell blank; every question on the row answered.
+BMB,K020b,,complete,gate_left_blank,Gate cell blank; every question on the row answered.
+IRM,K020b,in progress,complete,gate_left_blank,Gate left at 'in progress'; every question on the row answered.

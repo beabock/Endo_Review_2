@@ -57,6 +57,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -210,6 +211,89 @@ def species_key(name) -> str:
     return " ".join(parts[:2])
 
 
+# ------------------------------------------------------------------ pair matching
+# Raters (and the model) often write the same pair differently ("corn" / "maize", "KLAR 5 (Hypocreales)"
+# / "Hypocreales", "Taiwanese Ilex formosana" / "Ilex formosana"). The raw first word (genus()) counts
+# those as different pairs. pair_name_key() reduces each name to one comparable genus-level word and is
+# the g_key everywhere; names that still differ by a typo are matched by similarity (same_name).
+# Used by this script and by two_rater_agreement.py. Edit the maps here, nowhere else.
+COMMON_TO_GENUS = {
+    "corn": "zea", "maize": "zea", "rice": "oryza", "mango": "mangifera", "wheat": "triticum",
+    "barley": "hordeum", "oat": "avena", "oats": "avena", "sorghum": "sorghum", "soybean": "glycine",
+    "soy": "glycine", "tomato": "solanum", "potato": "solanum", "grapevine": "vitis", "grape": "vitis",
+    "tea": "camellia", "coffee": "coffea", "cacao": "theobroma", "cocoa": "theobroma",
+    "banana": "musa", "sugarcane": "saccharum", "cotton": "gossypium", "citrus": "citrus",
+    "pine": "pinus", "oak": "quercus", "spruce": "picea", "bermuda": "cynodon",
+}
+# words that can precede the name but are not part of it
+NAME_PREFIX_STOP = {"taiwanese", "chinese", "indian", "brazilian", "japanese", "korean", "thai",
+                    "the", "a", "an", "wild", "cultivated", "endophytic", "fungus", "fungal", "isolate",
+                    "strain", "powdery", "mildew", "red", "green", "brown", "marine", "and", "or"}
+SIMILAR = 0.85          # difflib ratio at which two genus words count as the same (typos, -a/-ae)
+
+
+def pair_name_key(name) -> str:
+    """One genus-level word for a fungus or host name, for matching pairs across raters / the model."""
+    if _blank(name):
+        return ""
+    s = str(name).strip()
+    # "powdery mildew fungus, Oidium mangiferae" -> last comma part that looks like a Latin name
+    parts = [p.strip() for p in s.split(",") if p.strip()]
+    latin = [p for p in parts if re.match(r"^[A-Z][a-z]+", p)]
+    if len(parts) > 1 and latin:
+        s = latin[-1]
+    # "KLAR 5 (Hypocreales)": code before a parenthesised name -> the name in brackets
+    m = re.match(r"^\s*([^()]*)\(([^()]*)\)", s)
+    if m and (re.search(r"\d", m.group(1)) or m.group(1).strip().isupper()) and re.search(r"[A-Za-z]{3}", m.group(2)):
+        s = m.group(2)
+    s = re.sub(r"\([^()]*\)", " ", s)                       # drop other bracketed bits (codes, families)
+    words = [w for w in re.sub(r"[^a-z ]", " ", s.lower()).split() if w]
+    while words and words[0] in NAME_PREFIX_STOP:
+        words = words[1:]
+    if not words:
+        return norm(name)
+    joined = " ".join(words)
+    for common, g in COMMON_TO_GENUS.items():
+        if joined == common or joined.startswith(common + " "):
+            return g
+    return words[0]
+
+
+def same_name(a: str, b: str) -> bool:
+    return a == b or (len(a) > 4 and len(b) > 4 and SequenceMatcher(None, a, b).ratio() >= SIMILAR)
+
+
+def cluster_pairs(gi: pd.DataFrame) -> pd.Series:
+    """Many-rater version of the two-rater matcher: a shared pair_id for rows from different
+    annotators that name the same pair, within one paper x reading stage. One-to-one per annotator
+    (a rater's row joins a cluster that has no row of theirs yet); exact g_key first, then similar
+    spelling. Annotators are taken in sorted order, slots in order. Blank pairs get ""."""
+    pair_id = pd.Series("", index=gi.index, dtype=object)
+    for (pid, st), g in gi.groupby(["paper_id", "reading_stage"], sort=False):
+        clusters: list[dict] = []                       # {"keys": [(fk, hk)], "annots": set()}
+        for ann, ga in g.groupby("annotator", sort=True):
+            todo = [i for i in ga.sort_values("slot").index if gi.at[i, "g_key"] != ("", "")]
+            for test in (lambda k, kk: k == kk,
+                         lambda k, kk: same_name(k[0], kk[0]) and same_name(k[1], kk[1])):
+                left = []
+                for i in todo:
+                    k = gi.at[i, "g_key"]
+                    c = next((c for c in clusters if ann not in c["annots"]
+                              and any(test(k, kk) for kk in c["keys"])), None)
+                    if c is None:
+                        left.append(i)
+                    else:
+                        c["keys"].append(k)
+                        c["annots"].add(ann)
+                        pair_id[i] = c["id"]
+                todo = left
+            for i in todo:
+                cid = f"{pid}|{st}|{len(clusters) + 1}"
+                clusters.append({"id": cid, "keys": [gi.at[i, "g_key"]], "annots": {ann}})
+                pair_id[i] = cid
+    return pair_id
+
+
 def tok_multi(field: str, cell) -> set[str]:
     """A workbook cell that may hold several comma-separated dropdown values."""
     if _blank(cell):
@@ -300,6 +384,28 @@ def annotator_name(path: Path) -> str:
             .replace("kappa_", "").replace("_main", ""))
 
 
+GATE_RECODES = GT_DIR / "gate_recodes.csv"
+_GATE_CACHE: dict | None = None
+
+
+def gate_recodes() -> dict:
+    """(annotator, row_id) -> (original, recoded) text_reviewed values.
+
+    The rater workbooks are never edited; gate corrections live in gate_recodes.csv with the
+    evidence for each (the rater's own Q1 / notes). Two kinds (METHODS_CHANGELOG 2026-12-02):
+    'gate_used_as_done' (rater chose complete for a paper their own answers exclude) and
+    'gate_left_blank' (gate blank or 'in progress' on a fully answered row)."""
+    global _GATE_CACHE
+    if _GATE_CACHE is None:
+        _GATE_CACHE = {}
+        if GATE_RECODES.exists():
+            t = pd.read_csv(GATE_RECODES, dtype=str, keep_default_na=False)
+            for _, x in t.iterrows():
+                _GATE_CACHE[(x["annotator"].strip(), x["row_id"].strip())] = (
+                    x["original"].strip().lower(), x["recoded"].strip().lower())
+    return _GATE_CACHE
+
+
 def load_completed(path: Path):
     wide = pd.read_excel(path, sheet_name="Review")
     wide.columns = [str(c) for c in wide.columns]
@@ -323,6 +429,12 @@ def load_completed(path: Path):
             continue
         stage = "abstract" if _blank(r.get(stage_col)) else str(r.get(stage_col)).strip()
         reviewed = "" if _blank(r.get("text_reviewed")) else str(r.get("text_reviewed")).strip().lower()
+        rc = gate_recodes().get((who, str(r.get("row_id", "")).strip()))
+        if rc is not None:                            # documented gate recode (gate_recodes.csv)
+            if reviewed != rc[0]:
+                raise ValueError(f"gate_recodes.csv: {who} {r.get('row_id')} gate is "
+                                 f"{reviewed!r}, table expects {rc[0]!r}")
+            reviewed = rc[1]
 
         prow = {"annotator": who, "paper_id": pid, "row_id": str(r.get("row_id", "")),
                 "reading_stage": stage, "text_reviewed": reviewed,
@@ -378,7 +490,7 @@ def load_completed(path: Path):
                 "annotator": who, "paper_id": pid, "row_id": str(r.get("row_id", "")),
                 "reading_stage": stage, "slot": s,
                 "fungus": fu, "host": ho,
-                "g_key": (genus(fu), genus(ho)), "sp_key": (species_key(fu), species_key(ho)),
+                "g_key": (pair_name_key(fu), pair_name_key(ho)), "sp_key": (species_key(fu), species_key(ho)),
                 "tissue": tok_multi("tissue", r.get(cols.get("tissue", ""), "")),
                 "fungal_lifestyle": tok1("fungal_lifestyle", r.get(cols.get("fungal_lifestyle", ""), "")),
                 "effect_on_host": effect,
@@ -402,7 +514,7 @@ def load_extraction(path: Path):
     ds = _col(ex, "data_source").astype(str).str.lower()
     ex["stage"] = np.where(ds.str.contains("full"), "full text", "abstract")
     fu, ho = _col(ex, "fungus", "fungal_taxon"), _col(ex, "host_plant", "plant_host")
-    ex["g_key"] = list(zip(fu.map(genus), ho.map(genus)))
+    ex["g_key"] = list(zip(fu.map(pair_name_key), ho.map(pair_name_key)))
     ex["sp_key"] = list(zip(fu.map(species_key), ho.map(species_key)))
     ex["tissue_set"] = _col(ex, "tissue").fillna("").map(
         lambda x: {t.strip() for t in re.split(r"[|;,]", str(x)) if t.strip() and t.strip() != "nan"})
@@ -539,12 +651,13 @@ def consensus_reference(gt_i: pd.DataFrame, gt_p: pd.DataFrame, out_dir: Path):
     """Reference standard = majority of the annotators who rated the item (not one rater).
 
     Paper level: modal answer per question; a method counts if > half the raters ticked it.
-    Interaction level: a pair is in the reference if > half of the raters listed it (matched on
-    genus x genus); its fields are the modal values. Solo-block papers have one rater, so the
+    Interaction level: a pair is in the reference if > half of the raters listed it (matched by
+    cluster_pairs on pair_name_key, one-to-one per rater); its fields are the modal values. Solo-block papers have one rater, so the
     reference is just that annotator. Everything the raters split on goes to
     reconciliation_items.csv - the list to resolve when discussing disagreements."""
     gp = gt_p.sort_values(["paper_id", "reading_stage", "annotator"])
     gi = gt_i.sort_values(["paper_id", "reading_stage", "annotator", "slot"])
+    gi = gi.assign(pair_id=cluster_pairs(gi)) if len(gi) else gi.assign(pair_id="")
     n_raters = gp[gp["text_reviewed"] == "complete"].groupby(
         ["paper_id", "reading_stage"])["annotator"].nunique().to_dict()
     recon = []
@@ -576,9 +689,10 @@ def consensus_reference(gt_i: pd.DataFrame, gt_p: pd.DataFrame, out_dir: Path):
     for (pid, st), g in gi.groupby(["paper_id", "reading_stage"]):
         n = max(int(n_raters.get((pid, st), 0)), g["annotator"].nunique(), 1)
         slot = 0
-        for key, gg in g.groupby("g_key", sort=False):
-            if key == ("", ""):
+        for cid, gg in g.groupby("pair_id", sort=False):
+            if not cid:
                 continue
+            key = _mode(gg["g_key"].tolist())
             support = gg["annotator"].nunique()
             if support * 2 <= n:
                 recon.append(dict(paper_id=pid, reading_stage=st, item="pair_listed_by_minority",
@@ -861,11 +975,14 @@ def kappa_block(gt_i, gt_p, calib_cut: int, out_dir: Path):
                 out.append(dict(phase=phase, level="paper", field=f, n_items=len(items),
                                 ac1=round(a, 3), ac1_ci_lo=round(alo, 3), ac1_ci_hi=round(ahi, 3),
                                 kappa=round(k, 3), kappa_ci_lo=round(klo, 3), kappa_ci_hi=round(khi, 3)))
-        # interaction-level fields: one item = a (paper, genus-pair) >=3 raters listed
+        # interaction-level fields: one item = a matched pair (cluster_pairs) >=3 raters listed
+        pi_s = pi_s.assign(pair_id=cluster_pairs(pi_s)) if len(pi_s) else pi_s.assign(pair_id="")
         for f in INTERACTION_FIELDS:
             groups: dict = {}
             for _, r in pi_s.iterrows():
-                key = (r["paper_id"], r["reading_stage"], r["g_key"])
+                if not r["pair_id"]:
+                    continue
+                key = r["pair_id"]
                 v = r[f]
                 v = (",".join(sorted(v)) if isinstance(v, set) else v)
                 groups.setdefault(key, []).append((r["annotator"], v))
@@ -1065,7 +1182,8 @@ def _self_test(out_dir: Path) -> int:
 
 def run(completed_dir: Path, extraction: Path | None, out_dir: Path, calib_cut: int,
         reference: str = "consensus", ubiquity: Path | None = None) -> int:
-    files = sorted(completed_dir.glob("groundtruth_*.xlsx"))
+    # "*groundtruth_*": returned files may carry a date prefix (2026_10_31_groundtruth_kappa_X.xlsx)
+    files = sorted(f for f in completed_dir.glob("*groundtruth_*.xlsx") if not f.name.startswith("~$"))
     if not files:
         print(f"No completed workbooks in {completed_dir}")
         return 1
