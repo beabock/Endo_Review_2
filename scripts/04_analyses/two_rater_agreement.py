@@ -72,6 +72,8 @@ GROUPS: dict[str, dict[str, str]] = {
     "evidence_basis": {"not_stated": "no_direct_evidence", "asserted": "no_direct_evidence",
                        "inferred_from_taxon": "no_direct_evidence"},
 }
+# the two workbook evidence columns (effect / lifestyle) are scored separately, same grouping
+GROUPS["evidence_basis_effect"] = GROUPS["evidence_basis_lifestyle"] = GROUPS["evidence_basis"]
 # the gate (text_reviewed) is handled separately: complete / not_FiP / review, and complete-vs-excluded
 
 PAPER_FIELDS = [f for f in S.PAPER_KAPPA_FIELDS if f != "q1"]          # q1 mirrors the gate

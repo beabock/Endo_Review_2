@@ -33,7 +33,8 @@
 # Kappa unit, by field:
 #   paper-level (PAPER_KAPPA_FIELDS; columns found by keyword - see find_columns, 2026-10-08
 #   layout: Q1-Q11 + method columns, with q1 derived from text_reviewed): 1 item = 1 paper
-#   interaction-level (tissue, fungal_lifestyle, effect_on_host, evidence_basis):
+#   interaction-level (tissue, fungal_lifestyle, effect_on_host, evidence_basis_effect,
+#   evidence_basis_lifestyle - two workbook columns, scored separately since 2026-12-01):
 #     1 item = 1 interaction that >=3 raters listed
 #   Reported on the MEASUREMENT papers; calibration reported separately as a pilot;
 #   full kappa block as a sensitivity check.
@@ -120,9 +121,34 @@ PAPER_KAPPA_FIELDS = ["q1", "primary_aim", "fungus_source", "uncultured_taxa",
                       "strain_variation", "sampling_country", "coordinates_given",
                       "sampling_location_status", "biome", "sterilisation_checked",
                       "ubiquity_claim", "inoculation"]
-INTERACTION_FIELDS = ["tissue", "fungal_lifestyle", "effect_on_host", "evidence_basis"]
+# evidence_basis is TWO workbook columns per block since 2026-10-08 ("how the EFFECT was shown" /
+# "how the LIFESTYLE was shown"); decided 2026-12-01 (S1): keep both and score them separately.
+# `evidence_basis` (no suffix) is DERIVED by the reviewer-guide rule - the effect evidence, or the
+# lifestyle evidence when the effect is not reported - so a single-field (v5) extraction can still
+# be compared. It is not an inter-rater field (it would double-count the two real ones).
+INTERACTION_FIELDS = ["tissue", "fungal_lifestyle", "effect_on_host",
+                      "evidence_basis_effect", "evidence_basis_lifestyle"]
+MODEL_COMPARE_FIELDS = INTERACTION_FIELDS + ["evidence_basis"]
 SLOT_RE = re.compile(
     r"^(fungus|host_plant|tissue|fungal_lifestyle|effect_on_host|evidence_basis)_(\d+)\b")
+
+
+def evidence_slot(header: str) -> str:
+    """Which evidence column a workbook header is: effect / lifestyle / legacy single column."""
+    h = header.upper()
+    eff, life = "EFFECT WAS SHOWN" in h, "LIFESTYLE WAS SHOWN" in h
+    if life and not eff:
+        return "evidence_basis_lifestyle"
+    if eff and not life:
+        return "evidence_basis_effect"
+    return "evidence_basis"            # pre-2026-10-08 single column ("effect; if not reported, lifestyle")
+
+
+def derived_evidence(effect_tok, ev_effect, ev_lifestyle):
+    """Reviewer-guide rule for the single evidence_basis: effect evidence, else lifestyle evidence."""
+    if effect_tok not in (None, "", "not_reported") and ev_effect not in (None, ""):
+        return ev_effect
+    return ev_lifestyle if ev_lifestyle not in (None, "") else ev_effect
 
 
 def find_columns(columns):
@@ -283,7 +309,8 @@ def load_completed(path: Path):
     for c in wide.columns:
         m = SLOT_RE.match(c)
         if m:
-            slot_cols.setdefault(int(m.group(2)), {})[m.group(1)] = c
+            key = evidence_slot(c) if m.group(1) == "evidence_basis" else m.group(1)
+            slot_cols.setdefault(int(m.group(2)), {})[key] = c
 
     qcols, mcols = find_columns(wide.columns)
     stage_col = "text_type" if "text_type" in wide.columns else "reading_stage"
@@ -339,6 +366,14 @@ def load_completed(path: Path):
                 continue
             fu = "" if _blank(fu) else str(fu).strip()
             ho = "" if _blank(ho) else str(ho).strip()
+            effect = tok1("effect_on_host", r.get(cols.get("effect_on_host", ""), ""))
+            ev = {k: tok1("evidence_basis", r.get(cols[k], "")) if k in cols else None
+                  for k in ("evidence_basis_effect", "evidence_basis_lifestyle", "evidence_basis")}
+            if ev["evidence_basis"] is not None and ev["evidence_basis_effect"] is None \
+                    and ev["evidence_basis_lifestyle"] is None:
+                derived = ev["evidence_basis"]           # old single-column layout: it IS the derived field
+            else:
+                derived = derived_evidence(effect, ev["evidence_basis_effect"], ev["evidence_basis_lifestyle"])
             inter_rows.append({
                 "annotator": who, "paper_id": pid, "row_id": str(r.get("row_id", "")),
                 "reading_stage": stage, "slot": s,
@@ -346,8 +381,10 @@ def load_completed(path: Path):
                 "g_key": (genus(fu), genus(ho)), "sp_key": (species_key(fu), species_key(ho)),
                 "tissue": tok_multi("tissue", r.get(cols.get("tissue", ""), "")),
                 "fungal_lifestyle": tok1("fungal_lifestyle", r.get(cols.get("fungal_lifestyle", ""), "")),
-                "effect_on_host": tok1("effect_on_host", r.get(cols.get("effect_on_host", ""), "")),
-                "evidence_basis": tok1("evidence_basis", r.get(cols.get("evidence_basis", ""), "")),
+                "effect_on_host": effect,
+                "evidence_basis_effect": ev["evidence_basis_effect"],
+                "evidence_basis_lifestyle": ev["evidence_basis_lifestyle"],
+                "evidence_basis": derived,
             })
     return pd.DataFrame(inter_rows), pd.DataFrame(paper_rows)
 
@@ -369,7 +406,8 @@ def load_extraction(path: Path):
     ex["sp_key"] = list(zip(fu.map(species_key), ho.map(species_key)))
     ex["tissue_set"] = _col(ex, "tissue").fillna("").map(
         lambda x: {t.strip() for t in re.split(r"[|;,]", str(x)) if t.strip() and t.strip() != "nan"})
-    for f in ("fungal_lifestyle", "effect_on_host", "evidence_basis"):
+    for f in ("fungal_lifestyle", "effect_on_host", "evidence_basis",
+              "evidence_basis_effect", "evidence_basis_lifestyle"):     # v5 has only the single field
         if f not in ex.columns:
             ex[f] = None
     ex["fungal_lifestyle"] = ex["fungal_lifestyle"].map(collapse_lifestyle)   # v5.2 -> v5.3
@@ -456,7 +494,7 @@ def field_accuracy(gt_i, ex, out_dir):
                 if cand.empty:
                     continue
                 mr = cand.iloc[0]
-                for f in INTERACTION_FIELDS:
+                for f in MODEL_COMPARE_FIELDS:
                     hv = gr[f]
                     mv = mr.get("tissue_set") if f == "tissue" else mr.get(f)
                     h_has = bool(hv) if f == "tissue" else hv not in (None, "", "not_stated")
@@ -559,7 +597,8 @@ def consensus_reference(gt_i: pd.DataFrame, gt_p: pd.DataFrame, out_dir: Path):
             row = {"annotator": "consensus", "paper_id": pid, "row_id": gg["row_id"].iloc[0],
                    "reading_stage": st, "slot": slot, "fungus": fu, "host": ho, "g_key": key,
                    "sp_key": (species_key(fu), species_key(ho)), "tissue": tis}
-            for f in ("fungal_lifestyle", "effect_on_host", "evidence_basis"):
+            for f in ("fungal_lifestyle", "effect_on_host", "evidence_basis_effect",
+                      "evidence_basis_lifestyle", "evidence_basis"):
                 vals = gg[f].tolist()
                 row[f] = _mode(vals)
                 if len({v for v in vals if not _blank(v)}) > 1:
@@ -938,7 +977,8 @@ def _self_test(out_dir: Path) -> int:
     # the 2026-10-08 workbook headers, verbatim
     fh = "fungus_{n} (name exactly as the authors write it)"
     hh = "host_plant_{n} (name exactly as the authors write it)"
-    eh = "evidence_basis_{n} (how the EFFECT was shown; if effect = not reported, how the LIFESTYLE was shown)"
+    eh = "evidence_basis_{n} (how the EFFECT was shown)"              # 2026-10-08: two columns
+    lh = "evidence_basis_{n} (how the LIFESTYLE was shown)"
     H = {
         "aim": "Q1  paper's main purpose", "src": "Q2  where did the fungi come from?",
         "lang": "Q3  language of the text you are reading",
@@ -961,7 +1001,7 @@ def _self_test(out_dir: Path) -> int:
              "doi_link", "year", "journal", "title", "abstract"]
             + list(H.values()) + meth
             + [h for n in range(1, 6) for h in (fh.format(n=n), hh.format(n=n), f"tissue_{n}",
-               f"fungal_lifestyle_{n}", f"effect_on_host_{n}", eh.format(n=n))]
+               f"fungal_lifestyle_{n}", f"effect_on_host_{n}", eh.format(n=n), lh.format(n=n))]
             + ["extra_pairs_or_NGS_community_summary (a count and a few words)",
                "anything_you_were_unsure_about"])
     papers = [f"P{i:03d}" for i in range(20)]
@@ -997,6 +1037,9 @@ def _self_test(out_dir: Path) -> int:
             row[hh.format(n=1)] = "Quercus robur"
             row["fungal_lifestyle_1"] = lifestyles[(i + (who == "nancy")) % len(lifestyles)]
             row["effect_on_host_1"] = "not reported (fungus just isolated / detected)"
+            row[eh.format(n=1)] = "not stated"
+            row[lh.format(n=1)] = ("observed / measured in this study (no manipulation)" if who != "jack"
+                                   else "from other studies or the fungus's reputation (not shown in this paper)")
             ws.append([row[h] for h in hdrs])
         wb.save(tmp / "completed" / f"groundtruth_kappa_{who}.xlsx")
     ex = pd.DataFrame([{"paper_id": p, "data_source": "abstract-reextract",

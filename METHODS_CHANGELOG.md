@@ -10,6 +10,33 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-02 — evidence_basis is two fields (effect / lifestyle), scored separately (decision S1)
+`scripts/04_analyses/score_groundtruth.py`, `scripts/04_analyses/two_rater_agreement.py`.
+
+**Decision (Bea).** The 2026-10-08 workbooks have two evidence columns per block ("how the EFFECT was
+shown" / "how the LIFESTYLE was shown"). Both are kept and scored as `evidence_basis_effect` and
+`evidence_basis_lifestyle`. Raised as S1 in the v6 design (2026-11-05).
+
+**Bug fixed.** `SLOT_RE` matched both columns to the same key, so the scorer silently kept the LAST one and
+reported the lifestyle column as `evidence_basis`. Columns are now told apart by header
+(`evidence_slot`). A single `evidence_basis` is still derived by the guide rule (effect evidence, else
+lifestyle evidence when the effect is not reported); it is used only to compare against single-field (v5)
+extractions (`MODEL_COMPARE_FIELDS`) and is not an inter-rater field. Old single-column workbooks are
+still read (legacy column = the derived field). The self-test now uses the two-column layout.
+
+**Effect on the kappa block (BMB x IRM, 33 matched pairs).** Effect evidence AC1 0.87 (95% CI
+0.72-0.97); lifestyle evidence AC1 0.56 (0.32-0.74), i.e. the 0.56 reported on 2026-12-01 as
+"evidence_basis" was the lifestyle column alone. The disagreement is in how raters justify the lifestyle
+label (isolated here = observed vs. "endophytic" by reputation vs. experimental), not in how they read the
+evidence for effects.
+
+**Still to do.** `reviewer_guide.md/.docx` still describe one evidence field. Update after Jack returns his
+kappa block, so the instructions don't change mid-block. Add a worked example for the lifestyle column
+(isolated in this study = observed). v6 already emits both fields (`evidence_basis_effect`,
+`evidence_basis_lifestyle`); `extract_schema.py` v5.4 keeps the single field for the v5 baseline only.
+
+---
+
 ## 2026-12-01 — Kappa block, two raters (BMB x IRM): agreement, pair-matcher fix, proposed reconciliation
 `scripts/04_analyses/two_rater_agreement.py` (new 2026-12-01; matcher rewritten same day). Outputs in
 `results/manual_validation/groundtruth/metrics/two_rater_BMB_IRM/` (gitignored): `agreement.csv`,
