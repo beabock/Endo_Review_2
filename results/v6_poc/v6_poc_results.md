@@ -1,4 +1,8 @@
-# v6 PoC — go/no-go results (arms 0–2)
+# v6 PoC — go/no-go results (arms 0–3)
+
+> **Arm 3 added 2026-12-03** (vLLM 0.34.0, `Qwen2.5-32B-Instruct-AWQ`, one A100-PCIE-40GB, job 34584747,
+> git ae08cea; summary commit d013fba). See §8. It changes the Q3 verdict: a 32B model is affordable on
+> an A100 with vLLM.
 
 2026-12-03, Thread B. Source: `results/v6_poc/poc_summary.md` (commit f05b5cf), jobs 34576303 (arm 0),
 34576304 (arm 1), 34576305 (arm 2); all on one H200 NVL (141 GB), Ollama 0.24.0, git 272ac6f, schema
@@ -13,15 +17,15 @@ accuracy. 25 papers cannot rank models (plan §1).
 |---|---|---|
 | Q1 Schema feasible for local models? | **GO** | 0–0.3 % unrecoverable calls on v6 (gate G1 ≤ 2 %); no input truncation; no interaction field collapses; two card fields need a check against Bea's 25 before trusting them (`ubiquity_claim`, `text_status`). No workbook vocabulary change needed now. |
 | Q2 Does staging help? | **GO (full text provisionally)** | Abstracts: same model, more names (48 vs 37), 0 vs 8 % failed calls, 2.6× faster. Full text: before the PoC's 12-pair cap, v6-mistral listed 340 entities vs v5's 256 names (more in 9 of 10 papers) at about half the GPU time; real vs junk needs the annotations (§3). |
-| Q3 Throughput | **Measured; Ollama fails the suggested 60 GPU-h budget for both models** | Full corpus ≈ 160 GPU-h (mistral v6) and ≈ 420 GPU-h (qwen2.5-32B v6) on one H200. Cause: ~30 Stage-2 calls per full text (design assumed 2.5) and slow 32B decode on Ollama (~30 tok/s aggregate). |
+| Q3 Throughput | **Measured. vLLM makes a 32B affordable on an A100; Ollama does not** | Full corpus ≈ 160 GPU-h (mistral, Ollama, H200), ≈ 420 GPU-h (qwen2.5-32B, Ollama, H200), **≈ 107 GPU-h (qwen2.5-32B AWQ, vLLM, A100-40)** — the same model 3.6–5× faster on a smaller GPU (§8). Remaining cost driver: ~30 Stage-2 calls per full text (design assumed 2.5). |
 | Q4 Quote verification works? | **GO, with three fixes** | Entity and pair quotes 0.84–1.0 supported. Card quotes only ~0.40, but a hand-read shows that is mostly label text written as a "quote", paraphrase, or PDF artefacts — 2 of 38 read were wrong content. |
 
 Plan §6 acceptance for moving on to the DEV bake-off: ≤ 2 % unrecoverable on ≥ 1 arm — **met** (all v6
 arms); no judgment field collapses in every arm — **met** (narrowly: `ubiquity_claim` is "no" in 69 of
 70 paper-runs); staged ≥ v5 on pairs found — **met for abstracts; met for full text on counts (340 vs 256), accuracy
 pending**;
-a measured throughput for a production-viable engine — **met for Ollama-mistral only; G4 cannot pass
-for any ≥ 32B model without vLLM**.
+a measured throughput for a production-viable engine — **met: vLLM on an A100 (arm 3), ≈ 107 GPU-h for a
+32B before any code fixes**.
 
 ## 1. Per-arm numbers
 
@@ -141,6 +145,7 @@ works). qwen2.5-32B Q4: 28 → 32 (short), 13–19 on medium/long prompts, p50 l
 | v5 mistral | 95 h | 230 h | **≈ 325 GPU-h** | – |
 | v6 mistral | 37 h | 125 h | **≈ 160 GPU-h** | ~40 |
 | v6 qwen2.5-32B | 123 h | 297 h | **≈ 420 GPU-h** | ~100 |
+| v6 qwen2.5-32B AWQ, **vLLM, A100-40** (arm 3) | 23 h | 83 h | **≈ 107 GPU-h** | ~21 (vLLM, H200 bf16) |
 
 Caveats: the full-text GPU-s/paper includes PDF parsing on the CPU inside the GPU job (10–100 s per
 paper for pymupdf4llm), so those numbers are upper bounds; parsing can move to a CPU job. One H200;
@@ -148,8 +153,9 @@ an A100 would be slower.
 
 **Read against G4 (suggested budget 60 GPU-h):** no Ollama configuration passes. Mistral needs the
 full-text term ~4× smaller (chunk packing + CPU-side parsing make that plausible). Any ≥ 32B model on
-Ollama fails on abstracts alone (123 h). **A 32B in the bake-off needs vLLM** — see
-`NPH_v6_vllm_proposal.md` (≈ 30 GB download, waits for Bea's OK). This confirms design §8 take-away (i).
+Ollama fails on abstracts alone (123 h). **A 32B in the bake-off needs vLLM** — measured in arm 3 (§8):
+≈ 107 GPU-h on one A100-40 as run, with headroom from more client concurrency and the code fixes.
+This confirms design §8 take-away (i).
 
 ## 5. Q4 — does quote verification work?
 
@@ -209,6 +215,53 @@ paraphrase).
 4. Bea, 2026-12-03: **vLLM approved** (first step: check what Monsoon already has before downloading).
    On G4 she prefers a cluster-courtesy rule over an abstract number: long runs on the common A100s, not
    the scarcer H200s, in normal-sized jobs. B will be stated from that (GPU type × a reasonable wall time).
+
+## 8. Arm 3 — vLLM, same model family as arm 2 (added 2026-12-03)
+
+vLLM 0.34.0 (`~/venvs/vllm`, torch 2.14 + CUDA 13.0), `Qwen/Qwen2.5-32B-Instruct-AWQ` revision
+`5c7cb76a…`, one **A100-PCIE-40GB** (Bea's rule: long runs on A100s), `--max-model-len 20480`, prefix
+caching on, client concurrency 8 (as arms 1–2). Server up after ≈ 170 s (Ollama: ≈ 50 s).
+
+| | arm 2: Ollama, Q4_K_M, H200 | arm 3: vLLM, AWQ, A100-40 | arm 3 vs arm 2 |
+|---|---|---|---|
+| abstracts: unrecoverable | 0 % | 0 % | – |
+| abstracts: GPU-s/paper | 22.7 | **4.3** | 5.3× faster |
+| abstracts: completion tok/s | 37.8 | 230.0 | 6.1× |
+| full text: unrecoverable | 0.3 % (1 call) | 0.2 % (1 call, the same jof8101112 table chunk) | – |
+| full text: GPU-s/paper | 179.3 | **50.3** | 3.6× faster (PDF parsing now a larger share) |
+| full text: completion tok/s | 28.7 | 117.1 | 4.1× |
+| full corpus | ≈ 420 GPU-h | **≈ 107 GPU-h** | |
+
+Faster than Ollama-*mistral* too (6.8 / 75.7 GPU-s/paper), on a smaller GPU.
+
+**Bench (aggregate completion tok/s).** Scales with concurrency, unlike Ollama: short prompts 47 (1) →
+153 (8) → 203 (32); medium 26 → 173 → 323; long 27 → 125 → 194; shared-prefix prefill up to 8.9k tok/s.
+The PoC client ran at concurrency 8, so production at 16–32 should be another ≈ 1.5–2× faster.
+Together with chunk packing and CPU-side PDF parsing, a 32B full-corpus run well under 100 A100-hours
+looks realistic (to be measured, not assumed).
+
+**Quotes.** Entity 1.00 / 0.99; lifestyle/effect 1.00/1.00 (abstracts), 0.90/1.00 (full text: lifestyle
+right at the G3 line); card quotes supported 0.70 / 0.81 overall and 0.89 / 0.87 among non-empty ones —
+much better than arm 2 (0.40), because this engine/quantisation leaves far fewer card quotes empty
+(35 vs 92 on abstracts). The remaining failures are the same kinds as §5: `text_status` "complete" as the
+quote (7 of 14 on abstracts), PDF `<br`/italics artefacts, and a few paraphrases. Pairs flagged 6/45
+(abs) and 24/80 (ft), mostly `lifestyle_quote_label_mismatch`.
+
+**Pairs.** Distinct names: abstracts 42 (arm 2: 41), full text 72 (arm 2: 71, still under the 12-pair cap).
+Same model family, so close but not identical: different quantisation (AWQ vs Q4_K_M) and decoder
+(xgrammar vs Ollama's grammar) change some answers, e.g. `text_status` now 19 complete / 5 not fungus /
+1 review. This arm therefore measures engine + quantisation together, not the engine alone.
+
+**Fields.** `country_named` is "named" for 35/35 papers again: a qwen trait on both engines, not an
+engine artefact. Check it against Bea's Q6a first. `ubiquity_claim` now has one "yes" on abstracts too.
+
+**Log check: no memory errors.** The job's check counted one line, but `server.log` has no line with
+"out of memory" or "CUDA error" (Bea, 2026-12-03): the check's bare `oom` pattern also matched words
+like "room". Pattern fixed to a whole word (`oom`) in `run_v6_poc.sbatch`.
+
+**Verdict for the bake-off:** run the 32B tier (and anything larger that fits) on vLLM, on A100s. Keep
+Ollama only for models with no HF-format weights. `gpt-oss:20b` (already in the shared Ollama store) can
+be a cheap Ollama arm first.
 
 Design-doc sections updated for schema dev1 (geography + host records): header, §0 row 5, §2 S6,
 §3 diagram, §3.1, §3.2, §3.5, §4, §8 note, §10.6; for S1: §0 note, §2 S1, §6.2 R2, §10.1.

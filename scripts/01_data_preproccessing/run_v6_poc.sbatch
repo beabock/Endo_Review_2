@@ -142,6 +142,10 @@ PY
 else
     : "${MODEL_PATH:?set MODEL_PATH for vllm}"
     if [ -n "${VLLM_SETUP:-}" ]; then eval "$VLLM_SETUP"; fi
+    # compile/kernel caches go to scratch, not $HOME (home quota is tight; >=95% holds the job)
+    CACHE_ROOT="${V6_CACHE_ROOT:-/scratch/$USER/cache}"; mkdir -p "$CACHE_ROOT"
+    export XDG_CACHE_HOME="$CACHE_ROOT" VLLM_CACHE_ROOT="$CACHE_ROOT/vllm" TRITON_CACHE_DIR="$CACHE_ROOT/triton" \
+           TORCHINDUCTOR_CACHE_DIR="$CACHE_ROOT/inductor" HF_HOME="$CACHE_ROOT/huggingface"
     command -v vllm >/dev/null || die "vllm not on PATH (set VLLM_SETUP)"
     echo "vllm $(python -c 'import vllm;print(vllm.__version__)' 2>/dev/null)"
     VLLM_PORT=$("$PY" -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')  # free port per job
@@ -211,7 +215,7 @@ fi
 
 echo "=== server log checks ==="
 echo "  lines mentioning truncation: $(grep -ci 'truncat' "$OUT/server.log" 2>/dev/null || true)"
-echo "  lines mentioning out of memory / CUDA error: $(grep -ciE 'out of memory|cuda error|oom' "$OUT/server.log" 2>/dev/null || true)"
+echo "  lines mentioning out of memory / CUDA error: $(grep -ciE 'out of memory|cuda error|\boom\b' "$OUT/server.log" 2>/dev/null || true)"
 nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader 2>/dev/null | sed 's/^/  GPU memory at end: /' || true
 
 echo "=== summary $(date -Is) ==="

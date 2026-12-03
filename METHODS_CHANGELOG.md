@@ -10,6 +10,23 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-03 — v6 PoC arm 3: vLLM engine measured on an A100
+`results/v6_poc/v6_poc_results.md` §8, `results/v6_poc/poc_summary.md` (job 34584747),
+`NPH_v6_vllm_proposal.md` (install record), `scripts/01_data_preproccessing/run_v6_poc.sbatch`.
+
+**What was run.** The same 25 + 10 DEV papers with vLLM 0.34.0 serving `Qwen/Qwen2.5-32B-Instruct-AWQ`
+(revision 5c7cb76a…) on one A100-PCIE-40GB. Bea approved the install (≈ 10 GB env, 19 GB weights).
+The run script now picks a free port per vLLM job and, uncommitted at the time, sends vLLM compile caches
+to scratch (home quota).
+
+**Results.** 0 % / 0.2 % unrecoverable calls (abstracts / full text). 4.3 and 50.3 GPU-s per paper,
+3.6–5.3× faster than the same model family on Ollama on an H200; full corpus ≈ 107 A100-hours as run (vs
+≈ 420 H200-hours on Ollama). Quote support similar or better. qwen marks every paper's country as
+"named" on both engines; to be checked against the annotations.
+
+**Consequence.** The DEV bake-off can include 32B models, run on vLLM on A100s. No manuscript number
+changes.
+
 ## 2026-12-03 — extraction v6 proof of concept run (arms 0–2); go/no-go results
 `results/v6_poc/v6_poc_results.md` (write-up), `results/v6_poc/poc_summary.md` (raw summary, jobs
 34576303–05), code `scripts/01_data_preproccessing/extract_v6_poc.py`, `run_v6_poc.sbatch`,
