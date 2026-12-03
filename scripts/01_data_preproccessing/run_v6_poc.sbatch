@@ -144,17 +144,18 @@ else
     if [ -n "${VLLM_SETUP:-}" ]; then eval "$VLLM_SETUP"; fi
     command -v vllm >/dev/null || die "vllm not on PATH (set VLLM_SETUP)"
     echo "vllm $(python -c 'import vllm;print(vllm.__version__)' 2>/dev/null)"
+    VLLM_PORT=$("$PY" -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')  # free port per job
     nohup vllm serve "$MODEL_PATH" --served-model-name "$MODEL" --max-model-len "$MAX_LEN" \
-        --gpu-memory-utilization 0.90 --enable-prefix-caching --seed 0 --port 8000 \
+        --gpu-memory-utilization 0.90 --enable-prefix-caching --seed 0 --port "$VLLM_PORT" \
         ${VLLM_EXTRA_ARGS:-} > "$OUT/server.log" 2>&1 & SERVER_PID=$!
     echo "waiting for vLLM (loading weights can take 5-15 min for 32B)..."
     for i in $(seq 1 120); do
-        curl -s http://127.0.0.1:8000/health >/dev/null && { echo "vLLM up after ~$((i*10))s"; break; }
+        curl -s "http://127.0.0.1:$VLLM_PORT/health" >/dev/null && { echo "vLLM up after ~$((i*10))s"; break; }
         kill -0 "$SERVER_PID" 2>/dev/null || { tail -40 "$OUT/server.log"; die "vllm died"; }
         sleep 10
     done
-    curl -s http://127.0.0.1:8000/health >/dev/null || { tail -40 "$OUT/server.log"; die "vLLM never became healthy"; }
-    BACKEND=openai; BASE_URL="http://127.0.0.1:8000/v1"
+    curl -s "http://127.0.0.1:$VLLM_PORT/health" >/dev/null || { tail -40 "$OUT/server.log"; die "vLLM never became healthy"; }
+    BACKEND=openai; BASE_URL="http://127.0.0.1:$VLLM_PORT/v1"
 fi
 
 COMMON=(--backend "$BACKEND" --base-url "$BASE_URL" --model "$MODEL" --num-ctx "$NUM_CTX")

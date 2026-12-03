@@ -2,6 +2,67 @@
 
 2026-12-01, Thread B. Out of scope for the PoC (vLLM is not installed on Monsoon; inventory 2026-11-05).
 
+> **2026-12-03: Bea approved vLLM.** Long runs go on the A100s, not the H200s (her cluster-courtesy rule).
+> Re-check on Monsoon (login node, read-only): no `vllm` module (Lmod "Unable to find"), no LLM image in
+> `/common/contrib/containers/`; modules `apptainer/1.4.5`, `cuda/12.8.1`, `cuda/13.0.2`, `ollama/0.24.0`.
+> `/common/contrib/huggingface_models/`: `deepseek-prover-v2-671b`, `deepseek-prover-v2-7b` (Lean
+> theorem provers, not useful here), plus `quantized/`, `run`, `README` (contents not yet listed).
+> Ollama stores unchanged: shared `2025-12` = `gpt-oss:20b` (`latest`), `gpt-oss:120b`, `llama4:latest`;
+> ours = `mistral:latest`, `qwen2.5:32b`. `quantized/` holds only DeepSeek math/prover GGUFs; `run/` is
+> the state of the cluster's Open OnDemand LLM app (other users' sessions; not for batch use). So the
+> engine and HF-format weights still need downloading (step 1 below is done).
+
+## Approved steps (2026-12-03) — Bea runs these on Monsoon
+
+**A. vLLM environment** (login node, ≈ 10 GB in `~/venvs/vllm`, ≈ 10 min). Python 3.12 from conda, so
+the wheel does not depend on the system Python 3.10:
+
+```bash
+conda create -y -p ~/venvs/vllm python=3.12
+~/venvs/vllm/bin/python -m pip install vllm
+~/venvs/vllm/bin/python -c "import vllm, torch; print('vllm', vllm.__version__, 'torch', torch.__version__, 'cuda', torch.version.cuda)"
+```
+
+**B. Weights** (login node, ≈ 19 GB in `/scratch/bmb646/hf/`). Pins the exact HF commit and writes it
+next to the weights for the run manifest:
+
+```bash
+mkdir -p /scratch/bmb646/hf
+~/venvs/vllm/bin/python - <<'EOF'
+from huggingface_hub import HfApi, snapshot_download
+repo, d = "Qwen/Qwen2.5-32B-Instruct-AWQ", "/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ"
+sha = HfApi().model_info(repo).sha
+print("revision", sha)
+snapshot_download(repo, revision=sha, local_dir=d)
+open(d + "/REVISION.txt", "w").write(repo + " " + sha + "\n")
+print("done")
+EOF
+du -sh /scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ
+```
+
+**A + B done 2026-12-03 (Bea, login node `wind`):** `~/venvs/vllm` = vllm 0.34.0, torch 2.14.0+cu130
+(CUDA 13.0; the A100 nodes' driver 615.71 supports it), transformers 5.22.2, xgrammar 0.2.8, llguidance
+1.7.6. Weights `Qwen/Qwen2.5-32B-Instruct-AWQ` revision `5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c`,
+19 GB in `/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ` (`REVISION.txt` written). Downloaded without an HF
+token (public repo; only slower rate limits). The pip install also pulled client libraries such as
+`openai` and `anthropic` as vLLM dependencies; the pipeline calls only the local vLLM server.
+
+**C. One A100 job** (same 25 + 10 papers as arms 0–2; bench + staged run; ≤ 3 h). `run_v6_poc.sbatch`
+now picks a free port per vLLM job (was fixed at 8000):
+
+```bash
+cd /scratch/bmb646/Endo_Review_2 && git pull
+sbatch --job-name=v6_arm3 --gres=gpu:a100:1 --time=03:00:00 \
+  --export=ALL,STEP=both,ENGINE=vllm,MODEL=qwen2.5-32b-awq,ARM=arm3_v6_qwen32b_vllm,MAX_LEN=20480,MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="export PATH=$HOME/venvs/vllm/bin:\$PATH" \
+  scripts/01_data_preproccessing/run_v6_poc.sbatch
+```
+
+Then rerun the summary over all four arms (`v6_poc_summary.py results/v6_poc/arm*_* --out
+results/v6_poc/poc_summary.md`) and push it. Expect one or two client fixes on the first vLLM run.
+
+**Not downloaded:** `gpt-oss:20b` is already in the shared Ollama store, so it can be tried as an Ollama
+arm on an A100 with no download; an HF copy for vLLM only if it does well.
+
 ## Why it is worth having
 
 1. **Gate G4 (GPU-hour budget) needs the production engine's throughput.** Design §8 guesses that vLLM
