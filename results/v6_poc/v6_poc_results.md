@@ -257,7 +257,7 @@ engine artefact. Check it against Bea's Q6a first. `ubiquity_claim` now has one 
 
 **Log check: no memory errors.** The job's check counted one line, but `server.log` has no line with
 "out of memory" or "CUDA error" (Bea, 2026-12-03): the check's bare `oom` pattern also matched words
-like "room". Pattern fixed to a whole word (`oom`) in `run_v6_poc.sbatch`.
+like "room". Pattern fixed to a whole word (`\boom\b`) in `run_v6_poc.sbatch`.
 
 **Verdict for the bake-off:** run the 32B tier (and anything larger that fits) on vLLM, on A100s. Keep
 Ollama only for models with no HF-format weights. `gpt-oss:20b` (already in the shared Ollama store) can
