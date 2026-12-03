@@ -10,6 +10,32 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-03 — extraction v6 proof of concept run (arms 0–2); go/no-go results
+`results/v6_poc/v6_poc_results.md` (write-up), `results/v6_poc/poc_summary.md` (raw summary, jobs
+34576303–05), code `scripts/01_data_preproccessing/extract_v6_poc.py`, `run_v6_poc.sbatch`,
+`v6_poc_summary.py` (git 272ac6f, schema `poc`).
+
+**What was run.** First 25 DEV papers (`poc_prefix_25`) as abstracts, the 10 with PDFs also as full text;
+one H200, Ollama 0.24.0. Arm 0: v5 `monsoon_extract.py` with `mistral:latest` (baseline). Arm 1: v6
+staged pipeline, same model. Arm 2: v6 staged, `qwen2.5:32b`. No TEST paper touched (guard: 230 locked
+ids, overlap 0). No ground truth used yet; nothing here is an accuracy number.
+
+**Results.**
+- Unrecoverable calls: v6 0 % (abstracts) and 0.2–0.3 % (full text); v5 8 % of abstract calls. The schema
+  is producible by local models; no workbook vocabulary change needed.
+- Same model, abstracts: v6 found 48 distinct fungus names vs 37 for v5, at 6.8 vs 17.4 GPU-s/paper.
+  Full text not yet comparable: the PoC classified only the top 12 pairs per paper.
+- Throughput projects to ≈ 160 GPU-h (v6 mistral) and ≈ 420 GPU-h (v6 qwen2.5-32B) for the full corpus
+  on Ollama. Cause: ~30 Stage-2 calls per full text (chunker does not pack) and slow 32B decoding on
+  Ollama. A 32B model needs vLLM to fit a ~60 GPU-h budget.
+- Quote check: entity and pair quotes 84–100 % supported; paper-card quotes ~40 %, mostly because labels
+  were written as "quotes", paraphrase, and PDF-text artefacts, not invented content.
+
+**Still to do.** CPU-only count of Stage-2 entities to compare full-text recall with v5; score these 25
+against Bea's annotations (descriptive); code fixes before the DEV bake-off (chunk packing, CPU-side
+PDF parsing, no quotes for label-only fields, artefact normalisation, reference stripping, no pair cap).
+Bea to set the G4 budget and decide on the vLLM proposal. No manuscript number changes.
+
 ## 2026-12-02 — one pair matcher for all scoring (raters and model); three-rater interaction agreement
 `scripts/04_analyses/score_groundtruth.py`, `scripts/04_analyses/two_rater_agreement.py`.
 
