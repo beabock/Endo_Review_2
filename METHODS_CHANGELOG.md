@@ -24,17 +24,18 @@ ids, overlap 0). No ground truth used yet; nothing here is an accuracy number.
 - Unrecoverable calls: v6 0 % (abstracts) and 0.2–0.3 % (full text); v5 8 % of abstract calls. The schema
   is producible by local models; no workbook vocabulary change needed.
 - Same model, abstracts: v6 found 48 distinct fungus names vs 37 for v5, at 6.8 vs 17.4 GPU-s/paper.
-  Full text not yet comparable: the PoC classified only the top 12 pairs per paper.
+  Full text: before the PoC's 12-pair cap, v6 listed 340 fungus-host entities vs v5's 256 names (more in
+  9 of 10 papers); whether the extras are real fungi needs the annotations.
 - Throughput projects to ≈ 160 GPU-h (v6 mistral) and ≈ 420 GPU-h (v6 qwen2.5-32B) for the full corpus
   on Ollama. Cause: ~30 Stage-2 calls per full text (chunker does not pack) and slow 32B decoding on
-  Ollama. A 32B model needs vLLM to fit a ~60 GPU-h budget.
+  Ollama. A 32B model needs vLLM to be practical on shared GPUs.
 - Quote check: entity and pair quotes 84–100 % supported; paper-card quotes ~40 %, mostly because labels
   were written as "quotes", paraphrase, and PDF-text artefacts, not invented content.
 
-**Still to do.** CPU-only count of Stage-2 entities to compare full-text recall with v5; score these 25
-against Bea's annotations (descriptive); code fixes before the DEV bake-off (chunk packing, CPU-side
-PDF parsing, no quotes for label-only fields, artefact normalisation, reference stripping, no pair cap).
-Bea to set the G4 budget and decide on the vLLM proposal. No manuscript number changes.
+**Still to do.** Score these 25 against Bea's annotations (descriptive); code fixes before the DEV
+bake-off (chunk packing, CPU-side PDF parsing, no quotes for label-only fields, artefact normalisation, reference stripping, no pair cap).
+vLLM approved by Bea (check Monsoon's shared software and models first). Budget: long runs on A100s, not
+the H200s. No manuscript number changes.
 
 ## 2026-12-02 — one pair matcher for all scoring (raters and model); three-rater interaction agreement
 `scripts/04_analyses/score_groundtruth.py`, `scripts/04_analyses/two_rater_agreement.py`.

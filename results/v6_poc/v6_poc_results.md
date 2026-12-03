@@ -12,13 +12,14 @@ accuracy. 25 papers cannot rank models (plan §1).
 | Question (plan §1) | Verdict | One line |
 |---|---|---|
 | Q1 Schema feasible for local models? | **GO** | 0–0.3 % unrecoverable calls on v6 (gate G1 ≤ 2 %); no input truncation; no interaction field collapses; two card fields need a check against Bea's 25 before trusting them (`ubiquity_claim`, `text_status`). No workbook vocabulary change needed now. |
-| Q2 Does staging help? | **GO for abstracts; open for full text** | Abstracts: same model, more names (48 vs 37), 0 vs 8 % failed calls, 2.6× faster. Full text: the PoC classified only the top 12 pairs per paper (`--max-pairs 12`), so the pair count cannot be compared with v5 yet; one CPU-only count on Monsoon settles it (§3). |
+| Q2 Does staging help? | **GO (full text provisionally)** | Abstracts: same model, more names (48 vs 37), 0 vs 8 % failed calls, 2.6× faster. Full text: before the PoC's 12-pair cap, v6-mistral listed 340 entities vs v5's 256 names (more in 9 of 10 papers) at about half the GPU time; real vs junk needs the annotations (§3). |
 | Q3 Throughput | **Measured; Ollama fails the suggested 60 GPU-h budget for both models** | Full corpus ≈ 160 GPU-h (mistral v6) and ≈ 420 GPU-h (qwen2.5-32B v6) on one H200. Cause: ~30 Stage-2 calls per full text (design assumed 2.5) and slow 32B decode on Ollama (~30 tok/s aggregate). |
 | Q4 Quote verification works? | **GO, with three fixes** | Entity and pair quotes 0.84–1.0 supported. Card quotes only ~0.40, but a hand-read shows that is mostly label text written as a "quote", paraphrase, or PDF artefacts — 2 of 38 read were wrong content. |
 
 Plan §6 acceptance for moving on to the DEV bake-off: ≤ 2 % unrecoverable on ≥ 1 arm — **met** (all v6
 arms); no judgment field collapses in every arm — **met** (narrowly: `ubiquity_claim` is "no" in 69 of
-70 paper-runs); staged ≥ v5 on pairs found — **met for abstracts, not yet testable for full text**;
+70 paper-runs); staged ≥ v5 on pairs found — **met for abstracts; met for full text on counts (340 vs 256), accuracy
+pending**;
 a measured throughput for a production-viable engine — **met for Ollama-mistral only; G4 cannot pass
 for any ≥ 32B model without vLLM**.
 
@@ -74,22 +75,40 @@ oxysporum") that the summary's simple key splits and the master's `pair_name_key
 is real (D005a: v5 0 names, v6 5 genera). v6 also failed no call (v5: 2 of 25 papers lost) and took
 6.8 GPU-s/paper vs 17.4.
 
-**Full text — not answerable from this run.** Distinct names: v5 256, v6-mistral 98, v6-qwen 71. But:
+**Full text — the summary's counts mislead.** Distinct names in the summary: v5 256, v6-mistral 98, v6-qwen 71. But:
 * v6 writes rows only for the top `--max-pairs 12` entities per paper (`extract_v6_poc.py:786`). Mistral
   hit that cap in all 10 papers (120 rows = 10 × 12). Stage 2 found more; the PoC summary does not count
   them.
 * v5's 256 includes much junk (bacteria, "arbuscular mycorrhizal", "endophytic bacteria", "anamorphic
   and") but also real taxa v6 never classified (D007b, D012b, D013b, D025b).
 
-To settle it without GPU (read-only, login node, a few seconds):
+**Stage-2 entities before the cap** (counted on Monsoon 2026-12-03 from `papers.jsonl`, CPU only).
+An entity is a fungus × host pair, so it can count one fungus more than once; v5 is distinct names.
 
-```bash
-cd /scratch/bmb646/Endo_Review_2
-for d in results/v6_poc/arm[12]_*/v6_fulltext; do python3 -c "import json,sys; rs=[json.loads(l) for l in open(sys.argv[1]+'/papers.jsonl')]; print(sys.argv[1], 'entities', sum(r.get('n_entities') or 0 for r in rs)); [print(' ', r['row_id'], r.get('n_entities'), len(r.get('uncovered_name_candidates') or [])) for r in rs]" "$d"; done
-```
+| paper | v5 distinct names | v6 mistral entities | v6 qwen entities |
+|---|---|---|---|
+| D002b | 8 | 12 | 1 |
+| D004b | 8 | 14 | 4 |
+| D007b | 50 | 60 | 52 |
+| D012b | 74 | 108 | 74 |
+| D013b | 16 | 20 | 3 |
+| D014b | 8 | 14 | 4 |
+| D016b | 18 | 24 | 17 |
+| D018b | 6 | 14 | 5 |
+| D021b | 8 | 18 | 15 |
+| D025b | 60 | 56 | 22 |
+| **total** | **256** | **340** | **197** |
 
-If Stage-2 entities ≥ v5's real names per paper, staging wins on full text too; the DEV bake-off must in
-any case run with no pair cap (or a cap far above the largest human list).
+So the low v6 full-text counts in the summary were the PoC's 12-pair cap, not Stage 2 missing names:
+with the same model, staged Stage 2 lists as many or more than v5 in 9 of 10 papers. **Q2 full text:
+GO, provisionally.** Whether the extra entries are real fungi or junk (D004b is a bacterial paper,
+D014b drew on the reference list) needs Bea's annotations. Qwen lists fewer (197), sharply so on D002b,
+D013b, D014b, D025b; more conservative or missing names, the scoring will tell. The DEV bake-off runs
+with no pair cap (or one far above the largest human list).
+
+The recall-audit column (`uncovered_name_candidates`) is 25 for every paper: it is capped at 25 and,
+with no genus whitelist (`--genus-list` not given), it counts any capitalised binomial (plant names,
+authors). Uninformative as run; give it the COL genus list for DEV.
 
 **Other differences seen.** Both pipelines take non-fungi as "fungi": v6-mistral classified
 *P. aeruginosa* (D004b) and a *Populus* gene id (`POPTR_0003s14620`, D002b) as fungus entities. And
@@ -181,13 +200,15 @@ paraphrase).
 
 ## 7. Recommendations before the DEV bake-off
 
-1. Run the CPU count in §3 to close Q2 for full text.
+1. ~~Run the CPU count in §3~~ done 2026-12-03 (§3).
 2. Score these 25 against Bea's annotations when she has them (descriptive only), focusing on
    `ubiquity_claim`, `text_status`, `country_named` and lifestyle `unclear`.
 3. Code changes (no GPU): pack Stage-2 chunks to ~4–6k tokens; parse PDFs in a CPU pre-step; raise the
    Stage-2 completion cap or split very long tables (the one unrecoverable chunk); the four Q4 fixes;
    remove or raise `--max-pairs` for DEV.
-4. Bea's decisions: the G4 budget B; whether to approve the vLLM proposal (needed for any 32B).
+4. Bea, 2026-12-03: **vLLM approved** (first step: check what Monsoon already has before downloading).
+   On G4 she prefers a cluster-courtesy rule over an abstract number: long runs on the common A100s, not
+   the scarcer H200s, in normal-sized jobs. B will be stated from that (GPU type × a reasonable wall time).
 
 Design-doc sections updated for schema dev1 (geography + host records): header, §0 row 5, §2 S6,
 §3 diagram, §3.1, §3.2, §3.5, §4, §8 note, §10.6; for S1: §0 note, §2 S1, §6.2 R2, §10.1.
