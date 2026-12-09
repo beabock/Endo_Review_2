@@ -44,6 +44,10 @@
 #   CALL_TIMEOUT  seconds per model call                    (default 900)
 #   RUN_BASELINE_V5=1   with STEP=poc|both also run the v5 baseline in the same job (old behaviour)
 #   OUT_ROOT      default results/v6_poc
+#   SCHEMA        extract_v6_poc.py --schema-version: poc | dev1 | poc2 | dev2   (default poc)
+#                 poc2/dev2 = + the 2026-12-09 fixes (fungus gate, sterilisation definition, label-only fields)
+#   PARSE_CACHE   dir of PDFs parsed on a CPU node by run_v6_parse.sbatch; the GPU job then parses nothing
+#   V6_EXTRA_ARGS extra flags for extract_v6_poc.py (e.g. "--max-pairs 12 --chunk-chars 0" = PoC behaviour)
 
 set -uo pipefail
 
@@ -175,13 +179,18 @@ fi
 # ---- STEP poc: staged v6 on the balanced DEV prefix (abstract mode: all PREFIX papers; full text: those with PDFs)
 if [ "$STEP" = "poc" ] || [ "$STEP" = "both" ]; then
     V6=(--input "$DEV_CSV" --prefix "$PREFIX" "${COMMON[@]}" --concurrency "$CONC" --timeout "$CALL_TIMEOUT"
-        --arm "$ARM" --reverify)
+        --arm "$ARM" --reverify --schema-version "${SCHEMA:-poc}" ${V6_EXTRA_ARGS:-})
+    FT_EXTRA=()
+    if [ -n "${PARSE_CACHE:-}" ]; then
+        [ -d "$PARSE_CACHE" ] || die "PARSE_CACHE=$PARSE_CACHE missing (run run_v6_parse.sbatch first)"
+        FT_EXTRA=(--parse-cache "$PARSE_CACHE"); echo "full text: parsed PDFs from $PARSE_CACHE"
+    fi
     echo "=== v6 staged, abstract mode $(date -Is) ==="
     "$PY" "$S/extract_v6_poc.py" --mode abstract "${V6[@]}" --out-dir "$OUT/v6_abstract" \
         || { echo "WARNING: v6 abstract run exited non-zero"; RC=1; }
     if [ "$HAVE_PDFS" = "1" ]; then
         echo "=== v6 staged, full-text mode $(date -Is) ==="
-        "$PY" "$S/extract_v6_poc.py" --mode fulltext --pdf-dir "$PDF_DIR" "${V6[@]}" --out-dir "$OUT/v6_fulltext" \
+        "$PY" "$S/extract_v6_poc.py" --mode fulltext --pdf-dir "$PDF_DIR" "${V6[@]}" "${FT_EXTRA[@]}" --out-dir "$OUT/v6_fulltext" \
             || { echo "WARNING: v6 full-text run exited non-zero"; RC=1; }
     else
         echo "WARNING: no PDFs in $PDF_DIR - skipped full text (run results/manual_validation/dev_set/copy_dev_pdfs.sh)"

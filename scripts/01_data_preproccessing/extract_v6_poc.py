@@ -7,6 +7,9 @@
 # STATUS: plumbing is unit-tested with `--backend mock` only. It has NOT been run against a
 # real vLLM/Ollama server - the first real run is the proof of concept itself (needs Bea's OK
 # for the GPU job; see NPH_v6_poc_plan.md).
+# 2026-12-09 (pipeline 0.2): schema poc2/dev2 (fungus gate, sterilisation decision order, no quote on
+# label-only fields), Stage-2 window packing, reference cut, no pair cap, CPU parse cache. Mock-tested only;
+# see METHODS_CHANGELOG.md 2026-12-09 and NPH_v6_poc_runplan.md (arm 4).
 #
 # Stages (per paper):
 #   0  deterministic: coordinate regex, language guess, candidate-name regex, section split
@@ -34,6 +37,7 @@ import argparse
 import concurrent.futures as cf
 import gzip
 import hashlib
+import html
 import json
 import os
 import platform
@@ -56,7 +60,7 @@ try:
 except Exception:                   # pragma: no cover
     requests = None
 
-PIPELINE_VERSION = "v6-poc-0.1"
+PIPELINE_VERSION = "v6-poc-0.2"   # 0.2 (2026-12-09): packing, no pair cap, reference strip, poc2/dev2
 TIMEOUT_EXC = requests.exceptions.Timeout if requests else TimeoutError
 
 # ============================================================================ vocab (additions)
@@ -82,30 +86,60 @@ def judged(props: dict, req: list, name: str, vals) -> None:
     req += [f"{name}_quote", name]
 
 
-SCHEMA_VERSIONS = ("poc", "dev1")
+def plain(props: dict, req: list, name: str, vals) -> None:
+    """a label with NO quote: for fields no single sentence can carry (2026-12-09 fix, PoC §5 item 1)."""
+    props[name] = _enum(vals)
+    req.append(name)
+
+
+SCHEMA_VERSIONS = ("poc", "dev1", "poc2", "dev2")
 # poc  = the schema the 2026-12 PoC jobs run (unchanged, default).
 # dev1 = + location_text (stage 1) + host-level records (stage 2) + deterministic country resolution
 #        (v6_geo.py); Bea approved 2026-12-01, spec docs/geography_and_host_records_spec.md. Adds fields
 #        only; no existing vocabulary changes.
+# poc2 / dev2 = poc / dev1 + the fixes Bea approved 2026-12-09 after the DEV scoring
+#        (results/v6_poc/dev_scoring/README.md): an explicit fungus gate before text_status, a tighter
+#        sterilisation_checked definition, no quote for label-only card fields. The poc / dev1 prompts
+#        and their hashes are unchanged.
 ENDOPHYTES_FOUND = ["named", "unnamed_only", "none_found", "not_stated"]
+# fungus gate (poc2/dev2): asked BEFORE text_status, so the label is generated after these answers
+ORGANISMS_STUDIED = ["fungi", "fungi_and_other_microbes", "other_microbes_only", "no_microorganisms"]
+FUNGUS_PLANT_LINK = ["yes", "no", "unclear"]
+# sterilisation_checked (poc2/dev2): the five options of reviewer-guide Q10; `not_culture_based` (in
+# extract_schema.py, not in the workbook) is left out because the guide's check applies to DNA studies too
+STERIL_FIX = [v for v in S.STERILISATION_CHECKED if v != "not_culture_based"]
+
+
+def is_fix(version: str) -> bool:
+    return version in ("poc2", "dev2")
+
+
+def is_dev(version: str) -> bool:
+    """dev1 additions (location_text, host records, country resolution)."""
+    return version in ("dev1", "dev2")
 N_UNIT = ["isolates", "taxa", "OTUs", "morphotypes", "not_given"]
 
 
 def stage1_schema(version: str = "poc") -> dict:
     p, r = {}, []
-    judged(p, r, "text_status", TEXT_STATUS)
+    fix = is_fix(version)
+    lab = plain if fix else judged          # label-only fields lose their quote in poc2/dev2
+    if fix:
+        judged(p, r, "organisms_studied", ORGANISMS_STUDIED)
+        judged(p, r, "fungus_plant_link", FUNGUS_PLANT_LINK)
+    lab(p, r, "text_status", TEXT_STATUS)
     judged(p, r, "primary_aim", S.PRIMARY_AIM)
     judged(p, r, "fungus_source", S.FUNGUS_SOURCE)
-    judged(p, r, "sampling_approach", S.SAMPLING_APPROACH)
+    lab(p, r, "sampling_approach", S.SAMPLING_APPROACH)
     judged(p, r, "uncultured_taxa", S.YES_NO_UNCLEAR)
     judged(p, r, "strain_variation", S.STRAIN_VARIATION)
-    judged(p, r, "location_status", S.SAMPLING_LOCATION_STATUS)
-    judged(p, r, "sterilisation_checked", S.STERILISATION_CHECKED)
+    lab(p, r, "location_status", S.SAMPLING_LOCATION_STATUS)
+    judged(p, r, "sterilisation_checked", STERIL_FIX if fix else S.STERILISATION_CHECKED)
     judged(p, r, "ubiquity_claim", ["yes", "no"])
     judged(p, r, "inoculation", INOCULATION)
     for m in ("culture_sterilised", "microscopy_in_tissue", "direct_sequencing", "isolate_id_sequencing"):
         judged(p, r, f"method_{m}", METHOD_STATUS)
-    if version == "dev1":
+    if is_dev(version):
         p["location_text"] = {"type": "string"}      # verbatim sampling place(s), " ; "-joined; "" if none
         r.append("location_text")
     p["country_quote"] = {"type": "string"}
@@ -129,7 +163,7 @@ def stage2_schema(version: str = "poc") -> dict:
         "tissue": {"type": "array", "items": _enum(S.TISSUE)}},
         "required": ["evidence_quote", "fungus", "host_plant", "tissue"]}
     props, req = {"entities": {"type": "array", "items": item}}, ["entities"]
-    if version == "dev1":
+    if is_dev(version):
         # one record per host examined, named fungi or not (quote first, then the judgment).
         # n_fungi_reported: the text's own number, -1 = no number given (anyOf-free: no nullable ints)
         host = {"type": "object", "properties": {
@@ -267,17 +301,64 @@ If the segment examines no host, return "hosts": [].
 """
 
 
+# ---- poc2 / dev2 (2026-12-09): two Stage-1 bullets are REPLACED (text_status, sterilisation_checked).
+# Built by replacement from the poc prompt so every other line stays word for word as run.
+_TS_OLD = STAGE1_PROMPT[STAGE1_PROMPT.index("- text_status:"):STAGE1_PROMPT.index("- primary_aim:")]
+_ST_OLD = STAGE1_PROMPT[STAGE1_PROMPT.index("- sterilisation_checked:"):STAGE1_PROMPT.index("- methods (yes")]
+_TS_NEW = """- organisms_studied (answer this FIRST): the organisms THIS study itself isolated, detected, observed,
+  inoculated or tested. A fungus counts only when the study's own work includes it: a named fungus,
+  "endophytic fungi", or a fungal plant disease (anthracnose, rust, powdery mildew, blight/rot/wilt caused
+  by a fungus). Yeasts are fungi. Bacteria, actinomycetes, viruses, nematodes and insects are NOT fungi.
+  Fungi that appear ONLY in the introduction, discussion or citations, ONLY as the target of a lab test
+  (e.g. a bacterium's "antifungal activity against Rhizoctonia" on plates), or ONLY as a chemical they make
+  (a toxin or alkaloid measured without studying the fungus) do NOT count.
+  fungi / fungi_and_other_microbes / other_microbes_only (bacteria etc., no fungus) / no_microorganisms.
+- fungus_plant_link: yes = this study reports a fungus in, on, isolated from or put onto a living plant
+  (algae, lichens, mosses and ferns count), including a fungal disease on the study's plants, OR the paper is
+  about a fungus the authors call an endophyte of a named plant (chemistry / genome papers). no = no such
+  fungus: bacteria-only papers, herbicide / fertiliser / fungicide-residue papers with no fungus studied,
+  fungi only from soil, buildings or animals, fungi only on dead plant material in the lab, plant extracts
+  tested against fungi. unclear = the text does not let you tell.
+- text_status: complete = primary data AND fungus_plant_link is yes. A fungicide or biocontrol TRIAL
+  against a fungal disease of plants is complete (the disease fungus is on the plants).
+  review_or_compilation = review / opinion / secondary analysis, no primary data.
+  not_fungus_in_plant_study = fungus_plant_link is no (including every paper whose organisms_studied is
+  other_microbes_only or no_microorganisms).
+"""
+_ST_NEW = """- sterilisation_checked (decide in this order):
+  1. Was plant tissue processed in THIS study to get fungi out of it or to detect fungi in it (plating or
+     isolating from tissue, DNA from tissue, microscopy of tissue, re-isolation after inoculation)? If NO -
+     fungi only from a culture collection, company or earlier study; a field or pot trial that scores disease
+     without isolating; chemistry on a stored strain -> not_applicable_external.
+  2. Otherwise: yes_control = a check of the surface sterilisation is described (final rinse water plated
+     or sequenced, tissue imprint / press onto a plate); no_check = the text says the tissue was surface-
+     sterilised (ethanol, bleach, hypochlorite, ...) but describes no check; not_sterilised = the text says
+     it was not sterilised, or describes the processing without any sterilising; cannot_tell = tissue was
+     (or may have been) processed but the text does not say how.
+  Fungi isolated or detected from plants sampled in THIS study are NEVER not_applicable_external. An abstract
+  that only says fungi were isolated from a plant -> cannot_tell (no_check if it mentions sterilising).
+"""
+STAGE1_PROMPT_FIX = STAGE1_PROMPT.replace(_TS_OLD, _TS_NEW).replace(_ST_OLD, _ST_NEW)
+assert STAGE1_PROMPT_FIX.count("organisms_studied") >= 1 and "NEVER not_applicable_external" in STAGE1_PROMPT_FIX
+
+
 def stage_prompt(stage: str, version: str = "poc") -> str:
-    base = {"stage1": STAGE1_PROMPT, "stage2": STAGE2_PROMPT, "stage3": STAGE3_PROMPT}[stage]
-    if version == "dev1":
+    s1 = STAGE1_PROMPT_FIX if is_fix(version) else STAGE1_PROMPT
+    base = {"stage1": s1, "stage2": STAGE2_PROMPT, "stage3": STAGE3_PROMPT}[stage]
+    if is_dev(version):
         base += {"stage1": STAGE1_DEV1_ADD, "stage2": STAGE2_DEV1_ADD}.get(stage, "")
     return base
 
 
+def prompt_hashes(version: str) -> dict:
+    return {s: hashlib.sha256(stage_prompt(s, version).encode()).hexdigest()[:12]
+            for s in ("stage1", "stage2", "stage3")}
+
+
 PROMPT_HASHES = {n: hashlib.sha256(t.encode()).hexdigest()[:12] for n, t in
                  (("stage1", STAGE1_PROMPT), ("stage2", STAGE2_PROMPT), ("stage3", STAGE3_PROMPT))}
-PROMPT_HASHES_DEV1 = {s: hashlib.sha256(stage_prompt(s, "dev1").encode()).hexdigest()[:12]
-                      for s in ("stage1", "stage2", "stage3")}
+PROMPT_HASHES_DEV1 = prompt_hashes("dev1")
+assert PROMPT_HASHES == prompt_hashes("poc")
 
 # ============================================================================ deterministic helpers
 
@@ -287,13 +368,117 @@ _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
 
 
 def norm_text(s: str) -> str:
-    s = unicodedata.normalize("NFKC", s or "")
+    s = html.unescape(unicodedata.normalize("NFKC", s or ""))   # &amp; &lt; ... from pymupdf4llm tables
     for k, v in _LIG.items():
         s = s.replace(k, v)
     s = s.translate(_QUOTES).lower()
+    s = re.sub(r"<br\s*/?>?", " ", s)             # pymupdf4llm joins table-cell lines with <br>
+    s = re.sub(r"</?(?:sup|sub|i|b|em|strong)>", "", s)
     s = re.sub(r"-\s*\n\s*", "", s)               # hyphenation at line breaks
+    s = re.sub(r"(?<=[a-z])- (?=[a-z])", "", s)   # hyphenation that survived as "- " (2026-12-09)
     s = re.sub(r"[*_`#>|]", " ", s)               # markdown emphasis / table pipes from pymupdf4llm
     return re.sub(r"\s+", " ", s).strip()
+
+
+# ---- reference list removal (v6, 2026-12-09; PoC §3: D014b's Stage-2 entities came from its references).
+# pdf_segment drops a "References" SECTION only when it recognises the heading; pymupdf4llm often writes it
+# as **References** / **REFERENCES** (not matched), and some layouts have no heading at all. This cuts the
+# text at the LAST reference heading in the second half of the paper, or else at the start of a run of
+# reference-looking lines. pdf_segment itself is unchanged (v5 uses it as run).
+_END_WORDS = (r"references?(?: and notes)?|literature cited|cited literature|references cited|bibliography|"
+              r"daftar pustaka|acknowledge?ments?")
+REF_HEAD = re.compile(
+    r"(?m)^[ \t#*_>]*(?:\d+\.?\s*)?(?:"
+    rf"(?i:{_END_WORDS})[ \t*_:]*$"                       # a heading on its own line (any case, **bold**, ## ...)
+    r"|(?:References?|REFERENCES?|Literature [Cc]ited|LITERATURE CITED|Daftar [Pp]ustaka|DAFTAR PUSTAKA)"
+    r"(?=[ \t]+(?:\[?\d{1,3}[\].]?[ \t]|[A-Z]))"           # heading run into the first entry (two columns)
+    r"|(?:REFERENCES|LITERATURE CITED)\b)")                # all-caps heading, whatever follows
+_KEEP_TAIL = re.compile(r"^\s*(?:\||[*_#\s]*(?:table|tab\.?|fig(?:ure)?\.?)\s*\d)", re.I)
+REF_LINE = re.compile(
+    r"^\s*(?:\[?\d{1,3}[\].)]?\s+)?"                         # optional "12." / "[12]"
+    r"(?:[A-Z][A-Za-z'À-ɏ\-]+,?\s+(?:[A-Z]{1,3}\b|[A-Z]\.\s?){1,3}[,.]?"   # Surname AB, / Surname A.B.
+    r"|[A-Z][A-Za-z'À-ɏ\-]+,\s+[A-Z]\.)"
+    r".*\b(?:1[89]\d\d|20[0-4]\d)[a-z]?\b")                  # ... with a year
+_DOI_OR_VOL = re.compile(r"(?i)doi|\d+\s*[:(]\s*\d+|\bpp?\.\s*\d+|\d+\s*[-–]\s*\d+")
+
+
+def _cut(text: str, at: int, method: str) -> tuple[str, dict]:
+    """Cut at `at`, but keep table rows (markdown `|` lines) and table/figure captions from the removed tail:
+    pymupdf4llm writes a table where it sits on the page, which can be after the references."""
+    tail = text[at:].splitlines()
+    kept = [ln for ln in tail if _KEEP_TAIL.match(ln)]
+    out = text[:at] + ("\n\n[tables/captions after the reference list]\n" + "\n".join(kept) if kept else "")
+    return out, {"method": method, "cut_at": at, "removed_chars": len(text) - len(out), "kept_tail_lines": len(kept)}
+
+
+def strip_references(text: str) -> tuple[str, dict]:
+    """-> (text without its end matter / reference list, info). Cuts at the FIRST end-matter heading
+    (references, acknowledgements, ...) in the last 60 % of the text; never before 40 %."""
+    if not text:
+        return text, {"method": "none"}
+    floor = int(len(text) * 0.4)
+    heads = [m for m in REF_HEAD.finditer(text) if m.start() >= floor]
+    if heads:
+        return _cut(text, heads[0].start(), "heading")
+    # no heading: the first line from which >= 70 % of the next 12 non-empty lines look like references
+    lines, pos = text.splitlines(keepends=True), 0
+    starts = []
+    for ln in lines:
+        starts.append(pos)
+        pos += len(ln)
+    idx = [i for i, ln in enumerate(lines) if ln.strip()]
+    for k, i in enumerate(idx):
+        if starts[i] < floor:
+            continue
+        win = idx[k:k + 12]
+        if len(win) < 6:
+            break
+        hits = sum(bool(REF_LINE.match(lines[j]) and _DOI_OR_VOL.search(lines[j])) for j in win)
+        if REF_LINE.match(lines[i]) and hits >= 0.7 * len(win):
+            return _cut(text, starts[i], "line_density")
+    return text, {"method": "none_found"}
+
+
+# ---- coordinates sanity check (poc2/dev2; PoC §5 item 4: D003a's "coordinates" were correlation coefficients)
+_HEMI = re.compile(r"\d\s*['′\"″]?\s*[NSEW]\b|\b[NSEW]\s?\d{1,3}[.°º]\d")
+_COORD_WORD = re.compile(r"(?i)\blat\b|latitude|\blong?\b|longitude|\bgps\b|coordinat|\butm\b|°|º")
+
+
+def coords_plausible(value: str, quote: str = "") -> bool:
+    """True if `value` looks like a latitude/longitude: a degree sign, a hemisphere letter after a number,
+    or a decimal pair that the value or its quote calls coordinates / lat / long / GPS."""
+    v = str(value or "")
+    if not v.strip():
+        return False
+    if "°" in v or "º" in v or COORD_RE.search(v) or _HEMI.search(v):
+        return True
+    return bool(DEC_RE.search(v) and _COORD_WORD.search(v + " " + str(quote or "")))
+
+
+# ---- names that are not fungi (poc2/dev2; PoC §3: P. aeruginosa and a Populus gene id listed as fungi).
+# Genera of bacteria that the corpus names most; a dropped entity is kept in papers.jsonl (dropped_nonfungal).
+BACTERIAL_GENERA = {
+    "acinetobacter", "actinomyces", "agrobacterium", "arthrobacter", "azospirillum", "azotobacter", "bacillus",
+    "bradyrhizobium", "brevibacterium", "burkholderia", "chryseobacterium", "clavibacter", "curtobacterium",
+    "dickeya", "ensifer", "enterobacter", "erwinia", "escherichia", "flavobacterium", "frankia",
+    "gluconacetobacter", "herbaspirillum", "klebsiella", "kocuria", "lactobacillus", "lysinibacillus",
+    "mesorhizobium", "methylobacterium", "microbacterium", "micrococcus", "micromonospora", "mycobacterium",
+    "nocardia", "nocardiopsis", "ochrobactrum", "paenibacillus", "pantoea", "pectobacterium", "pseudomonas",
+    "ralstonia", "rhizobium", "rhodococcus", "serratia", "sinorhizobium", "sphingomonas", "staphylococcus",
+    "stenotrophomonas", "streptomyces", "variovorax", "xanthomonas", "xylella", "candidatus", "phytoplasma",
+    "spiroplasma", "escherichia", "salmonella", "clostridium", "cupriavidus", "leifsonia", "rahnella"}
+_GENE_ID = re.compile(r"[_]|\d{3,}|^[A-Z0-9]{2,}\d")      # POPTR_0003s14620, AT1G01010-like ids
+
+
+def nonfungal_reason(name: str) -> str:
+    """'' if the name may be a fungus; else why it is dropped (bacterial genus / gene id)."""
+    n = str(name or "").strip()
+    g = re.sub(r"[^a-z]", "", n.split()[0].lower()) if n.split() else ""
+    if g in BACTERIAL_GENERA:
+        return "bacterial_genus"
+    if _GENE_ID.search(n.split()[0] if n.split() else ""):
+        return "gene_or_code_id"
+    return ""
 
 
 def quote_supported(quote: str, source_norm: str) -> str:
@@ -483,7 +668,8 @@ class LLM:
         self.log: list[dict] = []
 
     # ---- one schema-constrained call; returns (obj | None, meta)
-    def call(self, stage: str, paper: str, prompt: str, schema: dict, mock_fn=None):
+    def call(self, stage: str, paper: str, prompt: str, schema: dict, mock_fn=None, max_tokens: int | None = None):
+        mt = max_tokens or self.max_tokens
         t0, meta = time.time(), {"stage": stage, "paper": paper,
                                  "prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:12],
                                  "prompt_chars": len(prompt)}
@@ -501,7 +687,7 @@ class LLM:
                 elif self.backend == "openai":
                     r = requests.post(self.base + "/chat/completions", timeout=self.timeout, json={
                         "model": self.model, "temperature": temp, "seed": seed,
-                        "max_tokens": self.max_tokens,
+                        "max_tokens": mt,
                         "messages": [{"role": "user", "content": prompt}],
                         "response_format": {"type": "json_schema", "json_schema": {
                             "name": stage, "schema": schema, "strict": True}}})
@@ -518,7 +704,7 @@ class LLM:
                         "model": self.model, "stream": False, "format": schema,
                         "messages": [{"role": "user", "content": prompt}],
                         "options": {"temperature": temp, "seed": seed, "num_ctx": self.num_ctx,
-                                    "num_predict": self.max_tokens}})
+                                    "num_predict": mt}})
                     r.raise_for_status()
                     j = r.json()
                     raw = j.get("message", {}).get("content", "")
@@ -546,6 +732,10 @@ class LLM:
 
 def _mock_stage1(_p):
     d = {"location_text": ""} if "- location_text:" in _p else {}
+    if "- organisms_studied" in _p:              # poc2/dev2 gate; MOCK_GATE lets a test force "no fungus"
+        no = "MOCK_NO_FUNGUS" in _p
+        d |= {"organisms_studied_quote": "", "organisms_studied": "other_microbes_only" if no else "fungi",
+              "fungus_plant_link_quote": "", "fungus_plant_link": "no" if no else "yes"}
     d |= {"text_status": "complete", "primary_aim": "endophyte_ecology", "fungus_source": "from_study_plants",
          "sampling_approach": "culture_survey", "uncultured_taxa": "no", "strain_variation": "no",
          "location_status": "none", "sterilisation_checked": "cannot_tell", "ubiquity_claim": "no",
@@ -556,11 +746,18 @@ def _mock_stage1(_p):
     for k in list(stage1_schema()["properties"]):
         if k.endswith("_quote"):
             d[k] = ""
+    if "- organisms_studied" in _p:              # poc2/dev2 have no quote on these label-only fields
+        for k in ("text_status_quote", "sampling_approach_quote", "location_status_quote"):
+            d.pop(k, None)
+        if "MOCK_BAD_COORDS" in _p:
+            d["coordinates_text"] = "-0.8251, -0.7926"
     return d
 
 
 def _mock_stage2(prompt):
     m = re.search(r'"""\n(.*?)\n"""', prompt, re.S)
+    if m and "MOCK_FAIL_LONG" in m.group(1) and len(m.group(1)) > 12000:   # test hook: a window too long
+        raise ValueError("mock: completion cap reached")
     first = (sentences(m.group(1)) or [""])[0][:200] if m else ""
     out = {"entities": [{"evidence_quote": first, "fungus": "Xylaria sp.", "host_plant": "not stated",
                          "tissue": ["leaf"]}]}
@@ -583,22 +780,56 @@ HEAD_METH = ("material", "method", "experimental", "study site", "study area", "
 HEAD_INTRO = ("introduction", "background")
 
 
-def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int) -> dict:
+def pdf_path(row: dict, pdf_dir: Path | None) -> Path | None:
+    fn = row.get("pdf_filename")
+    if pdf_dir and (pdf_dir / f"{row['row_id']}.pdf").exists():
+        return pdf_dir / f"{row['row_id']}.pdf"
+    return pdf_dir / str(fn) if pdf_dir and fn else None
+
+
+def parse_cached(row: dict, pdf_dir: Path | None, cache_dir: Path | None) -> dict:
+    """PDF -> {text, n_pages, ok, parser}. With a cache dir (the CPU pre-step, `--parse-only`), the parse is
+    read from <cache>/<row_id>.json when present and written there when not, so the GPU job does no PDF
+    parsing (PoC §4: 10-100 s of pymupdf4llm per paper inside the GPU job)."""
+    cf_ = Path(cache_dir) / f"{row['row_id']}.json" if cache_dir else None
+    path = pdf_path(row, pdf_dir)
+    if cf_ and cf_.exists():
+        c = json.loads(cf_.read_text(encoding="utf8"))
+        if not path or not path.exists() or c.get("pdf_sha256") == file_sha(path):
+            return {**c, "from_cache": True}
+    if not path or not Path(path).exists():
+        return {"ok": False, "n_pages": None, "parser": "none",
+                "error": f"pdf not found ({row['row_id']}.pdf / {row.get('pdf_filename')})"}
+    import pdf_segment                                                    # lazy: needs PyMuPDF
+    t0 = time.time()
+    parsed = pdf_segment.parse_pdf(path, ocr=False)
+    parsed.update(pdf_sha256=file_sha(path), parse_seconds=round(time.time() - t0, 1), row_id=row["row_id"])
+    if cf_:
+        cf_.parent.mkdir(parents=True, exist_ok=True)
+        cf_.write_text(json.dumps(parsed), encoding="utf8")
+    return parsed
+
+
+def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int, *, chunk_chars: int = 0,
+                 strip_refs: bool = False, parse_cache: Path | None = None) -> dict:
+    """chunk_chars > 0: pack sections into Stage-2 windows of about that many characters (v6 2026-12-09);
+    0 = one window per kept section, as the PoC ran. strip_refs: cut the reference list first."""
     title, abstract = str(row.get("title") or ""), str(row.get("abstract") or "")
     if mode == "abstract":
         body = f"TITLE: {title}\nABSTRACT: {abstract}"
         return {"ok": True, "stage1_text": body, "chunks": [body], "full_text": body, "n_pages": None,
                 "note": "abstract"}
     import pdf_segment                                                    # lazy: needs PyMuPDF
-    fn = row.get("pdf_filename")
-    path = (pdf_dir / f"{row['row_id']}.pdf") if (pdf_dir and (pdf_dir / f"{row['row_id']}.pdf").exists()) \
-        else (pdf_dir / str(fn) if pdf_dir and fn else None)
-    if not path or not Path(path).exists():
-        return {"ok": False, "note": f"pdf not found ({row['row_id']}.pdf / {fn})"}
-    parsed = pdf_segment.parse_pdf(path, ocr=False)
-    if not parsed["ok"]:
+    parsed = parse_cached(row, pdf_dir, parse_cache)
+    if not parsed.get("ok"):
+        if str(parsed.get("error", "")).startswith("pdf not found"):
+            return {"ok": False, "note": parsed["error"]}
         return {"ok": False, "note": f"unusable pdf: {parsed['parser']} {parsed.get('error', '')}",
-                "n_pages": parsed["n_pages"]}
+                "n_pages": parsed.get("n_pages")}
+    refs = {"method": "off"}
+    if strip_refs:
+        parsed = dict(parsed)
+        parsed["text"], refs = strip_references(parsed["text"])
     secs = pdf_segment._split_sections(parsed["text"])
     def pick(prefixes):
         return "\n\n".join(b for h, b in secs
@@ -611,10 +842,14 @@ def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int) -> 
     stage1 = (f"TITLE: {title}\nABSTRACT: {abstract}\n\nINTRODUCTION (start):\n{intro[:2500]}\n\n"
               f"METHODS:\n{methods[:max_chars]}\n\nTABLE/FIGURE CAPTIONS:\n{caps}\n\n"
               f"KEYWORD-MATCHED PASSAGES:\n{kw_windows(parsed['text'])}")
-    chunks = pdf_segment.chunk_segments(pdf_segment.segment(parsed), doi=str(row["paper_id"]),
-                                        max_chars=max_chars)
+    segs = pdf_segment.segment(parsed)
+    if chunk_chars > 0:
+        chunks = pdf_segment.pack_segments(segs, max_chars=chunk_chars)
+    else:
+        chunks = pdf_segment.chunk_segments(segs, doi=str(row["paper_id"]), max_chars=max_chars)
     return {"ok": True, "stage1_text": stage1, "chunks": chunks, "full_text": parsed["text"],
-            "n_pages": parsed["n_pages"], "note": parsed["parser"]}
+            "n_pages": parsed["n_pages"], "note": parsed["parser"], "references": refs,
+            "parse_cached": bool(parsed.get("from_cache")), "n_segments": len(segs)}
 
 
 # ============================================================================ per-paper pipeline
@@ -680,12 +915,57 @@ def merge_hosts(host_recs: list[dict], ranked: list[dict]) -> list[dict]:
     return out
 
 
+def card_checks(card: dict) -> list[str]:
+    """poc2/dev2 deterministic checks on the Stage-1 card (mutates card; the model's own values are kept in
+    *_model / *_rejected fields, so nothing is lost):
+    - fungus gate: text_status 'complete' while organisms_studied says no fungus, or fungus_plant_link is
+      'no' -> not_fungus_in_plant_study (gate_override_not_fungus). The reverse (model says not fungus but
+      both checks say fungus-in-plant) is only flagged, not changed (gate_conflict).
+    - sterilisation: not_applicable_external although the fungi come from plants sampled here -> flagged
+      (steril_na_but_isolated_here); the label is not changed.
+    - coordinates: coordinates_text that does not look like a latitude/longitude is moved to
+      coordinates_text_rejected (coordinates_implausible), so v6_geo never uses it."""
+    flags = []
+    ts, org, link = card.get("text_status"), card.get("organisms_studied"), card.get("fungus_plant_link")
+    no_fungus = org in ("other_microbes_only", "no_microorganisms") or link == "no"
+    if ts == "complete" and no_fungus:
+        card["text_status_model"], card["text_status"] = ts, "not_fungus_in_plant_study"
+        flags.append("gate_override_not_fungus")
+    elif ts == "not_fungus_in_plant_study" and org in ("fungi", "fungi_and_other_microbes") and link == "yes":
+        flags.append("gate_conflict")
+    if card.get("sterilisation_checked") == "not_applicable_external" and \
+            card.get("fungus_source") in ("from_study_plants", "both"):
+        flags.append("steril_na_but_isolated_here")
+    ct = str(card.get("coordinates_text") or "")
+    if ct.strip() and not coords_plausible(ct, card.get("coordinates_quote", "")):
+        card["coordinates_text_rejected"], card["coordinates_text"] = ct, ""
+        flags.append("coordinates_implausible")
+    return flags
+
+
+def split_chunk(ch: str) -> list[str] | None:
+    """Two halves of a Stage-2 window, cut at the paragraph (else line) break nearest the middle."""
+    mid = len(ch) // 2
+    for sep in ("\n\n", "\n", " "):
+        left, right = ch.rfind(sep, 0, mid), ch.find(sep, mid)
+        cands = [i for i in (left, right) if i > 0]
+        if cands:
+            cut = min(cands, key=lambda i: abs(i - mid))
+            a_, b_ = ch[:cut].strip(), ch[cut:].strip()
+            if a_ and b_:
+                return [a_, b_]
+    return None
+
+
 def run_paper(row: dict, llm: LLM, a, genera) -> dict:
     pid = str(row["paper_id"])
-    rec = {"paper_id": pid, "row_id": row.get("row_id"), "mode": a.mode, "ok": False, "note": ""}
+    rec = {"paper_id": pid, "row_id": row.get("row_id"), "mode": a.mode, "ok": False, "note": "",
+           "schema_variant": getattr(a, "schema_version", "poc")}
     t0 = time.time()
-    prep = prepare_text(row, a.mode, a.pdf_dir, a.max_chars)
+    prep = prepare_text(row, a.mode, a.pdf_dir, a.max_chars, chunk_chars=getattr(a, "chunk_chars", 0),
+                        strip_refs=getattr(a, "strip_references", False), parse_cache=getattr(a, "parse_cache", None))
     rec["note"], rec["n_pages"] = prep.get("note", ""), prep.get("n_pages")
+    rec["references"], rec["parse_cached"] = prep.get("references"), prep.get("parse_cached")
     if not prep["ok"]:
         return rec
     full_norm = norm_text(prep["full_text"])
@@ -713,7 +993,7 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
         if needs and qs[lab]["support"] == "none":
             qs[lab]["quote"] = str(card.get(k, ""))[:300]
             qs[lab]["best"] = best_match(card.get(k, ""), s1_norm)
-    if V == "dev1":                       # location_text is itself a verbatim copy -> check it like a quote
+    if is_dev(V):                         # location_text is itself a verbatim copy -> check it like a quote
         lt = str(card.get("location_text") or "")
         qs["location_text"] = {"needs_quote": bool(lt.strip()),
                                "support": "empty" if not lt.strip() else
@@ -723,23 +1003,41 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
             qs["location_text"]["quote"] = lt[:300]
             qs["location_text"]["best"] = best_match(lt, s1_norm)
     rec["card_quote_checks"] = qs
+    if is_fix(V):
+        rec["card_flags"] = card_checks(card)    # gate override, sterilisation / coordinates checks
 
     # ---- stage 2 (per chunk), union + dedup
     ents, n_chunk_bad, host_recs = {}, 0, []
     host_ctx = "; ".join(card.get("study_hosts") or []) or "not stated"
-    for ci, ch in enumerate(prep["chunks"]):
+    dropped, n_split = [], 0
+    # a chunk whose call fails twice (e.g. a long table that runs past the completion cap) is split in
+    # two at a paragraph break and each half is tried again, down to `min_split_chars` (2026-12-09)
+    queue = [(str(ci), ch) for ci, ch in enumerate(prep["chunks"])]
+    while queue:
+        ci, ch = queue.pop(0)
         p2 = (stage_prompt("stage2", V) + f"\nSTUDY HOSTS (from the methods): {host_ctx}\n"
               f'\nTEXT SEGMENT:\n"""\n{ch}\n"""\n')
-        o2, m2 = llm.call("stage2", f"{pid}#{ci}", p2, stage2_schema(V), _mock_stage2)
+        o2, m2 = llm.call("stage2", f"{pid}#{ci}", p2, stage2_schema(V), _mock_stage2,
+                          max_tokens=getattr(a, "stage2_max_tokens", None))
         if o2 is None:
-            n_chunk_bad += 1
+            halves = split_chunk(ch) if getattr(a, "split_failed_chunks", False) and \
+                len(ch) >= 2 * getattr(a, "min_split_chars", 3000) else None
+            if halves:
+                n_split += 1
+                queue[:0] = [(f"{ci}.{k}", h) for k, h in enumerate(halves)]
+            else:
+                n_chunk_bad += 1
             continue
         ch_norm = norm_text(ch)
-        for h in (o2.get("hosts") or [])[:40] if V == "dev1" else []:
+        for h in (o2.get("hosts") or [])[:40] if is_dev(V) else []:
             host_recs.append({**h, "chunk": ci, "quote_support": quote_supported(h.get("quote", ""), ch_norm)})
-        for e in (o2.get("entities") or [])[:60]:
+        for e in (o2.get("entities") or [])[:getattr(a, "max_entities_per_chunk", 60)]:
             fk, hk = name_key(e.get("fungus")), host_key(e.get("host_plant"))
             if not fk:
+                continue
+            why = nonfungal_reason(e.get("fungus")) if is_fix(V) else ""
+            if why:
+                dropped.append({"fungus": e.get("fungus"), "reason": why, "chunk": ci})
                 continue
             sup = quote_supported(e.get("evidence_quote", ""), ch_norm)
             key = (fk, hk)
@@ -770,7 +1068,8 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
         e["listed_rank"] = i + 1
         e["tissue"] = sorted(e["tissue"])
     rec["n_entities"], rec["n_chunk_calls_bad"], rec["n_chunks"] = len(ranked), n_chunk_bad, len(prep["chunks"])
-    if V == "dev1":
+    rec["n_chunk_splits"], rec["dropped_nonfungal"] = n_split, dropped
+    if is_dev(V):
         rec["hosts"] = merge_hosts(host_recs, ranked)
         rec["geo"] = a.geo.resolve(card, coords)
 
@@ -780,10 +1079,11 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
     rec["uncovered_name_candidates"] = [n for n, c in cands.most_common(60)
                                         if n.split()[0].lower() not in covered][:25]
 
-    # ---- stage 3 (groups of <= 5 pairs; top 12 pairs per paper in the PoC)
+    # ---- stage 3 (groups of <= 5 pairs; the PoC classified the top 12 per paper; --max-pairs 0 = all)
     full_text = prep["full_text"]
     cls = {}
-    todo = ranked[: a.max_pairs]
+    todo = ranked if a.max_pairs <= 0 else ranked[: a.max_pairs]
+    rec["n_entities_classified"] = len(todo)
     for gi in range(0, len(todo), 5):
         grp = todo[gi:gi + 5]
         blocks = []
@@ -844,6 +1144,9 @@ EXTRA_COLS = ["pipeline_version", "run_id", "arm", "listed_rank", "n_chunks_supp
               "verification_flags", "text_status", "country_named", "country_resolved", "coordinates_text",
               "habitat_text", "biome_text", "wwf_biome_coords", "contains_ubiquity_claim", "inoculation",
               "study_hosts", "language_guess", "uncovered_name_candidates"]
+EXTRA_COLS_FIX = ["organisms_studied", "fungus_plant_link", "text_status_model", "card_flags",
+                  "coordinates_text_rejected", "n_entities_classified", "n_dropped_nonfungal", "dropped_nonfungal",
+                  "references_removed_chars", "n_chunk_splits"]
 EXTRA_COLS_DEV1 = ["location_text", "country_resolution", "country_conflict", "country_candidates",
                    "n_hosts", "n_hosts_unnamed_only", "n_hosts_none_found"]
 HOST_COLS = ["paper_id", "row_id", "run_id", "arm", "model", "data_source", "host_plant", "endophytes_found",
@@ -896,9 +1199,20 @@ def to_rows(rec: dict, run_id: str, arm: str, model: str = "") -> list[dict]:
         "language_guess": rec.get("language_guess"),
         "uncovered_name_candidates": "|".join(rec.get("uncovered_name_candidates") or []),
     }
-    if "geo" in rec:                                        # schema dev1
+    if is_fix(rec.get("schema_variant", "poc")):            # poc2 / dev2
+        base.update(schema_version=S.SCHEMA_VERSION + "+v6" + rec["schema_variant"],
+                    organisms_studied=card.get("organisms_studied"), fungus_plant_link=card.get("fungus_plant_link"),
+                    text_status_model=card.get("text_status_model", card.get("text_status")),
+                    card_flags="|".join(rec.get("card_flags") or []),
+                    coordinates_text_rejected=card.get("coordinates_text_rejected", ""),
+                    n_entities_classified=rec.get("n_entities_classified"),
+                    n_dropped_nonfungal=len(rec.get("dropped_nonfungal") or []),
+                    dropped_nonfungal="|".join(sorted({str(d["fungus"]) for d in rec.get("dropped_nonfungal") or []})),
+                    references_removed_chars=(rec.get("references") or {}).get("removed_chars", 0),
+                    n_chunk_splits=rec.get("n_chunk_splits"))
+    if "geo" in rec:                                        # schema dev1 / dev2
         geo, hosts = rec.get("geo") or {}, rec.get("hosts") or []
-        base.update(schema_version=S.SCHEMA_VERSION + "+v6dev1", location_text=card.get("location_text"),
+        base.update(schema_version=S.SCHEMA_VERSION + "+v6" + rec.get("schema_variant", "dev1"), location_text=card.get("location_text"),
                     country_resolved=geo.get("country_resolved") or "",
                     country_resolution=geo.get("country_resolution"), country_conflict=geo.get("country_conflict"),
                     country_candidates=geo.get("country_candidates"), n_hosts=len(hosts),
@@ -962,46 +1276,8 @@ def server_info(llm: LLM) -> dict:
     return info
 
 
-def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):          # LANG=C on a compute node must not crash a print
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["abstract", "fulltext"], required=True)
-    ap.add_argument("--input", type=Path, required=True, help="dev_set_selected.csv (paper_id,row_id,title,abstract,pdf_filename,...)")
-    ap.add_argument("--pdf-dir", type=Path, default=None)
-    ap.add_argument("--prefix", type=int, default=25, help="use the first N rows (balanced PoC prefix)")
-    ap.add_argument("--only-doc-type", choices=["full-text", "abstract-only"], default=None)
-    ap.add_argument("--backend", choices=["openai", "ollama", "mock"], required=True)
-    ap.add_argument("--base-url", default=None)
-    ap.add_argument("--model", default="mock")
-    ap.add_argument("--concurrency", type=int, default=8)
-    ap.add_argument("--num-ctx", type=int, default=16384, help="ollama only; vLLM uses --max-model-len")
-    ap.add_argument("--max-chars", type=int, default=24000, help="chars per chunk / stage-1 methods cap")
-    ap.add_argument("--max-tokens", type=int, default=2048)
-    ap.add_argument("--max-pairs", type=int, default=12)
-    ap.add_argument("--timeout", type=int, default=600)
-    ap.add_argument("--seed", type=int, default=20261105)
-    ap.add_argument("--reverify", action="store_true", help="stage-4 quote-only label re-derivation")
-    ap.add_argument("--verify-against-full", action="store_true",
-                    help="accept a stage-3 quote found anywhere in the paper, not only in the shown evidence")
-    ap.add_argument("--genus-list", type=Path, default=None, help="text file, one fungal genus per line (recall audit)")
-    ap.add_argument("--arm", default="staged")
-    ap.add_argument("--schema-version", choices=SCHEMA_VERSIONS, default="poc",
-                    help="poc = as run in the 2026-12 PoC (default); dev1 = + location_text, host records, "
-                         "country resolution (docs/geography_and_host_records_spec.md)")
-    ap.add_argument("--country-table", type=Path, default=None, help="dev1: CSV iso_a3,name,aliases (v6_geo.py)")
-    ap.add_argument("--gazetteer", type=Path, default=None, help="dev1: TSV name,iso_a3,kind from a GeoNames snapshot")
-    ap.add_argument("--country-polygons", type=Path, default=None, help="dev1: Natural Earth admin-0 (needs geopandas)")
-    ap.add_argument("--forbid-ids", type=Path,
-                    default=Path(__file__).resolve().parents[2] / "results/manual_validation/groundtruth/sample_selected.csv",
-                    help="locked TEST-set sample (read only): abort if any input paper is in it")
-    ap.add_argument("--out-dir", type=Path, required=True)
-    a = ap.parse_args()
-    if a.backend != "mock" and requests is None:
-        sys.exit("ERROR: `requests` not installed")
-    a.base_url = a.base_url or ("http://127.0.0.1:11434" if a.backend == "ollama" else "http://127.0.0.1:8000/v1")
-    a.out_dir.mkdir(parents=True, exist_ok=True)
-
+def select_rows(a) -> pd.DataFrame:
+    """The input rows a run uses (balanced prefix first, then filters), after the TEST-set guard."""
     df = pd.read_csv(a.input, low_memory=False).sort_values("order")
     df = df.head(a.prefix)                 # the balanced prefix FIRST (poc_prefix_25), then filter
     if a.only_doc_type:
@@ -1013,11 +1289,102 @@ def main() -> int:
     if clash:
         sys.exit(f"ERROR: {len(clash)} input paper(s) are in the locked TEST set ({a.forbid_ids}): {clash[:5]}")
     print(f"TEST-set guard: {len(forbidden)} locked ids loaded from {a.forbid_ids}; overlap 0")
+    return df
+
+
+def parse_only(a) -> int:
+    """CPU pre-step: parse every PDF of the selected rows into --parse-cache and report what the GPU job
+    will see (reference cut, Stage-2 windows). No model server, no GPU."""
+    if a.mode != "fulltext" or not a.parse_cache:
+        sys.exit("ERROR: --parse-only needs --mode fulltext and --parse-cache DIR")
+    import pdf_segment
+    a.parse_cache.mkdir(parents=True, exist_ok=True)
+    rows, t0 = [], time.time()
+    for r in select_rows(a).to_dict("records"):
+        prep = prepare_text(r, "fulltext", a.pdf_dir, a.max_chars, chunk_chars=a.chunk_chars,
+                            strip_refs=a.strip_references, parse_cache=a.parse_cache)
+        c = json.loads((a.parse_cache / f"{r['row_id']}.json").read_text(encoding="utf8")) \
+            if (a.parse_cache / f"{r['row_id']}.json").exists() else {}
+        rows.append({"row_id": r["row_id"], "ok": prep["ok"], "parser": c.get("parser"), "n_pages": c.get("n_pages"),
+                     "parse_seconds": c.get("parse_seconds"), "chars": len(c.get("text") or ""),
+                     "references": (prep.get("references") or {}).get("method"),
+                     "ref_chars_cut": (prep.get("references") or {}).get("removed_chars", 0),
+                     "n_segments": prep.get("n_segments"), "stage2_windows": len(prep.get("chunks") or []),
+                     "note": prep.get("note", "")[:60]})
+        print(f"  parsed {r['row_id']}: {rows[-1]}")
+    pd.DataFrame(rows).to_csv(a.parse_cache / "parse_report.csv", index=False)
+    print(f"{len(rows)} PDFs in {time.time() - t0:.0f} s -> {a.parse_cache} (pdf_segment {file_sha(pdf_segment.__file__)})")
+    return 0
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):          # LANG=C on a compute node must not crash a print
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mode", choices=["abstract", "fulltext"], required=True)
+    ap.add_argument("--input", type=Path, required=True, help="dev_set_selected.csv (paper_id,row_id,title,abstract,pdf_filename,...)")
+    ap.add_argument("--pdf-dir", type=Path, default=None)
+    ap.add_argument("--prefix", type=int, default=25, help="use the first N rows (balanced PoC prefix)")
+    ap.add_argument("--only-doc-type", choices=["full-text", "abstract-only"], default=None)
+    ap.add_argument("--backend", choices=["openai", "ollama", "mock"], default=None,
+                    help="required unless --parse-only")
+    ap.add_argument("--base-url", default=None)
+    ap.add_argument("--model", default="mock")
+    ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--num-ctx", type=int, default=16384, help="ollama only; vLLM uses --max-model-len")
+    ap.add_argument("--max-chars", type=int, default=24000, help="chars per chunk / stage-1 methods cap")
+    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--max-pairs", type=int, default=0,
+                    help="Stage-3 pairs per paper, top-ranked first; 0 = all (default since 2026-12-09; the PoC used 12)")
+    ap.add_argument("--chunk-chars", type=int, default=20000,
+                    help="full text: pack sections into Stage-2 windows of about this many characters (~5k tokens); "
+                         "0 = one window per section, as the PoC ran")
+    ap.add_argument("--stage2-max-tokens", type=int, default=6144,
+                    help="completion cap for Stage-2 calls (packed windows list more names); others use --max-tokens")
+    ap.add_argument("--no-split-failed-chunks", dest="split_failed_chunks", action="store_false",
+                    help="do not split a Stage-2 window whose call failed twice (default: split in two, retry)")
+    ap.add_argument("--min-split-chars", type=int, default=3000)
+    ap.add_argument("--max-entities-per-chunk", type=int, default=150, help="the PoC kept 60")
+    ap.add_argument("--keep-references", dest="strip_references", action="store_false",
+                    help="do not cut the reference list before segmenting (default: cut it; the PoC did not)")
+    ap.add_argument("--parse-cache", type=Path, default=None,
+                    help="dir of parsed-PDF JSON (one per row_id), written by --parse-only on a CPU node")
+    ap.add_argument("--parse-only", action="store_true",
+                    help="full text: parse the PDFs into --parse-cache and exit (CPU only, no model server)")
+    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--seed", type=int, default=20261105)
+    ap.add_argument("--reverify", action="store_true", help="stage-4 quote-only label re-derivation")
+    ap.add_argument("--verify-against-full", action="store_true",
+                    help="accept a stage-3 quote found anywhere in the paper, not only in the shown evidence")
+    ap.add_argument("--genus-list", type=Path, default=None, help="text file, one fungal genus per line (recall audit)")
+    ap.add_argument("--arm", default="staged")
+    ap.add_argument("--schema-version", choices=SCHEMA_VERSIONS, default="poc",
+                    help="poc = as run in the 2026-12 PoC (default); dev1 = + location_text, host records, "
+                         "country resolution (docs/geography_and_host_records_spec.md); poc2 / dev2 = poc / dev1 + "
+                         "the 2026-12-09 fixes (fungus gate, sterilisation definition, no quote on label-only fields)")
+    ap.add_argument("--country-table", type=Path, default=None, help="dev1: CSV iso_a3,name,aliases (v6_geo.py)")
+    ap.add_argument("--gazetteer", type=Path, default=None, help="dev1: TSV name,iso_a3,kind from a GeoNames snapshot")
+    ap.add_argument("--country-polygons", type=Path, default=None, help="dev1: Natural Earth admin-0 (needs geopandas)")
+    ap.add_argument("--forbid-ids", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "results/manual_validation/groundtruth/sample_selected.csv",
+                    help="locked TEST-set sample (read only): abort if any input paper is in it")
+    ap.add_argument("--out-dir", type=Path, default=None, help="required unless --parse-only")
+    a = ap.parse_args()
+    if a.parse_only:
+        return parse_only(a)
+    if a.backend is None or a.out_dir is None:
+        ap.error("--backend and --out-dir are required (unless --parse-only)")
+    if a.backend != "mock" and requests is None:
+        sys.exit("ERROR: `requests` not installed")
+    a.base_url = a.base_url or ("http://127.0.0.1:11434" if a.backend == "ollama" else "http://127.0.0.1:8000/v1")
+    a.out_dir.mkdir(parents=True, exist_ok=True)
+
+    df = select_rows(a)
     genera = set(Path(a.genus_list).read_text().split()) if a.genus_list else None
 
     llm = LLM(a.backend, a.base_url, a.model, a.seed, a.num_ctx, a.timeout, a.max_tokens)
     a.geo = None
-    if a.schema_version == "dev1":
+    if is_dev(a.schema_version):
         import v6_geo
         a.geo = v6_geo.Geo(a.country_table, a.gazetteer, a.country_polygons)
     run_id = time.strftime("%Y%m%dT%H%M%S") + "-" + hashlib.sha1(f"{a.model}{a.arm}{time.time()}".encode()).hexdigest()[:6]
@@ -1033,7 +1400,7 @@ def main() -> int:
         "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "args": {k: str(v) for k, v in vars(a).items()},
         "git_commit": sh("git rev-parse HEAD"), "git_dirty": bool(sh("git status --porcelain")),
         "script_sha256": file_sha(__file__), "extract_schema_sha256": file_sha(Path(__file__).parent / "extract_schema.py"),
-        "input_sha256": file_sha(a.input), "prompt_hashes": PROMPT_HASHES if a.schema_version == "poc" else PROMPT_HASHES_DEV1,
+        "input_sha256": file_sha(a.input), "prompt_hashes": prompt_hashes(a.schema_version),
         "schema_variant": a.schema_version, "geo_layers": a.geo.layer_info() if a.geo else None, "seed": a.seed,
         "host": platform.node(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
         "gpu": sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"),
@@ -1063,7 +1430,8 @@ def main() -> int:
             print(f"  done {rec['paper_id']} ok={rec.get('ok')} {rec.get('seconds', '')}s {rec.get('note', '')[:60]}")
     wall = time.time() - t0
 
-    cols = list(dict.fromkeys(S.CSV_COLUMNS + EXTRA_COLS + (EXTRA_COLS_DEV1 if a.schema_version == "dev1" else [])))
+    cols = list(dict.fromkeys(S.CSV_COLUMNS + EXTRA_COLS + (EXTRA_COLS_FIX if is_fix(a.schema_version) else [])
+                              + (EXTRA_COLS_DEV1 if is_dev(a.schema_version) else [])))
     out_csv = a.out_dir / "v6_rows.csv"
     new = pd.DataFrame(all_rows).reindex(columns=cols)
     if out_csv.exists() and done:
@@ -1093,6 +1461,10 @@ def main() -> int:
         first = L.get("first_status", L["status"]).fillna(L["status"])
         stats["calls_failed_first_attempt"] = int((~first.astype(str).str.startswith("ok")).sum())
         stats["calls_unrecoverable"] = int((~L["status"].str.startswith("ok")).sum())
+        # of those, Stage-2 windows that were then split and retried as halves ("<id>.0" / "<id>.1" calls)
+        ids = set(L["paper"].astype(str))
+        stats["calls_unrecoverable_then_split"] = int(sum(
+            (not str(s).startswith("ok")) and f"{p}.0" in ids for p, s in zip(L["paper"].astype(str), L["status"])))
         stats["unrecoverable_rate"] = round(stats["calls_unrecoverable"] / len(L), 4)
         stats["status_counts"] = {k: int(v) for k, v in L["status"].value_counts().items()}
         if a.backend == "ollama" and "prompt_tokens" in L:
@@ -1126,7 +1498,16 @@ def main() -> int:
     stats["card_quote_support_rate"] = round(sum(x in ("exact", "fuzzy") for x in cq) / len(cq), 3) if cq else None
     stats["papers_ok"] = sum(bool(r.get("ok")) for r in recs)
     stats["papers_failed"] = {r["paper_id"]: r.get("note") for r in recs if not r.get("ok")}
-    if a.schema_version == "dev1":
+    stats["chunks_per_paper"] = round(sum(r.get("n_chunks") or 0 for r in recs if r.get("ok")) /
+                                      max(1, stats["papers_ok"]), 1)
+    stats["chunk_splits"] = sum(r.get("n_chunk_splits") or 0 for r in recs if r.get("ok"))
+    stats["parse_cache_hits"] = sum(bool(r.get("parse_cached")) for r in recs if r.get("ok"))
+    stats["references_cut"] = dict(Counter((r.get("references") or {}).get("method") for r in recs if r.get("ok")))
+    if is_fix(a.schema_version):
+        stats["card_flags"] = dict(Counter(f for r in recs if r.get("ok") for f in r.get("card_flags") or []))
+        stats["dropped_nonfungal"] = sum(len(r.get("dropped_nonfungal") or []) for r in recs if r.get("ok"))
+        stats["text_status_counts"] = dict(Counter((r.get("card") or {}).get("text_status") for r in recs if r.get("ok")))
+    if is_dev(a.schema_version):
         # host-level records (rewritten from papers.jsonl each time, so a resumed run stays complete;
         # run_id is the current run's) + country-resolution counts
         hr = [h for r in recs if r.get("ok") for h in host_rows(r, run_id, a.arm, a.model)]

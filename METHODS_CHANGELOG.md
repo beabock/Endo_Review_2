@@ -10,6 +10,54 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-09 — v6 extraction fixes after scoring the PoC on DEV (schema `poc2` / `dev2`, pipeline 0.2)
+`scripts/01_data_preproccessing/extract_v6_poc.py`, `pdf_segment.py` (new `pack_segments`; v5's
+`chunk_segments` unchanged), `run_v6_poc.sbatch`, new `run_v6_parse.sbatch`; plan for the re-run in
+`NPH_v6_poc_runplan.md` (arm 4). Bea approved the fixes 2026-12-09. Main setup from here: qwen2.5-32B-AWQ on
+vLLM, v6 staged; mistral stays only as the v5 baseline. Mock-tested only; no GPU job run yet.
+
+**Why.** Scoring arms 0–2 on the first 25 DEV papers (`results/v6_poc/dev_scoring/README.md`, descriptive,
+against a Claude-seeded, human-reviewed reference) showed: every arm called the two bacteria-only full texts
+complete; `sterilisation_checked` over-used `not_applicable_external`; full-text cost was driven by ~31
+Stage-2 calls per paper; the 12-pair cap hid most Stage-2 entities; reference lists leaked into Stage 2.
+
+**What changed.**
+- *Fungus gate* (`poc2`/`dev2` only). Stage 1 now answers `organisms_studied` and `fungus_plant_link`
+  (with quotes) before `text_status`. Fungi count only when the study's own work includes them (not
+  citations, not lab targets of an antifungal test, not a fungal chemical measured alone); a fungicide or
+  biocontrol trial against a fungal plant disease stays complete. Deterministic rule: `complete` with no
+  fungus or no fungus–plant link becomes `not_fungus_in_plant_study` (model value kept in
+  `text_status_model`, flag `gate_override_not_fungus`); the reverse is only flagged (`gate_conflict`).
+- *sterilisation_checked* (`poc2`/`dev2`). The definition is now a two-step decision following reviewer
+  guide Q10: first, was plant tissue processed in this study (if not → not applicable); then
+  yes_control / no_check / not_sterilised / cannot_tell. Fungi isolated from this study's plants are never
+  "not applicable". The vocabulary is the guide's five options (`not_culture_based`, not in the workbook,
+  left out). Contradictions with `fungus_source` are flagged (`steril_na_but_isolated_here`), not recoded.
+- *Label-only card fields* (`text_status`, `sampling_approach`, `location_status`) no longer ask for a
+  quote (PoC §5: most "unsupported" card quotes were the label itself written as the quote).
+- *Full text, all versions:* Stage-2 windows packed to ~20k characters (~5k tokens; mock: 186 → 26 calls
+  on 9 papers); reference list cut at the first end-matter heading in the last 60 % of the text, keeping
+  table rows and captions found after it; a Stage-2 window that fails twice is split in two and retried;
+  Stage-2 completion cap 6144 tokens; no Stage-3 pair cap (`--max-pairs 0`); `n_distinct_pairs` counts
+  the full list. PDFs can be parsed on a CPU node first (`--parse-only`, `run_v6_parse.sbatch`).
+- *Names that are not fungi* (`poc2`/`dev2`): Stage-2 entities whose genus is a common bacterial genus or
+  that look like gene/strain ids are dropped and listed (`dropped_nonfungal`).
+- *Quote matching, all versions:* pymupdf4llm `<br>`, HTML entities and inline tags are normalised on both
+  sides before matching.
+- *Coordinates* (`poc2`/`dev2`): `coordinates_text` that does not look like a latitude/longitude (no
+  degree sign, no hemisphere letter, or a bare decimal pair not called coordinates) is moved to
+  `coordinates_text_rejected`, so `v6_geo` never uses it (PoC: correlation coefficients read as coordinates).
+- The `poc` and `dev1` prompts and their hashes are unchanged; old behaviour is
+  `--schema-version poc --chunk-chars 0 --max-pairs 12 --keep-references --no-split-failed-chunks`.
+
+**Not changed.** `primary_aim`: every arm says `fungal_taxonomy` where the reference mostly does not, but
+the reference is Claude-seeded, so five papers go to Bea for a blind re-check first
+(`results/v6_poc/dev_scoring/primary_aim_recheck.md`). The 15 DEV rows outside `poc_prefix_25` stay
+untouched as the hold-out, checked once before the prompts are frozen.
+
+**Still to do.** Bea's OK for one A100 job (arm 4, plan in `NPH_v6_poc_runplan.md`); score arm 4 against
+arm 3. No manuscript number changes.
+
 ## 2026-12-03 — v6 PoC arm 3: vLLM engine measured on an A100
 `results/v6_poc/v6_poc_results.md` §8, `results/v6_poc/poc_summary.md` (job 34584747),
 `NPH_v6_vllm_proposal.md` (install record), `scripts/01_data_preproccessing/run_v6_poc.sbatch`.

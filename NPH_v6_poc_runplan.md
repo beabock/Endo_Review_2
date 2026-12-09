@@ -204,3 +204,167 @@ read of the unsupported quotes), plus a dated `METHODS_CHANGELOG.md` entry.
   with STUCK markers, Q3 throughput, Q4 support rates plus up to 12 unsupported quotes with their closest
   source text, and arm 0 vs arm 1/2 pairs per paper with "only v5 / only v6 / both" name lists.
 * `v6_bench.py`: UTF-8 stdout only.
+
+---
+
+## Re-run after the 2026-12-09 fixes: arm 4 = qwen2.5-32B-AWQ on vLLM, schema poc2 (NEEDS BEA'S OK)
+
+**What it answers.** Did the fixes work? Same 25 papers (all 25 as abstracts, the 10 full-text rows
+also as full text), same model, engine, quantisation and GPU type as arm 3 (job 34584747). The only
+differences from arm 3 are the code changes below, so arm 4 vs arm 3 measures the fixes and nothing else:
+
+| | arm 3 (as run) | arm 4 (this plan) |
+|---|---|---|
+| schema | `poc` | `poc2`: fungus gate before `text_status`, sterilisation decision order, no quote on 3 label-only fields |
+| Stage-2 windows | one per kept section (~31 calls per full text) | packed to ~20k characters (~5k tokens): mock test 186 → 26 calls on 9 papers |
+| reference list | not cut | cut at the first end-matter heading (tables/captions after it kept) |
+| non-fungus names | kept | bacterial genera and gene ids dropped (kept in `papers.jsonl`) |
+| Stage-3 pairs | top 12 per paper | all |
+| failed Stage-2 window | lost | split in two and retried |
+| PDF parsing | inside the GPU job | CPU job first (`run_v6_parse.sbatch`) |
+
+Not touched: the 15 DEV rows outside `poc_prefix_25` (hold-out, checked once before freezing), the TEST
+set (the script's guard aborts on any overlap), the kappa-block papers. No download: the venvs, the AWQ
+weights and the DEV PDFs are already on Monsoon.
+
+**Commands** (after `git pull` on Monsoon; first move the untracked `results/v6_poc/arm*` folders aside,
+or the pull refuses):
+
+```bash
+cd /scratch/bmb646/Endo_Review_2
+# 1. CPU: parse the 10 PDFs once (a few minutes, no GPU)
+sbatch scripts/01_data_preproccessing/run_v6_parse.sbatch
+#    check results/logs/v6_endo_v6_parse_<job>.out: 10 parsed, references cut on most, ~2-5 windows each
+# 2. GPU: one A100, bench skipped (measured in arm 3)
+sbatch --job-name=v6_arm4 --gres=gpu:a100:1 --time=01:30:00 \
+  --export=ALL,STEP=poc,ENGINE=vllm,MODEL=qwen2.5-32b-awq,ARM=arm4_v6poc2_qwen32b_vllm,MAX_LEN=20480,\
+SCHEMA=poc2,PARSE_CACHE=/scratch/bmb646/v6_parse_cache/dev_prefix25,\
+MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="source ~/venvs/vllm/bin/activate" \
+  scripts/01_data_preproccessing/run_v6_poc.sbatch
+```
+
+**Cost.** Arm 3 took 108 s (abstracts) + 503 s (full text) of model time plus ≈ 170 s server start on an
+A100-40. Packing removes ~90 % of the Stage-2 calls; uncapped Stage 3 adds calls on the big papers (D007b,
+D012b, D025b: up to ~15 groups each). Expected ≈ 15-30 min of GPU time; `--time=01:30:00` is the ceiling,
+on an A100 (not an H200).
+
+**Afterwards (CPU, local).** Copy `results/v6_poc/arm4_*` back; score it with
+`score_v6_poc_dev.py` (add the arm to `ARMS`) next to arm 3, descriptively, priority checks first:
+`text_status` on D002b / D004b / D017a / D003a, `sterilisation_checked`, pairs per paper and the
+false positives on full text, `country_named`, lifestyle `unclear`. `primary_aim` waits for Bea's blind
+re-check (`results/v6_poc/dev_scoring/primary_aim_recheck.md`).
+
+---
+
+## Model comparison after arm 4 (planning only; Bea approved adding it 2026-12-09)
+
+Runs **after** arm 4 (the fixes come first). Each model gets its own job on **one A100** (not an H200),
+served by vLLM, with the same fixed v6 prompts (`SCHEMA=poc2`), the same settings (temperature 0, seed,
+`MAX_LEN=20480`, client concurrency 8) and the same 25 DEV papers (`poc_prefix_25`, abstracts + the 10
+full texts). Nothing below is downloaded or run without Bea's OK, one model at a time.
+
+### Step 0 — what Monsoon already has (read-only, login node)
+
+```bash
+ls -la /common/contrib/huggingface_models/ /common/contrib/containers/ 2>&1 \
+  | grep -iE "qwen|gemma|mistral|gpt-oss|gpt_oss|ergo|vllm"
+ls /scratch/bmb646/hf/
+~/venvs/vllm/bin/python -c "import vllm; print(vllm.__version__)"
+```
+
+Use a shared copy if it is there and its revision matches the table; otherwise download (step 2).
+
+### Candidates (checked on the Hugging Face model cards and configs, 2026-12-09)
+
+"Fits A100-40": weights + KV cache for `MAX_LEN=20480` within 90 % of 40 GB (≈ 36 GB), leaving ≈ 3 GB
+for activations. KV per 1k tokens from each model's config. GPU-hours for the 25 papers: arm 3 took
+611 s of model time + 170 s server start (0.22 h); the fixes remove most Stage-2 calls but classify all
+pairs, so ≈ 0.3–0.5 h per model is expected (ceiling `--time=01:30:00`).
+
+| | role | HF repo | revision to pin | size on disk | license | fits A100-40 at MAX_LEN 20480 | expected GPU-h (25 papers) |
+|---|---|---|---|---|---|---|---|
+| A | baseline (= arm 4) | `Qwen/Qwen2.5-32B-Instruct-AWQ` | `5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c` | 19.3 GB (already in `/scratch/bmb646/hf`) | Apache-2.0 | yes: as arm 3 (262 MB KV per 1k tokens, ≈ 14 GB KV) | 0.3–0.5 |
+| B | newer Qwen | `Qwen/Qwen3-32B-AWQ` (official AWQ) | `0499c3ac83fdef8810b907a23894ba91e95eddd8` | 19.3 GB | Apache-2.0 | yes: same shape as A (64 layers, 8 KV heads) | 0.3–0.5 |
+| C | second family (**recommended**) | `RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16` | `fedfd1d9ccd5713c28e84f946b91c511f2cbb80c` | 15.0 GB | Apache-2.0 | yes, roomy: 164 MB KV per 1k tokens, ≈ 18 GB KV | 0.25–0.4 |
+| C′ | second family, alternative | `RedHatAI/gemma-3-27b-it-quantized.w4a16` | `d0b4c7be68dc2ec4e87b672b2fcb9c221d8697f9` | 19.7 GB | Gemma Terms of Use (custom; prohibited-use policy; base repo gated) | yes, tighter: 508 MB KV per 1k tokens on full-attention layers; fine with vLLM's sliding-window KV (1024-token window on 5 of 6 layers) | 0.3–0.5 |
+| C″ | second family, alternative | `openai/gpt-oss-20b` (MXFP4, HF-format shards only) | `6cee5e81ee83917806bbde320786a8fb61efebee` | 13.8 GB (skip `original/` and `metal/`, +27 GB) | Apache-2.0 | yes, roomy (49 MB KV per 1k tokens); vLLM's recipe runs it on one A100 (Marlin MXFP4 MoE, Triton attention) | 0.2–0.4 (+ reasoning tokens) |
+| – | Bea's suggestion | `Amazon-FMR/Ergo` | `6c3135eb42c8ef2ae46eb693e1a503f57432ff26` | ≈ 626 GB (default 8-bit/MXFP4); bf16 ≈ 2.2 TB | Amazon Ergo Open-Weights License (custom, free) | **no**: 1.1 T parameters (MoE, 55 B active), needs a multi-GPU node | – (excluded) |
+
+**Ergo, what the card says.** It exists as `Amazon-FMR/Ergo` (published 2026-11-23): open weights under a
+custom "Amazon Ergo Open-Weights License" (free; run, fine-tune, redistribute), vLLM and SGLang support
+from day one, 1 M-token context. But it is a 1.1 T-parameter MoE built for coding and agent work (the card
+itself warns of lower scores on scientific reasoning), and even its smallest published weights are ≈ 626
+GB. It cannot run on an A100-40, or on any single GPU, so it is out of scope under the A100 rule. A
+smaller Ergo was not found; `Amazon-FMR/Ergo-dspark` (6.5 GB) is only a speculative-decoding draft head,
+not a model to run alone.
+
+**Why C for the second family.** Apache-2.0, the most memory headroom, a plain instruct model (no
+thinking mode, no special response format), and vLLM support for Mistral-Small-3.1 is mature. C′ (Gemma
+3) is the fallback if C turns out unusable; its license is usable for this research but is a custom
+agreement Bea should read. C″ (gpt-oss-20b) is the cheapest to run, but it is a reasoning model with its
+own response format ("harmony"); whether vLLM's strict JSON-schema output works with it was **not**
+confirmed, so it is third. If Monsoon already has one of C / C′ / C″ in `/common/contrib`, prefer that one
+(no download).
+
+**Model-specific settings** (no prompt changes):
+- B (Qwen3): thinking mode must be off, or the JSON schema fights the `<think>` block. Server-wide:
+  `VLLM_EXTRA_ARGS="--default-chat-template-kwargs '{\"enable_thinking\": false}'"` (vLLM 0.34 has the
+  flag). If quoting through `sbatch --export` gets awkward, a small client option that sends
+  `chat_template_kwargs` per request is the alternative (code change, mock-testable, not made yet).
+- C / C′: text only; add `--limit-mm-per-prompt '{"image": 0}'` to `VLLM_EXTRA_ARGS` to skip reserving
+  image memory.
+- C″: check on the first call that `response_format: json_schema` returns plain JSON; if not, stop and
+  drop C″ rather than adapting the client.
+
+### Step 2 — downloads (each one needs Bea's OK; all to /scratch, never $HOME)
+
+| model | size | goes to |
+|---|---|---|
+| B `Qwen/Qwen3-32B-AWQ` | 19.3 GB | `/scratch/bmb646/hf/Qwen3-32B-AWQ` |
+| C `RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16` | 15.0 GB | `/scratch/bmb646/hf/Mistral-Small-3.1-24B-w4a16` |
+| (only if C fails) C′ `RedHatAI/gemma-3-27b-it-quantized.w4a16` | 19.7 GB | `/scratch/bmb646/hf/gemma-3-27b-it-w4a16` |
+| (only if C and C′ fail) C″ `openai/gpt-oss-20b`, HF shards only | 13.8 GB | `/scratch/bmb646/hf/gpt-oss-20b` |
+
+Planned total: **34.3 GB** (B + C). A is already on scratch.
+
+```bash
+export HF_HOME=/scratch/bmb646/cache/huggingface        # keeps the HF cache off the home quota
+~/venvs/vllm/bin/huggingface-cli download Qwen/Qwen3-32B-AWQ \
+  --revision 0499c3ac83fdef8810b907a23894ba91e95eddd8 --local-dir /scratch/bmb646/hf/Qwen3-32B-AWQ
+~/venvs/vllm/bin/huggingface-cli download RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16 \
+  --revision fedfd1d9ccd5713c28e84f946b91c511f2cbb80c --local-dir /scratch/bmb646/hf/Mistral-Small-3.1-24B-w4a16
+# C'' only: add  --include "*.json" "model-*.safetensors" "tokenizer*" "chat_template*"
+```
+
+### Step 3 — one job per model (same command as arm 4; change MODEL / MODEL_PATH / ARM / VLLM_EXTRA_ARGS)
+
+```bash
+cd /scratch/bmb646/Endo_Review_2      # PARSE_CACHE from run_v6_parse.sbatch is reused by every model
+sbatch --job-name=v6_arm5 --gres=gpu:a100:1 --time=01:30:00 \
+  --export=ALL,STEP=poc,ENGINE=vllm,MODEL=qwen3-32b-awq,ARM=arm5_v6poc2_qwen3_32b_vllm,MAX_LEN=20480,\
+SCHEMA=poc2,PARSE_CACHE=/scratch/bmb646/v6_parse_cache/dev_prefix25,\
+MODEL_PATH=/scratch/bmb646/hf/Qwen3-32B-AWQ,VLLM_SETUP="source ~/venvs/vllm/bin/activate" \
+  scripts/01_data_preproccessing/run_v6_poc.sbatch
+# arm 6: MODEL=mistral-small-3.1-24b-w4a16, ARM=arm6_v6poc2_mistralsmall24b_vllm,
+#        MODEL_PATH=/scratch/bmb646/hf/Mistral-Small-3.1-24B-w4a16
+```
+
+Budget: arms 4–6 ≈ 1–1.5 A100-hours, plus ≈ 0.3 h for the hold-out check below.
+
+### Decision rule
+
+1. **Choose on the 25 papers, descriptively.** Per model: pair precision / recall / F1 (genus-level key,
+   abstracts and full text separately), field agreement on matched pairs and on paper-level fields,
+   priority checks first (`text_status`, `sterilisation_checked`, `country_named`, `ubiquity_claim`,
+   lifestyle `unclear`), plus unrecoverable-call rate and GPU-hours. `primary_aim` is left out until Bea's
+   blind re-check settles the reference. A model is dropped if more than 1 % of its calls are
+   unrecoverable or it fails the `text_status` gate on papers the others get right. Among the rest, pick
+   the best pair F1 on full text, then on abstracts; when two are close (within one or two pairs either
+   way, which is noise at n = 25), take the one with better field agreement, then the cheaper one. The
+   write-up shows all numbers; it is not a ranking claim for the paper (25 papers; the reference is
+   Claude-seeded and human-reviewed).
+2. **Confirm once on the hold-out**: run only the chosen model on the 15 DEV rows outside
+   `poc_prefix_25` and score them the same way. If its numbers there are in line with the 25 (no
+   collapse in pair F1 or in the gate), freeze model, revision, prompts (hashes in `run_manifest.json`)
+   and settings. If they collapse, stop and report to Bea; no re-tuning on the hold-out.
+3. Log the runs and the decision in `METHODS_CHANGELOG.md` when they happen.

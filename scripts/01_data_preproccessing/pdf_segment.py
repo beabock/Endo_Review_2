@@ -239,6 +239,45 @@ def chunk_segments(
     return chunks
 
 
+def pack_segments(
+    segments: list[tuple[str, str]],
+    *,
+    max_chars: int = 20_000,          # ~5k tokens (v6, 2026-12-09)
+    overlap: int = 1_500,
+) -> list[str]:
+    """v6 only (chunk_segments above stays as v5 runs it): pack CONSECUTIVE segments into windows of
+    <= max_chars, so a paper costs a few Stage-2 calls instead of one per kept section. Each segment
+    keeps a one-line "[section: ...]" label inside its window; a segment longer than a window is split
+    with `overlap` characters repeated, as chunk_segments does."""
+    windows: list[str] = []
+    cur: list[str] = []
+    n = 0
+    for label, body in segments:
+        block = f"[section: {label}]\n{body.strip()}"
+        if len(block) > max_chars:                       # oversize segment: flush, then split it alone
+            if cur:
+                windows.append("\n\n".join(cur))
+                cur, n = [], 0
+            head = f"[section: {label}]\n"
+            room = max_chars - len(head)
+            text = body.strip()
+            start = 0
+            while start < len(text):
+                windows.append(head + text[start:start + room])
+                if start + room >= len(text):
+                    break
+                start += room - overlap
+            continue
+        if cur and n + 2 + len(block) > max_chars:
+            windows.append("\n\n".join(cur))
+            cur, n = [], 0
+        cur.append(block)
+        n += len(block) + 2
+    if cur:
+        windows.append("\n\n".join(cur))
+    return windows
+
+
 def prepare(path: str | Path, *, doi: str = "", max_chars: int = 16_000,
             ocr: bool = True, ocr_cache_dir: str | Path | None = None) -> dict:
     """One call: parse -> segment -> chunk. Returns {ok, parser, n_pages, chunks, note}."""
