@@ -1,0 +1,5 @@
+{"D034b": {"status": "review",
+  "unsure": "Clear review: header says 'Review article' and the intro says 'this review provides a comprehensive overview'. No primary data. Tables 1-2 only compile fungus/plant/nanoparticle pairs from cited studies, and the isolation methods in section 4 are a generic protocol with citations, not work done in this study. Language English, so lang is omitted.",
+  "evidence": {"status": "p1 header 'Review article'; abstract 'The concept of this review underscores...'; p2 'Hence, this review provides a comprehensive overview of endophytic fungi and their role in nanoparticle synthesis'; Tables 1-2 (p7-8) cite refs [90]-[105], [6], [28], [29], [102], [110] for every row",
+            "lang": "English throughout",
+            "ubiq_note": "p5 sec. 4: 'Ubiquitous across the plant kingdom, endophytic fungi...' (would be ubiq=yes, but Q11 is not answered on review rows)"}}}

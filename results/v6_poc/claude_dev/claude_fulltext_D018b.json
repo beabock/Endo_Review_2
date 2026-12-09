@@ -1,0 +1,12 @@
+{"D018b": {"status": "complete", "aim": "natprod", "source": "coll_lab", "uncult": "no", "strain": "single",
+  "country": "not stated", "coords": "no", "loc": "none", "biome": "ns", "q9": 1, "steril": "na", "ubiq": "no",
+  "m_culture": "no", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "no", "m_inoc": "no",
+  "blocks": [
+    ["Aspergillus", "Eugenia uniflora", "stem", "endo", "nr", "ns", "asserted"]],
+  "summary": "",
+  "unsure": "Only one isolate, 'Aspergillus RD2' (genus only, code dropped), from twigs of dewandaru; it was stored in the lab's collection and only fermented here, so Q2 culture collection, Q10 not applicable, culturing from tissue = no. Called an endophytic fungus with no isolation described and no citation -> asserted. Intro cites Aspergillus 'layori' from Acacia nilotica leaves (literature pair, not counted; Q9 would be 2). Country: Indonesia only in the affiliation -> not stated. Twigs coded stem.",
+  "evidence": {
+    "q9": "Abstract: 'Aspergillus RD2 from twigs of the Dewandaru plant'; Methods: isolates 'stored in Biotechnology Laboratory ... Diponegoro University'",
+    "country": "no sampling place in the text",
+    "aim": "alpha-amylase inhibitor production, GC-MS of the extract"
+  }}}

@@ -1,0 +1,90 @@
+{
+  "run_id": "20261202T165000-ec826c",
+  "wall_seconds": 757.0,
+  "papers": 10,
+  "n_calls": 403,
+  "per_stage": {
+    "stage1": {
+      "calls": 10,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 88699,
+      "completion_tokens": 6235,
+      "mean_seconds": 32.51,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage2": {
+      "calls": 313,
+      "non_ok": 1,
+      "malformed": 1,
+      "timeouts": 0,
+      "prompt_tokens": 319746,
+      "completion_tokens": 72706,
+      "mean_seconds": 10.64,
+      "truncated_finish": 1,
+      "first_attempt_truncated": 3,
+      "first_attempt_failed": 3
+    },
+    "stage3": {
+      "calls": 30,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 111168,
+      "completion_tokens": 14292,
+      "mean_seconds": 18.83,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage4_rederive": {
+      "calls": 50,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 5199,
+      "completion_tokens": 1015,
+      "mean_seconds": 0.96,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    }
+  },
+  "calls_failed_first_attempt": 3,
+  "calls_unrecoverable": 1,
+  "unrecoverable_rate": 0.0025,
+  "status_counts": {
+    "ok": 400,
+    "ok_retry": 2,
+    "malformed": 1
+  },
+  "input_truncation_suspects": 0,
+  "max_prompt_tokens": 12962,
+  "prompt_tokens": 524812,
+  "completion_tokens": 94248,
+  "completion_tokens_per_s": 124.5,
+  "papers_per_hour": 47.6,
+  "gpu_seconds_per_paper": 75.7,
+  "lifestyle_quote_support_rate_among_nonempty": 1.0,
+  "effect_quote_support_rate_among_nonempty": 0.844,
+  "entity_quote_support_counts": {
+    "exact": 97,
+    "fuzzy": 12,
+    "none": 10,
+    "empty": 1
+  },
+  "entity_quote_support_rate": 0.908,
+  "pairs_flagged": 24,
+  "pairs_total": 120,
+  "card_quote_support_counts": {
+    "none": 51,
+    "exact": 29,
+    "fuzzy": 6
+  },
+  "card_quote_support_rate": 0.407,
+  "papers_ok": 10,
+  "papers_failed": {}
+}

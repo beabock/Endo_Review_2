@@ -1,0 +1,92 @@
+{
+  "run_id": "20261203T111201-9161d7",
+  "pipeline_version": "v6-poc-0.1",
+  "schema_version": "v5.4",
+  "started": "2026-12-03T11:12:01",
+  "args": {
+    "mode": "fulltext",
+    "input": "results/manual_validation/dev_set/dev_set_selected.csv",
+    "pdf_dir": "/home/bmb646/dev_pdfs",
+    "prefix": "25",
+    "only_doc_type": "None",
+    "backend": "openai",
+    "base_url": "http://127.0.0.1:49821/v1",
+    "model": "qwen2.5-32b-awq",
+    "concurrency": "8",
+    "num_ctx": "16384",
+    "max_chars": "24000",
+    "max_tokens": "2048",
+    "max_pairs": "12",
+    "timeout": "900",
+    "seed": "20261105",
+    "reverify": "True",
+    "verify_against_full": "False",
+    "genus_list": "None",
+    "arm": "arm3_v6_qwen32b_vllm",
+    "schema_version": "poc",
+    "country_table": "None",
+    "gazetteer": "None",
+    "country_polygons": "None",
+    "forbid_ids": "/scratch/bmb646/Endo_Review_2/results/manual_validation/groundtruth/sample_selected.csv",
+    "out_dir": "results/v6_poc/arm3_v6_qwen32b_vllm_34584747/v6_fulltext",
+    "geo": "None"
+  },
+  "git_commit": "ae08cea968ed4c2daa83f48c218372025ad1a018",
+  "git_dirty": true,
+  "script_sha256": "57c4b8ec8c9becb4",
+  "extract_schema_sha256": "d00a43aab6bb8c93",
+  "input_sha256": "c9e1072c16a4e90f",
+  "prompt_hashes": {
+    "stage1": "79bc87cba2f9",
+    "stage2": "735046b8501b",
+    "stage3": "fb292ab425d5"
+  },
+  "schema_variant": "poc",
+  "geo_layers": null,
+  "seed": 20261105,
+  "host": "cn3",
+  "slurm_job_id": "34584747",
+  "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB",
+  "python": "3.10.14",
+  "server": {
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen2.5-32b-awq",
+          "object": "model",
+          "created": 1796321522,
+          "owned_by": "vllm",
+          "root": "/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ",
+          "parent": null,
+          "max_model_len": 20480,
+          "permission": [
+            {
+              "id": "modelperm-93746792269b933b",
+              "object": "model_permission",
+              "created": 1796321522,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "version": {
+      "version": "0.34.0"
+    }
+  },
+  "sampling": {
+    "temperature": 0,
+    "seed": 20261105,
+    "max_tokens": 2048,
+    "num_ctx_ollama": 16384
+  }
+}

@@ -1,0 +1,17 @@
+{"D036b": {"status": "complete", "aim": "growth", "source": "mix", "uncult": "no", "strain": "no",
+  "country": "not stated", "coords": "no", "loc": "inferable", "biome": "lab, other: saline lake shores and potash tailings", "q9": 3, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "yes", "m_inoc": "confirmed",
+  "blocks": [
+    ["Alternaria spp.", "tomato", "root, aerial", "endo", "ben", "exp", "exp"],
+    ["Trichoderma harzianum", "tomato", "root, aerial", "endo", "ben", "exp", "exp"],
+    ["Fusarium culmorum", "tomato", "root, aerial", "endo", "unclear", "exp", "lit"]],
+  "summary": "strains 414 and 419 (Alternaria spp.) and Hz613 (T. harzianum) isolated from unnamed plants on saline lake shores and potash tailings, inoculated into tomato under NaCl and drought stress",
+  "unsure": "Source plants in Saskatchewan are never named, so the isolates are only linked to tomato (Q9 3; 5 if the unnamed source plants counted as 'not stated' pairs). Q6a: only Saskatchewan (a province) in the text; Canada is in the affiliation only -> not stated. Q2: own isolates + F. culmorum FcRed1 from an earlier study (positive control) -> mix. FcRed1 effect not reported on its own in the text (endophyte strains beat 'negative- or positive-control plants') -> unclear. Benefit is mostly 'trends' under salt but significant under drought (Hz613, 414) -> beneficial, applied to both Alternaria strains. Tissue: colonisation of roots and shoots confirmed. Q5: strains 414 and 419 differ in some results but are only 'Alternaria spp.', not one species -> no. PDF text has word spaces lost; figures not read.",
+  "evidence": {
+    "q9": "2.1 'strains 414 and 419 are Alternaria spp. ... Hz613 is a strain of Trichoderma harzianum'; 'Fusarium culmorum strain FcRed1, a previously-characterized saline tolerance endophyte (Redman et al. 2011) as a positive control'",
+    "country": "2.1 'Plants were collected in Saskatchewan ... from the shores of saline lakes (Little Manitou Lake and Radisson Lake) and from the Mosaic Belle Plaine tailings management area'",
+    "steril": "'surface-sterilized for 15 min in 0.6 % sodium hypochlorite, and then rinsed thoroughly with sterile water' - no check",
+    "m_inoc": "'Colonization of roots and shoots was confirmed as for the original endophyte isolation'",
+    "effect": "3.2 'Tomatoes colonized with endophyte strains Hz613 or 414 had significantly higher shoot and root biomass after the second drought episode'",
+    "ubiq": "Intro first paragraph: endophytes 'important for plant resilience in non-agricultural environments' - no ubiquity claim"
+  }}}

@@ -1,0 +1,25 @@
+{"D021b": {"status": "complete", "aim": "eco", "source": "study", "uncult": "yes", "strain": "no",
+  "country": "Lithuania", "coords": "yes", "loc": "explicit", "biome": "temp_forest", "q9": 26, "steril": "notsterilised", "ubiq": "no",
+  "m_culture": "no", "m_micro": "no", "m_dnaseq": "yes", "m_isoseq": "no", "m_inoc": "no",
+  "blocks": [
+    ["Dothideomycetes sp.", "Pinus sylvestris", "leaf, stem, root", "unclear", "nr", "ns", "ns"],
+    ["Archaeorhizomyces sp.", "Pinus sylvestris", "root, leaf, stem", "unclear", "nr", "ns", "ns"],
+    ["Phacidium lacerum", "Pinus sylvestris", "leaf, stem, root", "context", "nr", "ns", "lit"],
+    ["Sydowia polyspora", "Pinus sylvestris", "leaf, stem, root", "context", "nr", "ns", "lit"],
+    ["Phialocephala fortinii", "Pinus sylvestris", "root, leaf, stem", "unclear", "nr", "ns", "ns"]
+  ],
+  "summary": "PacBio ITS metabarcoding of needles, shoots, roots and organic/mineral soil of Pinus sylvestris at 30 Lithuanian sites: 2602 fungal OTUs, 1396 identified to at least genus; 26 named taxa counted (21 named OTUs in Table 3 top-30 list plus Lecania naegelii, Mucor abundans, M. hiemalis, Armillaria ostoyae, Umbelopsis nana in text), all on P. sylvestris; 9 of the top 30 OTUs 'Unidentified sp.'; no effects tested.",
+  "unsure": "Q9: counted only taxa detected in this study (Table 3 + Results text), including soil-dominated ones (e.g. Umbelopsis nana) since soil is P. sylvestris rhizosphere; excluded class names (Fig. 5), Suillus/Rhizopogon (named via citation, then 'these ECM fungi' at 0.5% soil / 0.1% roots), and literature-only pairs in Discussion (Umbelopsis on P. abies, Picea mariana, Pseudotsuga, P. ponderosa, Quercus; S. polyspora seeds of 5 other Pinus spp.; P. lacerum on apples/pears) - counting those would add ~15. Dothideomycetes sp. 5208_5 is called 'Unidentified sp. 5208_5' in the Results text. Tissue: 'shoots' are 1-yr shoot segments with needles removed, coded stem. Lifestyle: no sterilisation, authors never call the detected fungi endophytes, so 'unclear' except S. polyspora / P. lacerum (Discussion gives host-dependent pathogen/endophyte/saprophyte status from literature) coded context/lit. Biome: 'P. sylvestris forest stands' read as conifer forest = temperate/boreal; no explicit temperate/boreal word for the sites. Could not render PDF pages (no poppler) - Table 3 read from extracted text, which looked clean.",
+  "evidence": {
+    "q9": "Table 3 (p.10-11) lists 30 most common OTUs; 9 are 'Unidentified sp.', 21 carry a name (e.g. Helotiales sp., Rhinocladiella sp., Scoliciosporum umbrinum, Mycena cinerella, Malassezia restricta, Cenococcum geophilum, Hyaloscypha variabilis, Trechispora sp.). p.9: 'in shoots, these were Leptosphaeria sp. 5208_64, Lecania naegelii... In roots, these were P. camemberti, Mucor abundans, M. hiemalis, and Armillaria ostoyae'; p.9 soil: 'Umbelopsis nana (2.5%)'. 21+5=26.",
+    "country": "p.3 'followed the principal distribution of P. sylvestris in Lithuania (Figure 1)'; Conclusions 'P. sylvestris forests in Lithuania'",
+    "coords": "Table 1 gives latitude/longitude for all 30 sites, e.g. site 1 55°37'14'' / 25°11'25''",
+    "biome": "Table 1 'Principal information on the 30 sampling sites in Pinus sylvestris forest stands'; sites 'at least 100 m away from the forest edge'",
+    "steril": "p.4 'root samples were carefully washed in sterile water to remove any of the remaining soil'; needles/shoots freeze-dried and ground for DNA with no surface sterilisation described",
+    "uncult": "p.5-6 PacBio sequencing, OTUs clustered at 98% similarity; no culturing",
+    "ubiq": "Intro p.3 'Endophytes are common in living tree tissues' - not 'all'",
+    "lifestyle_sydowia": "p.17 'considered a pathogen on several hosts [123]... very often reported as an endophyte or as a saprophyte [126]'",
+    "lifestyle_phacidium": "p.17 'commonly occurs on P. sylvestris [120], but it is not known to cause the disease on this host [121]... causal agent of postharvest rot in apples and pears'",
+    "tissues": "Table 3 relative abundance columns Needles/Shoots/Roots (e.g. Phialocephala fortinii 0.160/0.041/11.056; Dothideomycetes sp. 20.445/3.389/0.039)",
+    "aim": "p.3 'The aim of the present study was to study the diversity and composition of above- (needles, shoots) and below-ground (roots, soil) fungal communities associated with P. sylvestris'"
+  }}}

@@ -1,0 +1,85 @@
+arm,reading_stage,field,n_papers,both_answered,accuracy,human_blank,model_blank
+"arm 0 (v5, mistral)",abstract,q1,14,13,1.0,0.0,1.0
+"arm 0 (v5, mistral)",abstract,primary_aim,14,13,0.077,0.0,1.0
+"arm 0 (v5, mistral)",abstract,fungus_source,14,0,,0.0,14.0
+"arm 0 (v5, mistral)",abstract,language,14,13,1.0,0.0,1.0
+"arm 0 (v5, mistral)",abstract,uncultured_taxa,14,5,1.0,0.0,9.0
+"arm 0 (v5, mistral)",abstract,strain_variation,14,5,0.4,0.0,9.0
+"arm 0 (v5, mistral)",abstract,sterilisation_checked,14,13,0.154,0.0,1.0
+"arm 0 (v5, mistral)",abstract,biome,14,13,0.462,0.0,1.0
+"arm 0 (v5, mistral)",abstract,n_pairs,14,13,0.462,0.0,1.0
+"arm 0 (v5, mistral)",abstract,method: culture_sterilised,14,12,0.333,,
+"arm 0 (v5, mistral)",abstract,method: microscopy_in_tissue,14,12,0.417,,
+"arm 0 (v5, mistral)",abstract,method: direct_sequencing,14,12,0.833,,
+"arm 0 (v5, mistral)",abstract,method: isolate_id_sequencing,14,12,0.917,,
+"arm 0 (v5, mistral)",abstract,method: resynthesis_inoculation,14,12,0.667,,
+"arm 0 (v5, mistral)",full text,q1,8,8,0.875,0.0,0.0
+"arm 0 (v5, mistral)",full text,primary_aim,8,8,0.125,0.0,0.0
+"arm 0 (v5, mistral)",full text,fungus_source,8,0,,0.0,8.0
+"arm 0 (v5, mistral)",full text,language,8,8,1.0,0.0,0.0
+"arm 0 (v5, mistral)",full text,uncultured_taxa,8,8,0.75,0.0,0.0
+"arm 0 (v5, mistral)",full text,strain_variation,8,8,0.625,0.0,0.0
+"arm 0 (v5, mistral)",full text,sterilisation_checked,8,8,0.25,0.0,0.0
+"arm 0 (v5, mistral)",full text,biome,8,8,0.0,0.0,0.0
+"arm 0 (v5, mistral)",full text,n_pairs,8,8,0.0,0.0,0.0
+"arm 0 (v5, mistral)",full text,method: culture_sterilised,8,8,0.5,,
+"arm 0 (v5, mistral)",full text,method: microscopy_in_tissue,8,8,0.25,,
+"arm 0 (v5, mistral)",full text,method: direct_sequencing,8,8,0.5,,
+"arm 0 (v5, mistral)",full text,method: isolate_id_sequencing,8,8,0.75,,
+"arm 0 (v5, mistral)",full text,method: resynthesis_inoculation,8,8,0.875,,
+"arm 1 (v6, mistral)",abstract,q1,14,14,1.0,0.0,0.0
+"arm 1 (v6, mistral)",abstract,primary_aim,14,14,0.0,0.0,0.0
+"arm 1 (v6, mistral)",abstract,fungus_source,14,14,0.5,0.0,0.0
+"arm 1 (v6, mistral)",abstract,language,14,14,1.0,0.0,0.0
+"arm 1 (v6, mistral)",abstract,uncultured_taxa,14,14,0.857,0.0,0.0
+"arm 1 (v6, mistral)",abstract,strain_variation,14,14,0.071,0.0,0.0
+"arm 1 (v6, mistral)",abstract,sterilisation_checked,14,14,0.143,0.0,0.0
+"arm 1 (v6, mistral)",abstract,biome,14,0,,0.0,14.0
+"arm 1 (v6, mistral)",abstract,n_pairs,14,14,0.357,0.0,0.0
+"arm 1 (v6, mistral)",abstract,method: culture_sterilised,14,12,0.5,,
+"arm 1 (v6, mistral)",abstract,method: microscopy_in_tissue,14,12,0.667,,
+"arm 1 (v6, mistral)",abstract,method: direct_sequencing,14,12,0.25,,
+"arm 1 (v6, mistral)",abstract,method: isolate_id_sequencing,14,12,0.917,,
+"arm 1 (v6, mistral)",abstract,method: resynthesis_inoculation,14,12,0.833,,
+"arm 1 (v6, mistral)",full text,q1,8,8,1.0,0.0,0.0
+"arm 1 (v6, mistral)",full text,primary_aim,8,8,0.125,0.0,0.0
+"arm 1 (v6, mistral)",full text,fungus_source,8,8,0.25,0.0,0.0
+"arm 1 (v6, mistral)",full text,language,8,8,0.875,0.0,0.0
+"arm 1 (v6, mistral)",full text,uncultured_taxa,8,8,0.75,0.0,0.0
+"arm 1 (v6, mistral)",full text,strain_variation,8,8,0.375,0.0,0.0
+"arm 1 (v6, mistral)",full text,sterilisation_checked,8,8,0.25,0.0,0.0
+"arm 1 (v6, mistral)",full text,biome,8,4,0.0,0.0,4.0
+"arm 1 (v6, mistral)",full text,n_pairs,8,8,0.0,0.0,0.0
+"arm 1 (v6, mistral)",full text,method: culture_sterilised,8,7,0.714,,
+"arm 1 (v6, mistral)",full text,method: microscopy_in_tissue,8,7,0.857,,
+"arm 1 (v6, mistral)",full text,method: direct_sequencing,8,7,0.286,,
+"arm 1 (v6, mistral)",full text,method: isolate_id_sequencing,8,7,0.714,,
+"arm 1 (v6, mistral)",full text,method: resynthesis_inoculation,8,7,1.0,,
+"arm 2 (v6, qwen2.5:32b)",abstract,q1,14,14,0.929,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,primary_aim,14,14,0.071,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,fungus_source,14,14,0.714,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,language,14,14,1.0,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,uncultured_taxa,14,14,0.929,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,strain_variation,14,14,0.429,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,sterilisation_checked,14,14,0.357,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,biome,14,14,0.571,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,n_pairs,14,14,0.5,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",abstract,method: culture_sterilised,14,9,0.222,,
+"arm 2 (v6, qwen2.5:32b)",abstract,method: microscopy_in_tissue,14,9,0.667,,
+"arm 2 (v6, qwen2.5:32b)",abstract,method: direct_sequencing,14,9,1.0,,
+"arm 2 (v6, qwen2.5:32b)",abstract,method: isolate_id_sequencing,14,9,0.333,,
+"arm 2 (v6, qwen2.5:32b)",abstract,method: resynthesis_inoculation,14,9,1.0,,
+"arm 2 (v6, qwen2.5:32b)",full text,q1,8,8,1.0,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,primary_aim,8,8,0.25,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,fungus_source,8,8,0.625,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,language,8,8,0.875,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,uncultured_taxa,8,8,1.0,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,strain_variation,8,8,0.625,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,sterilisation_checked,8,8,0.5,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,biome,8,8,0.75,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,n_pairs,8,8,0.0,0.0,0.0
+"arm 2 (v6, qwen2.5:32b)",full text,method: culture_sterilised,8,7,1.0,,
+"arm 2 (v6, qwen2.5:32b)",full text,method: microscopy_in_tissue,8,7,0.857,,
+"arm 2 (v6, qwen2.5:32b)",full text,method: direct_sequencing,8,7,1.0,,
+"arm 2 (v6, qwen2.5:32b)",full text,method: isolate_id_sequencing,8,7,0.286,,
+"arm 2 (v6, qwen2.5:32b)",full text,method: resynthesis_inoculation,8,7,1.0,,

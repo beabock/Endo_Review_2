@@ -1,0 +1,79 @@
+{
+  "run_id": "20261202T175826-296056",
+  "pipeline_version": "v6-poc-0.1",
+  "schema_version": "v5.4",
+  "started": "2026-12-02T17:58:26",
+  "args": {
+    "mode": "abstract",
+    "input": "results/manual_validation/dev_set/dev_set_selected.csv",
+    "pdf_dir": "None",
+    "prefix": "25",
+    "only_doc_type": "None",
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:48205",
+    "model": "qwen2.5:32b",
+    "concurrency": "8",
+    "num_ctx": "16384",
+    "max_chars": "24000",
+    "max_tokens": "2048",
+    "max_pairs": "12",
+    "timeout": "900",
+    "seed": "20261105",
+    "reverify": "True",
+    "verify_against_full": "False",
+    "genus_list": "None",
+    "arm": "arm2_v6_qwen32b",
+    "schema_version": "poc",
+    "country_table": "None",
+    "gazetteer": "None",
+    "country_polygons": "None",
+    "forbid_ids": "/scratch/bmb646/Endo_Review_2/results/manual_validation/groundtruth/sample_selected.csv",
+    "out_dir": "results/v6_poc/arm2_v6_qwen32b_34576305/v6_abstract",
+    "geo": "None"
+  },
+  "git_commit": "272ac6fdc308b8bff184dc8788fe7ff5df6d442b",
+  "git_dirty": true,
+  "script_sha256": "57c4b8ec8c9becb4",
+  "extract_schema_sha256": "d00a43aab6bb8c93",
+  "input_sha256": "c9e1072c16a4e90f",
+  "prompt_hashes": {
+    "stage1": "79bc87cba2f9",
+    "stage2": "735046b8501b",
+    "stage3": "fb292ab425d5"
+  },
+  "schema_variant": "poc",
+  "geo_layers": null,
+  "seed": 20261105,
+  "host": "cn34",
+  "slurm_job_id": "34576305",
+  "gpu": "NVIDIA H200 NVL, 143771 MiB",
+  "python": "3.10.14",
+  "server": {
+    "version": {
+      "version": "0.24.0"
+    },
+    "model_digest": [
+      {
+        "name": "qwen2.5:32b",
+        "digest": "9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368",
+        "size": 19851349669
+      }
+    ],
+    "show": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M"
+    }
+  },
+  "sampling": {
+    "temperature": 0,
+    "seed": 20261105,
+    "max_tokens": 2048,
+    "num_ctx_ollama": 16384
+  }
+}

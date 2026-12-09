@@ -1,0 +1,35 @@
+{
+ "D038b": {
+  "status": "complete",
+  "aim": "natprod",
+  "source": "study",
+  "uncult": "no",
+  "strain": "no",
+  "country": "not stated",
+  "coords": "no",
+  "loc": "inferable",
+  "biome": "mangrove",
+  "q9": 0,
+  "steril": "nocheck",
+  "ubiq": "no",
+  "m_culture": "yes",
+  "m_micro": "no",
+  "m_dnaseq": "no",
+  "m_isoseq": "no",
+  "m_inoc": "no",
+  "blocks": [],
+  "summary": "16 endophytic fungal isolates from Rhizophora sp. leaves, identified only by codes (S1.3.1 etc.) from morphology, none named; 9 antagonistic in dual culture against python-skin pathogens Fusarium oxysporum and Aspergillus niger (not from plants).",
+  "unsure": "Q9 = 0: none of the study's own 16 isolates is named (codes only). The discussion cites Syncepalastrum racemosum from Makhamia tomentosa and Neurospora sp. from Nothapodytes foetida (other studies), not counted. Discussion talks about 'Aspergillus fungi' and 'Penicillium fungi' inhibiting pathogens, hinting the isolates belong to these genera, but never assigns any isolate to them, so not counted. Fusarium oxysporum / Aspergillus niger are from python skin, no plant host. Q1: antifungal screening against an animal (snake) pathogen, not plant protection; chose bioprospecting, could be 'other: antifungal activity against animal pathogens'. Country: only Jakarta / North Jakarta / DKI Jakarta named; Indonesia appears only in affiliations and reference titles, so 'not stated'. Biome: text also says 'wetland ecosystem' and 'tropical coastal communities'.",
+  "evidence": {
+   "q9": "Study isolates only coded (Tables 1-4: S1.3.1, S3.2.4 ...). Named pairs only in discussion p.10: 'endophytic fungus Syncepalastrum racemosum derived from the leaves of Makhamia tomentosa' [12]; 'endophytic isolates of Neurospora sp. from the plant Nothapodytes foetida' [29]",
+   "aim": "Abstract: 'examined the potential of endophytic fungi in mangrove leaves (Rhizophora sp.) as anti-fungal pathogens in pythons'",
+   "source": "p.3 2.1: 'The leaves of the mangrove plant (Rhizophora sp.) were used as isolated tissue'",
+   "country": "p.3: 'Angke Kapuk Natural Tourism Park (TWA) located in the Kamal Muara sub-district, Pantai Indah Kapuk, North Jakarta' - no country named in body text",
+   "biome": "p.2: 'Angke Kapuk Natural Tourism Park (TWA) is a wetland ecosystem dominated by mangrove trees'",
+   "steril": "p.3 2.2: 'sterilized for 1 min using 70% alcohol and then immersed in 99% sodium hypochlorite (NaOCl) for 2 min... rinsed with sterile distilled water three times' - no check described",
+   "ubiq": "Intro: 'Endophytic fungi can grow in plant tissue without endangering their host plant' - no ubiquity claim",
+   "methods": "Culture on PDA/YMA from sterilised leaves; ID by macro/microscopic colony morphology only (no DNA); microscopy of cultures, not tissue; dual culture assay in vitro only, no plant inoculation",
+   "strain": "Different coded isolates differed in inhibition (Tables 3-4) but none assigned to the same named species"
+  }
+ }
+}

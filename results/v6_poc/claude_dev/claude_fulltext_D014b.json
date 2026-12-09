@@ -1,0 +1,12 @@
+{"D014b": {"status": "complete", "aim": "natprod", "source": "coll_lab", "uncult": "no", "strain": "single",
+  "country": "India", "coords": "yes", "loc": "explicit", "biome": "ns", "q9": 1, "steril": "na", "ubiq": "no",
+  "m_culture": "no", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "no", "m_inoc": "no",
+  "blocks": [
+    ["Pestalotiopsis virgatula", "Terminalia chebula", "stem", "endo", "nr", "ns", "lit"]],
+  "summary": "",
+  "unsure": "Isolate TC-320 was isolated and identified in an earlier study ('as described in detail elsewhere [22]'); this paper only ferments it and does NMR chemistry, so Q2 culture collection / other study, Q10 not applicable, culturing from tissue = no, lifestyle evidence = cited. Location (Gopalaswamy Hills, Southern India, 11°57'N 75°12'E) is the earlier collection site but is given in this text. Fungi named only as producers of related compounds (Sordaria macrospora, a fungus 'probably belonging to Cladosporium') have no plant and are not endophyte records, so not counted. Read from text extracted from the PDF (spaces between words lost, otherwise complete).",
+  "evidence": {
+    "q9": "Methods: 'isolated from inner bark of Terminalia chebula Retz. (Combretaceae) collected in Gopalaswamy Hills in Southern India (11°57'N, 75°12'E) and identified as Pestalotiopsis virgatula'",
+    "steril": "no plant tissue processed in this study",
+    "aim": "HPLC-SPE-NMR identification of a novel metabolite from the fermentation broth"
+  }}}

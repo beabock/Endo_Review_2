@@ -1,0 +1,1083 @@
+time=2026-12-02T16:29:19.507-07:00 level=INFO source=routes.go:1802 msg="server config" env="map[CUDA_VISIBLE_DEVICES:0 GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:48205 OLLAMA_KEEP_ALIVE:24h0m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:1 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:/scratch/bmb646/ollama_models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:8 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+time=2026-12-02T16:29:19.508-07:00 level=INFO source=routes.go:1804 msg="Ollama cloud disabled: false"
+time=2026-12-02T16:29:20.089-07:00 level=INFO source=images.go:517 msg="total blobs: 10"
+time=2026-12-02T16:29:20.091-07:00 level=INFO source=images.go:524 msg="total unused blobs removed: 0"
+time=2026-12-02T16:29:20.093-07:00 level=INFO source=routes.go:1864 msg="Listening on 127.0.0.1:48205 (version 0.24.0)"
+time=2026-12-02T16:29:20.100-07:00 level=INFO source=runner.go:67 msg="discovering available GPUs..."
+time=2026-12-02T16:29:20.100-07:00 level=WARN source=runner.go:536 msg="user overrode visible devices" CUDA_VISIBLE_DEVICES=0
+time=2026-12-02T16:29:20.100-07:00 level=WARN source=runner.go:540 msg="if GPUs are not correctly discovered, unset and try again"
+time=2026-12-02T16:29:20.105-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --ollama-engine --port 37611"
+time=2026-12-02T16:29:20.261-07:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h42m17.859627765s consecutive_failures=0
+time=2026-12-02T16:29:21.515-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --ollama-engine --port 44869"
+time=2026-12-02T16:29:22.800-07:00 level=INFO source=runner.go:106 msg="experimental Vulkan support disabled.  To enable, set OLLAMA_VULKAN=1"
+time=2026-12-02T16:29:22.801-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --ollama-engine --port 46451"
+time=2026-12-02T16:29:22.801-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --ollama-engine --port 38039"
+time=2026-12-02T16:29:23.441-07:00 level=INFO source=types.go:42 msg="inference compute" id=GPU-d8631123-f31b-e91a-29f3-7423e8701b31 filter_id="" library=CUDA compute=9.0 name=CUDA0 description="NVIDIA H200 NVL" libdirs=ollama,cuda_v13 driver=13.4 pci_id=0000:15:00.0 type=discrete total="140.4 GiB" available="139.8 GiB"
+time=2026-12-02T16:29:23.441-07:00 level=INFO source=routes.go:1914 msg="vram-based default context" total_vram="140.4 GiB" default_num_ctx=262144
+[GIN] 2026/12/02 - 16:29:23 | 200 |   19.272056ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/02 - 16:29:23 | 200 |    2.222857ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/02 - 16:29:23 | 200 |    1.346088ms |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/02 - 16:29:23 | 200 |    2.273424ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-12-02T16:29:23.735-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --ollama-engine --port 35569"
+llama_model_loader: loaded meta data with 34 key-value pairs and 771 tensors from /scratch/bmb646/ollama_models/blobs/sha256-eabc98a9bcbfce7fd70f3e07de599f8fda98120fefed5881934161ede8bd1a41 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 32B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 32B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-3...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 32B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-32B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: printing all EOG tokens:
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 1
+print_info: no_alloc         = 0
+print_info: model type       = ?B
+print_info: model params     = 32.76 B
+print_info: general.name     = Qwen2.5 32B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151643 '<|endoftext|>'
+print_info: EOS token        = 151645 '<|im_end|>'
+print_info: EOT token        = 151645 '<|im_end|>'
+print_info: PAD token        = 151643 '<|endoftext|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<|endoftext|>'
+print_info: EOG token        = 151645 '<|im_end|>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2026-12-02T16:29:24.517-07:00 level=INFO source=server.go:433 msg="starting runner" cmd="/packages/ollama/0.24.0/bin/ollama runner --model /scratch/bmb646/ollama_models/blobs/sha256-eabc98a9bcbfce7fd70f3e07de599f8fda98120fefed5881934161ede8bd1a41 --port 37081"
+time=2026-12-02T16:29:24.517-07:00 level=INFO source=sched.go:484 msg="system memory" total="503.1 GiB" free="491.8 GiB" free_swap="2.0 GiB"
+time=2026-12-02T16:29:24.517-07:00 level=INFO source=sched.go:491 msg="gpu memory" id=GPU-d8631123-f31b-e91a-29f3-7423e8701b31 library=CUDA available="139.4 GiB" free="139.8 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-12-02T16:29:24.517-07:00 level=INFO source=server.go:532 msg="loading model" "model layers"=65 requested=-1
+time=2026-12-02T16:29:24.518-07:00 level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="18.1 GiB"
+time=2026-12-02T16:29:24.518-07:00 level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="32.0 GiB"
+time=2026-12-02T16:29:24.518-07:00 level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="10.3 GiB"
+time=2026-12-02T16:29:24.518-07:00 level=INFO source=device.go:272 msg="total memory" size="60.3 GiB"
+time=2026-12-02T16:29:24.527-07:00 level=INFO source=runner.go:965 msg="starting go runner"
+load_backend: loaded CPU backend from /packages/ollama/0.24.0/lib/ollama/libggml-cpu-icelake.so
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA H200 NVL, compute capability 9.0, VMM: yes, ID: GPU-d8631123-f31b-e91a-29f3-7423e8701b31
+load_backend: loaded CUDA backend from /packages/ollama/0.24.0/lib/ollama/cuda_v13/libggml-cuda.so
+time=2026-12-02T16:29:24.951-07:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.AVX512=1 CPU.0.AVX512_VBMI=1 CPU.0.AVX512_VNNI=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+time=2026-12-02T16:29:24.951-07:00 level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:37081"
+time=2026-12-02T16:29:24.956-07:00 level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:8 BatchSize:512 FlashAttention:Auto KvSize:131072 KvCacheType: NumThreads:64 GPULayers:65[ID:GPU-d8631123-f31b-e91a-29f3-7423e8701b31 Layers:65(0..64)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:true}"
+time=2026-12-02T16:29:24.956-07:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+time=2026-12-02T16:29:24.956-07:00 level=INFO source=server.go:1428 msg="waiting for server to become available" status="llm server loading model"
+ggml_backend_cuda_device_get_memory device GPU-d8631123-f31b-e91a-29f3-7423e8701b31 utilizing NVML memory reporting free: 150153199616 total: 150754820096
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA H200 NVL) (0000:15:00.0) - 143197 MiB free
+llama_model_loader: loaded meta data with 34 key-value pairs and 771 tensors from /scratch/bmb646/ollama_models/blobs/sha256-eabc98a9bcbfce7fd70f3e07de599f8fda98120fefed5881934161ede8bd1a41 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 32B Instruct
+llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+llama_model_loader: - kv   5:                         general.size_label str              = 32B
+llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-3...
+llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 32B
+llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-32B
+llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  14:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  22:                          general.file_type u32              = 15
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: printing all EOG tokens:
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 0
+print_info: no_alloc         = 0
+print_info: n_ctx_train      = 32768
+print_info: n_embd           = 5120
+print_info: n_embd_inp       = 5120
+print_info: n_layer          = 64
+print_info: n_head           = 40
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 5
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-06
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 27648
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: n_expert_groups  = 0
+print_info: n_group_used     = 0
+print_info: causal attn      = 1
+print_info: pooling type     = -1
+print_info: rope type        = 2
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 1000000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 32768
+print_info: rope_yarn_log_mul= 0.0000
+print_info: rope_finetuned   = unknown
+print_info: model type       = 32B
+print_info: model params     = 32.76 B
+print_info: general.name     = Qwen2.5 32B Instruct
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151643 '<|endoftext|>'
+print_info: EOS token        = 151645 '<|im_end|>'
+print_info: EOT token        = 151645 '<|im_end|>'
+print_info: PAD token        = 151643 '<|endoftext|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<|endoftext|>'
+print_info: EOG token        = 151645 '<|im_end|>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = true)
+load_tensors: offloading 64 repeating layers to GPU
+load_tensors: offloading output layer to GPU
+load_tensors: offloaded 65/65 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   417.66 MiB
+load_tensors:        CUDA0 model buffer size = 18508.35 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 8
+llama_context: n_ctx         = 131072
+llama_context: n_ctx_seq     = 16384
+llama_context: n_batch       = 4096
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = auto
+llama_context: kv_unified    = false
+llama_context: freq_base     = 1000000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     4.80 MiB
+llama_kv_cache:      CUDA0 KV buffer size = 32768.00 MiB
+llama_kv_cache: size = 32768.00 MiB ( 16384 cells,  64 layers,  8/8 seqs), K (f16): 16384.00 MiB, V (f16): 16384.00 MiB
+llama_context: Flash Attention was auto, set to enabled
+llama_context:      CUDA0 compute buffer size =   307.00 MiB
+llama_context:  CUDA_Host compute buffer size =    42.01 MiB
+llama_context: graph nodes  = 2311
+llama_context: graph splits = 2
+time=2026-12-02T16:30:04.633-07:00 level=INFO source=server.go:1432 msg="llama runner started in 40.12 seconds"
+time=2026-12-02T16:30:04.633-07:00 level=INFO source=sched.go:561 msg="loaded runners" count=1
+time=2026-12-02T16:30:04.633-07:00 level=INFO source=server.go:1385 msg="waiting for llama runner to start responding"
+time=2026-12-02T16:30:04.633-07:00 level=INFO source=server.go:1432 msg="llama runner started in 40.12 seconds"
+[GIN] 2026/12/02 - 16:30:12 | 200 | 48.845767966s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/12/02 - 16:30:12 | 200 |      24.296µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/02 - 16:30:12 | 200 |      69.966µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/12/02 - 16:30:25 | 200 | 13.027865038s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:30:38 | 200 | 12.680762993s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:30:51 | 200 |  12.68524062s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:03 | 200 | 12.674766198s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:04 | 200 |  505.920713ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:08 | 200 |  3.925480441s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:08 | 200 |  506.832667ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:20 | 200 | 11.836620501s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:27 | 200 |  6.994779862s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:40 | 200 | 12.507013709s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:45 | 200 |  5.716434834s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:31:58 | 200 | 12.782343074s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:09 | 200 | 11.000869208s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:10 | 200 |  418.613741ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:20 | 200 |  9.944073015s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:26 | 200 |  6.650313381s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:31 | 200 |  5.060958673s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:34 | 200 |   2.62126913s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:39 | 200 |  5.420725629s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:40 | 200 |  505.083998ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:43 | 200 |  2.874894574s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:47 | 200 |  4.577193972s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:50 | 200 |  2.762959056s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:53 | 200 |  2.674763233s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:53 | 200 |   529.19809ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:32:56 | 200 |  3.015061734s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:33:13 | 200 |  16.46351543s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:33:29 | 200 | 16.224118759s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:33:43 | 200 | 14.416711761s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:33:44 | 200 | 15.112745214s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:03 | 200 | 33.989077413s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:05 | 200 |  1.690282755s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:14 | 200 | 45.164688197s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:22 | 200 | 52.962028011s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:43 | 200 | 29.025485284s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:47 | 200 |          1m2s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:50 | 200 | 28.310169447s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:51 | 200 |         1m22s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:52 | 200 |  2.082781401s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:53 | 200 |         1m23s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:55 | 200 |         1m11s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:56 | 200 |         1m26s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:57 | 200 |  1.854583757s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:34:59 | 200 | 15.577293167s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:03 | 200 | 58.288635513s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:08 | 200 | 16.237092454s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:08 | 200 | 15.742377959s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:12 | 200 | 16.154409439s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:12 | 200 | 14.905967931s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:14 | 200 | 21.331790723s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:14 | 200 | 27.233255541s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:28 | 200 | 28.755555083s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:35:45 | 200 | 17.073323288s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:36:03 | 200 | 18.795200524s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:36:21 | 200 | 17.162808042s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:36:38 | 200 | 17.175979107s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:36:55 | 200 | 17.196120449s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:37:12 | 200 | 17.138584117s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:37:29 | 200 | 17.147316199s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:37:48 | 200 | 18.284014672s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:38:05 | 200 | 17.300417173s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:38:23 | 200 | 18.615259414s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:38:41 | 200 | 17.207532334s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:38:59 | 200 | 18.571302633s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:39:17 | 200 | 17.275487462s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:39:36 | 200 | 19.745504127s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:39:53 | 200 | 16.997440868s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:40:12 | 200 | 18.725854142s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:40:29 | 200 | 17.086101071s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:40:47 | 200 | 18.238024415s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:41:05 | 200 | 17.235722363s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:41:23 | 200 | 18.703763428s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:41:40 | 200 | 17.231244053s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:41:59 | 200 |  18.45665417s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:42:16 | 200 | 17.257481113s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:42:34 | 200 | 18.198384488s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:42:51 | 200 | 16.991749388s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:43:10 | 200 | 18.702839681s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:43:27 | 200 | 17.167521945s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:43:46 | 200 | 18.225578852s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:44:03 | 200 | 17.226923815s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:44:21 | 200 | 18.707951605s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:44:39 | 200 | 17.257383934s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:44:57 | 200 | 18.546168166s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:45:15 | 200 | 17.289335691s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:45:33 | 200 | 18.181682398s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:45:50 | 200 | 16.981606093s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:46:08 | 200 | 18.754963532s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:46:26 | 200 | 17.056538255s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:46:44 | 200 | 18.200924786s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:47:01 | 200 | 17.193864478s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:47:20 | 200 | 18.651982113s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:47:37 | 200 | 17.218421225s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:47:55 | 200 |  18.44833114s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:48:13 | 200 | 17.277876215s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:48:31 | 200 | 18.142199233s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:48:48 | 200 | 16.938715663s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:49:06 | 200 | 18.717380268s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:49:23 | 200 |  17.13310652s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:49:43 | 200 | 19.837199194s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:50:01 | 200 | 17.271051184s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:50:19 | 200 | 18.600855284s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:50:36 | 200 | 17.221213233s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:50:55 | 200 | 18.451335857s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:51:12 | 200 |  17.19426721s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:55 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:52:56 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:46 | 200 |         1m50s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m50s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m50s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m51s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m51s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m51s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m51s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:54:47 | 200 |         1m51s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:43 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:43 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:43 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:43 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:44 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:44 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:44 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:56:44 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:40 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:40 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:40 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:40 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:41 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:41 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:41 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 16:58:42 | 200 |         1m58s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:37 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:37 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:38 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:38 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:38 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:39 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:39 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:00:39 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:35 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:35 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:36 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:02:58 | 200 | 21.684370649s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:03:16 | 200 | 17.880549174s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:03:34 | 200 | 17.805921324s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:03:51 | 200 | 17.818810558s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:04:09 | 200 | 17.792870028s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:04:27 | 200 | 17.814313449s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:04:50 | 200 | 23.045450488s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:05:08 | 200 | 17.888528579s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:05:31 | 200 | 23.079410928s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:05:49 | 200 | 17.995841942s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:06:12 | 200 | 22.778743805s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:06:30 | 200 | 17.658964643s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:06:47 | 200 | 17.869775704s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:07:05 | 200 | 17.904109559s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:07:28 | 200 |  22.98580612s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:07:46 | 200 |  17.76827282s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:08:09 | 200 | 23.018647104s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:08:27 | 200 | 17.931458192s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:08:50 | 200 | 22.728935499s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:09:07 | 200 | 17.702339661s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:09:25 | 200 | 17.905778857s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:09:44 | 200 | 18.179142362s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:10:07 | 200 | 23.169435649s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:10:25 | 200 | 17.812607504s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:10:48 | 200 | 22.997186597s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:11:05 | 200 |   17.8820542s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:11:28 | 200 | 22.634479692s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:11:46 | 200 | 17.657213605s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:12:04 | 200 |  17.85224928s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:12:21 | 200 | 17.791008927s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:12:44 | 200 | 23.105928764s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:13:02 | 200 | 17.799274027s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:13:25 | 200 | 23.006465115s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:13:43 | 200 | 17.957277026s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:14:06 | 200 | 22.625672497s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:14:24 | 200 | 17.754013059s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:14:42 | 200 | 17.875108141s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:14:59 | 200 | 17.865725642s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:15:22 | 200 | 23.002675498s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:15:40 | 200 | 17.764477553s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:16:03 | 200 |  23.06168934s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:16:21 | 200 | 17.851467531s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:16:44 | 200 | 22.650743765s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:17:01 | 200 | 17.635750948s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:17:19 | 200 | 17.903462626s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:17:37 | 200 | 17.942774471s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:18:00 | 200 | 23.013604863s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:18:18 | 200 | 17.960143899s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:18:41 | 200 | 23.120584473s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:18:59 | 200 | 17.930976327s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:19:22 | 200 |  22.71466406s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:19:40 | 200 | 17.656001898s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:10 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:10 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:10 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:11 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:11 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:11 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:11 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:22:11 | 200 |         2m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:06 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:06 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:06 | 200 |         1m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:07 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:07 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:07 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:07 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:24:07 | 200 |         1m56s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:19 | 200 |         2m12s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:19 | 200 |         2m12s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:19 | 200 |         2m12s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:22 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:22 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:22 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:23 | 200 |         2m15s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:26:23 | 200 |         2m15s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:08 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:08 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:08 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:11 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:11 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:11 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:11 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:28:11 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:06 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:06 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:06 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:09 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:09 | 200 |         1m57s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:12 | 200 |          2m1s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:13 | 200 |          2m1s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:30:13 | 200 |          2m1s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:55 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:55 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:55 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:57 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:57 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:59 | 200 |         1m46s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:59 | 200 |         1m46s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:31:59 | 200 |         1m46s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:32:17 | 200 | 17.758014319s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:32:35 | 200 | 18.022555588s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:32:53 | 200 | 17.753757489s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:33:10 | 200 | 17.755162652s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:33:28 | 200 | 17.715634866s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:33:46 | 200 | 17.792486151s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:34:04 | 200 | 17.881556965s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:34:22 | 200 | 17.780777139s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:34:39 | 200 | 17.760465649s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:34:57 | 200 | 17.726998972s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:35:15 | 200 | 17.867566022s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:35:33 | 200 | 17.753674758s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:35:50 | 200 | 17.776505923s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:36:08 | 200 | 17.845516619s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:36:26 | 200 | 17.861565653s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:36:44 | 200 | 17.768280148s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:37:02 | 200 |  17.89618262s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:37:20 | 200 | 17.719586496s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:37:37 | 200 | 17.744619805s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:37:55 | 200 | 17.795854337s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:38:13 | 200 | 17.811495253s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:38:31 | 200 | 17.721482738s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:38:48 | 200 | 17.829738292s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:39:06 | 200 | 17.808315406s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:39:24 | 200 | 17.740147785s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:39:42 | 200 | 17.754893001s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:40:00 | 200 | 17.780498625s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:40:17 | 200 | 17.868095466s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:40:35 | 200 | 17.742580184s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:40:53 | 200 |  17.74529923s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:41:11 | 200 | 17.733536112s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:41:28 | 200 | 17.713959228s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:41:46 | 200 |  17.74190444s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:42:04 | 200 | 17.749018868s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:42:22 | 200 | 17.774842543s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:42:40 | 200 | 18.295889658s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:42:58 | 200 | 17.835597387s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:43:16 | 200 | 17.818532696s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:43:33 | 200 | 17.754989465s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:43:51 | 200 | 17.778641295s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:44:09 | 200 |  17.77893395s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:44:27 | 200 | 17.850366292s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:44:44 | 200 |   17.7537842s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:45:02 | 200 | 17.743070457s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:45:20 | 200 | 17.845194886s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:45:38 | 200 | 17.729967975s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:45:56 | 200 | 17.762039095s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:46:13 | 200 | 17.836527362s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:46:31 | 200 | 17.808682773s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:46:49 | 200 | 17.782495372s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:47:07 | 200 | 17.839348749s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:47:25 | 200 | 17.691947403s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:37 | 200 |         2m12s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:37 | 200 |         2m12s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:49:41 | 200 |         2m16s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:20 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:20 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:51:24 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:02 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:03 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:53:07 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:51 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:51 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:54:56 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:33 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:33 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:56:38 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:21 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:21 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |         1m47s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:58:26 | 200 |      46.887µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/12/02 - 17:58:26 | 200 |  117.257523ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/02 - 17:58:26 | 200 |    2.356299ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/12/02 - 17:58:30 | 200 |        36.1µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/12/02 - 17:58:30 | 200 |    2.330919ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/02 - 17:58:30 | 200 |    2.302794ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/12/02 - 17:59:40 | 200 |          1m9s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:59:51 | 200 |         1m20s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:59:53 | 200 |  2.062231377s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:59:53 | 200 |         1m23s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 17:59:58 | 200 |         1m27s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:00 | 200 |  2.501963987s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:01 | 200 |         1m31s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:02 | 200 |         1m31s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:03 | 200 | 23.367265637s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:12 | 200 |         1m42s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:32 | 200 | 28.842346447s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:35 | 200 |  2.761339312s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:41 | 200 |         2m11s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:00:42 | 200 |  41.37401957s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:10 | 200 |          1m8s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:17 | 200 | 34.977726865s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:18 | 200 |         1m25s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:21 | 200 | 39.234178532s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:22 | 200 |  4.674095081s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:26 | 200 |  3.449847335s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:30 | 200 |         1m17s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:49 | 200 | 39.001349438s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:52 | 200 |         1m59s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:54 | 200 |         1m53s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:01:59 | 200 | 38.594942527s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:02 | 200 |  2.976899283s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:18 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:21 | 200 |  2.215580862s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:30 | 200 |  36.02533821s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:37 | 200 |          1m7s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:43 | 200 |         1m25s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:47 | 200 |  3.190830485s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:50 | 200 |  3.201127482s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:53 | 200 |  3.223406181s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:56 | 200 |         1m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:56 | 200 |  3.141894767s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:02:59 | 200 |          1m6s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:03:23 | 200 |         1m34s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:03:37 | 200 |         1m34s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:03:41 | 200 |         1m20s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:03:48 | 200 | 52.318716184s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:03:58 | 200 | 17.525193833s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:03 | 200 |         1m32s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:05 | 200 |          1m6s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:06 | 200 |         1m28s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:06 | 200 | 42.646021442s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:09 | 200 |  3.974822809s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:09 | 200 |   32.0681187s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:12 | 200 |  3.237494932s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:16 | 200 |  3.578971562s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:21 | 200 | 22.302142258s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:24 | 200 | 18.010381302s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:25 | 200 |   3.93074804s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:26 | 200 | 23.775484493s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:32 | 200 |         1m35s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:37 | 200 | 30.775647084s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:39 | 200 | 29.394246827s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:42 | 200 | 53.709221398s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:42 | 200 |  3.581264275s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:42 | 200 | 18.850883765s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:04:55 | 200 | 23.341082565s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:08 | 200 | 41.646020452s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:12 | 200 |  3.735330153s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:13 | 200 | 17.587309261s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:15 | 200 |   3.51524206s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:48 | 200 |         1m32s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:05:53 | 200 |         1m28s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:06 | 200 |         1m23s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:10 | 200 | 17.311578449s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:10 | 200 |         1m28s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:16 | 200 | 27.686300464s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:20 | 200 |         1m43s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:22 | 200 |  2.321364216s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:25 | 200 | 19.263636027s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:31 | 200 | 20.549196801s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:32 | 200 |         1m49s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:36 | 200 |  25.57242866s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:39 | 200 |  3.094582554s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:42 | 200 |  2.532942318s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:43 | 200 | 26.832745437s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:45 | 200 |    20.032731s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:46 | 200 |  2.521552424s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:48 | 200 |  2.099899517s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:48 | 200 |  2.778909744s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:52 | 200 |         1m39s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:53 | 200 |  21.75968035s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:06:55 | 200 |  1.724107345s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:08 | 200 | 15.346423148s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:21 | 200 | 13.478088381s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:22 | 200 |  1.192398443s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:23 | 200 |   1.14787813s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:30 | 200 | 57.736150412s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:48 | 200 | 17.993719152s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:54 | 200 |  5.849194799s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:54 | 200 |  505.193329ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:55 | 200 |  451.923817ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:55 | 200 |  451.094015ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:55 | 200 |  452.280737ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:56 | 200 |  452.742974ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:57 | 200 |  620.350233ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:57 | 200 |  488.005588ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:07:58 | 200 |      42.334µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/12/02 - 18:07:58 | 200 |    2.178229ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/12/02 - 18:07:58 | 200 |    2.413914ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/12/02 - 18:10:03 | 200 |         1m53s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:08 | 200 |          2m0s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:13 | 200 |          2m8s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:16 | 200 |  2.822119011s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:21 | 200 |          2m2s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:29 | 200 |          2m6s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:29 | 200 | 21.691300408s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:31 | 200 |  2.107805266s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:32 | 200 |   2.50733559s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:33 | 200 |  1.965659868s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:34 | 200 |  2.170628257s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:35 | 200 |  1.777069875s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:36 | 200 |   2.05285803s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:36 | 200 | 20.384035421s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:37 | 200 |   2.02755955s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:38 | 200 |  2.153845739s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:39 | 200 |  1.940832284s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:41 | 200 |  2.084024279s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:43 | 200 |  2.110418941s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:45 | 200 |   1.97957386s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:47 | 200 |  2.071196676s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:49 | 200 |   2.12095431s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:52 | 200 |   2.92164099s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:54 | 200 |  1.982497496s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:56 | 200 |  1.902357895s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:10:58 | 200 |  2.017326678s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:00 | 200 |  1.980448787s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:00 | 200 | 24.448899688s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:02 | 200 |  2.051245233s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:03 | 200 |  2.051860087s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:04 | 200 |  2.004245241s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:05 | 200 |  1.983166159s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:05 | 200 | 26.977891511s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:06 | 200 |  2.186942944s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:07 | 200 |  2.185823267s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:09 | 200 |  2.377892635s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:11 | 200 |  2.026077705s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:13 | 200 |  2.041471376s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:15 | 200 |  2.114788649s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:17 | 200 |  2.096856947s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:19 | 200 |  1.991905269s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:19 | 200 |         2m59s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:21 | 200 |  2.136554195s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:21 | 200 |         1m18s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:22 | 200 |  2.692039361s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:24 | 200 |  2.706698511s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:25 | 200 |  3.157660027s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:26 | 200 |  2.279174212s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:28 | 200 |  2.429397467s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:28 | 200 |  2.023951629s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:30 | 200 |  2.443911929s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:32 | 200 | 26.438892696s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:33 | 200 |  2.503553782s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:34 | 200 |  2.306264397s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:40 | 200 | 19.268853663s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:42 | 200 |  2.040611621s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:44 | 200 |  2.003573247s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:48 | 200 |         3m35s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:51 | 200 |  2.635299238s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:54 | 200 |  3.108103127s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:56 | 200 |  2.293317061s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:11:59 | 200 |   2.26000386s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:01 | 200 | 53.929955709s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:01 | 200 |  2.132312118s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:02 | 200 | 28.008405435s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:02 | 200 |  1.656356952s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:03 | 200 |  2.330717176s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:05 | 200 |  2.182281491s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:07 | 200 |  2.117713985s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:10 | 200 |  2.225041133s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:10 | 200 |         3m52s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:11 | 200 | 26.954311367s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:12 | 200 |  2.338494145s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:12 | 200 |  2.131610922s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:14 | 200 |  3.043842865s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:15 | 200 |  3.274730535s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:17 | 200 |  2.121935706s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:17 | 200 |  2.043120601s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:19 | 200 |  2.682169387s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:21 | 200 |  1.997038503s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:23 | 200 |   1.96146513s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:39 | 200 | 36.968882734s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:42 | 200 |          1m9s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:44 | 200 |  1.972509116s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:46 | 200 |  2.250164541s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:48 | 200 |  1.827085839s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:50 | 200 |  2.337010784s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:52 | 200 |  1.961914521s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:54 | 200 |         1m25s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:54 | 200 |  1.942776938s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:55 | 200 | 52.813301038s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:55 | 200 |         2m33s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:56 | 200 |  2.376225102s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:57 | 200 |  2.336497326s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:57 | 200 |  2.326658453s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:57 | 200 |  2.183986606s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:59 | 200 |  2.136883966s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:12:59 | 200 |  2.141656506s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:00 | 200 |  2.424870722s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:00 | 200 |  2.422905778s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:01 | 200 |  2.328563198s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:01 | 200 |  2.330139984s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:02 | 200 | 38.444211271s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:03 | 200 |   2.70089448s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:03 | 200 |  2.700801609s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:03 | 200 |  2.416678269s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:04 | 200 |  2.608962164s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:04 | 200 |  2.522131007s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:05 | 200 |  2.430340023s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:05 | 200 |  2.431398969s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:06 | 200 |   2.24772282s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:06 | 200 |  2.203734992s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:07 | 200 |  2.641631681s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:08 | 200 |  2.790182206s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:08 | 200 |  2.792205073s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:08 | 200 |  2.413350873s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:09 | 200 |   2.47816656s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:10 | 200 |   2.32177978s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:10 | 200 |  2.308102318s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:11 | 200 |  2.663741306s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:12 | 200 |   2.33835733s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:12 | 200 |  2.256137071s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:12 | 200 |  2.256271745s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:13 | 200 |  2.337512436s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:15 | 200 |  2.606949203s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:18 | 200 |  2.545487286s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:18 | 200 | 38.861770788s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:20 | 200 |  2.940250295s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:21 | 200 |   2.92133508s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:24 | 200 |   3.25197097s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:26 | 200 |  2.329929171s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:28 | 200 |  1.920063564s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:30 | 200 |  1.974641292s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:32 | 200 |  2.338280382s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:33 | 200 |         1m15s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:34 | 200 |  2.081710552s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:35 | 200 |  2.468618907s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:37 | 200 |  2.287314183s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:37 | 200 |  2.309960876s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:39 | 200 |  1.884947092s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:40 | 200 |   2.20099616s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:41 | 200 |  1.973663064s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:42 | 200 |  2.071832681s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:43 | 200 |  1.959326218s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:43 | 200 | 30.372937779s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:44 | 200 |   2.40549517s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:45 | 200 |  2.347996249s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:47 | 200 |  2.155873097s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:49 | 200 |  2.299918948s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:51 | 200 |  1.838307324s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:53 | 200 |  1.977995597s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:58 | 200 | 44.983977333s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:59 | 200 | 53.302128784s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:13:59 | 200 | 47.653919727s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:01 | 200 |  1.860302936s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:04 | 200 |  3.217748321s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:07 | 200 |  3.271133632s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:12 | 200 |  4.158541786s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:12 | 200 | 29.241793201s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:14 | 200 |  1.555415937s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:25 | 200 | 13.749387885s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:27 | 200 | 34.167425052s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:30 | 200 |  2.398875487s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:32 | 200 |  1.819817091s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:36 | 200 | 22.126961433s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:36 | 200 |  4.780909057s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:38 | 200 |  2.244774768s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:51 | 200 |         1m30s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:55 | 200 |  3.353623279s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:14:58 | 200 |  3.275550535s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:01 | 200 | 24.973799858s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:08 | 200 |  6.798332848s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:13 | 200 |  4.827763153s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:19 | 200 | 54.108559413s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:21 | 200 |  1.822615224s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:22 | 200 |         1m38s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:23 | 200 |  1.892166711s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:25 | 200 |  2.700478159s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:27 | 200 |  1.781194181s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:29 | 200 |  1.831441703s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:31 | 200 |  1.943181386s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:52 | 200 |         1m14s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:55 | 200 |  3.083400735s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:15:59 | 200 |  3.123957891s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:06 | 200 |          2m4s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:08 | 200 |  1.767432177s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:09 | 200 |          2m9s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:09 | 200 |  1.544662657s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:11 | 200 |   1.63244624s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:30 | 200 |          1m7s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:34 | 200 |   3.06080834s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:36 | 200 |  2.545595173s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:38 | 200 | 29.518680183s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:40 | 200 |  1.351949658s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:41 | 200 |  1.224137037s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:16:42 | 200 |  1.432778135s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:11 | 200 |  28.30723264s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:12 | 200 |  1.291952331s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:41 | 200 | 29.032982107s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:42 | 200 |    1.4929077s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:56 | 200 |         2m55s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:57 | 200 |  1.033314611s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:17:59 | 200 |  1.273030238s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:00 | 200 |  1.266064741s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:01 | 200 |  1.367502549s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:02 | 200 |         2m31s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:15 | 200 |  13.44118871s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:17 | 200 |  1.905712915s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:18 | 200 |  1.605759542s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:20 | 200 |  1.520614698s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:22 | 200 |  1.801401938s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:23 | 200 |  1.419350809s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:24 | 200 |  1.434764871s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:26 | 200 |  1.505047621s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:27 | 200 |  1.476207729s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:29 | 200 |  1.305987693s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:30 | 200 |  1.538795684s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:32 | 200 |   1.52515607s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:33 | 200 |  1.539739908s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:35 | 200 |  1.498084643s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:36 | 200 |  1.498079095s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:38 | 200 |  1.343957362s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:39 | 200 |  1.385829876s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:40 | 200 |  1.417028683s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:42 | 200 |  1.352425853s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:43 | 200 |         6m31s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:43 | 200 |  1.467113312s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:45 | 200 |  1.415517871s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:46 | 200 |   1.50493908s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:18:49 | 200 |          1m6s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:19:26 | 200 | 39.350562241s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:19:40 | 200 | 51.257650913s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:19:56 | 200 | 30.497584632s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:07 | 200 | 26.877581196s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:09 | 200 |  2.098963881s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:11 | 200 |  2.216598494s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:14 | 200 |  2.278320561s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:16 | 200 |  2.306982563s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:18 | 200 |   2.32100959s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:21 | 200 |  2.844224776s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:48 | 200 |         2m46s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:50 | 200 |  1.295401969s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:20:54 | 200 | 58.009104057s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:21:11 | 200 |         4m59s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:21:15 | 200 | 20.976769131s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:21:30 | 200 | 40.204262327s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:21:58 | 200 | 42.613802412s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:22:45 | 200 |         1m15s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:22:54 | 200 |         4m10s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:22:55 | 200 |  1.225705204s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:23:50 | 200 |          1m5s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:24:02 | 200 |          1m6s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:24:16 | 200 | 14.291075102s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:24:17 | 200 | 27.153925837s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:24:28 | 200 | 11.694584631s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:05 | 200 |          3m7s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:06 | 200 |  1.279387312s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:08 | 200 |   1.28078769s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:09 | 200 |  1.351848201s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:11 | 200 |  1.402512307s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:12 | 200 |  1.285643735s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:13 | 200 |  1.393966969s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:14 | 200 |  1.272261258s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:16 | 200 |  1.169529971s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:17 | 200 |  1.376231468s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:18 | 200 |  1.312589624s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:19 | 200 |  1.113200642s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:22 | 200 |          1m5s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:24 | 200 |         4m13s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:25:50 | 200 | 27.800910471s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:26:08 | 200 |         1m40s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:26:33 | 200 |  42.94558909s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:26:45 | 200 |         1m25s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:27:22 | 200 | 37.692140364s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:27:29 | 200 |         1m20s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:27:30 | 200 |  1.049684112s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:27:54 | 200 |  31.60008054s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:14 | 200 |  20.15498408s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:15 | 200 |  1.167799634s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:16 | 200 |   1.25517588s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:18 | 200 |  1.267303008s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:19 | 200 |  1.296310845s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:20 | 200 |  1.156275934s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:21 | 200 |         1m48s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:21 | 200 |  1.083335972s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:23 | 200 |  1.641021585s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:24 | 200 |  1.362709121s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:27 | 200 |  2.504195974s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:29 | 200 |  2.401208603s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:47 | 200 |         3m22s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:28:55 | 200 |  8.142539264s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:29:10 | 200 |  14.84469815s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:29:31 | 200 |          1m1s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:29:31 | 200 |          2m0s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:30:09 | 200 | 58.895821672s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:30:50 | 200 | 41.282736337s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:00 | 200 |         1m28s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:06 | 200 |         2m44s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:06 | 200 |         1m34s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:09 | 200 | 19.219958675s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:11 | 200 |  2.208540243s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:13 | 200 |  2.088293467s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:16 | 200 |  2.160742908s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:18 | 200 |   2.26812732s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:20 | 200 |  1.711566554s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:36 | 200 | 36.665510195s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:38 | 200 |  1.576300797s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:39 | 200 |   1.48046801s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:41 | 200 |  1.468661944s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:42 | 200 |  1.558849539s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:44 | 200 |  1.533159931s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:45 | 200 |  1.553336175s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:47 | 200 |  1.586250578s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:48 | 200 |  1.503247886s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:50 | 200 |  1.358473786s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:58 | 200 | 52.437441617s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:31:59 | 200 |   716.70201ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:27 | 200 |         1m21s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:28 | 200 |  762.837479ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:29 | 200 |  886.567852ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:31 | 200 | 31.953026156s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:37 | 200 |  5.948468161s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:32:48 | 200 | 11.224166587s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:33:19 | 200 | 50.100553744s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:33:41 | 200 | 53.275208706s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:33:42 | 200 |  744.742016ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:34:41 | 200 | 58.766601946s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:34:44 | 200 |         1m25s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:34:59 | 200 | 14.458335038s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:00 | 200 |  683.285456ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:06 | 200 | 25.005286517s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:18 | 200 | 18.698581676s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:23 | 200 |  4.477131367s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:38 | 200 | 32.351508894s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:35:51 | 200 | 27.919481189s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:18 | 200 |  27.22677989s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:31 | 200 | 13.546057315s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:33 | 200 |  1.077677103s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:34 | 200 |  1.092953063s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:35 | 200 |  1.092644703s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:36 | 200 |  1.196396283s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:37 | 200 |  1.173126858s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:36:38 | 200 |   949.20137ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:00 | 200 |         1m22s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:01 | 200 |  356.588383ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:01 | 200 |  458.804288ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:02 | 200 |  389.950193ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:02 | 200 |  514.362735ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:13 | 200 | 11.029816983s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:17 | 200 |  3.408425421s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:17 | 200 |  370.077672ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:17 | 200 |  434.528936ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:18 | 200 |  396.411532ms |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:19 | 200 |  1.375827783s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:31 | 200 | 11.953305833s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:46 | 200 | 14.452239035s |       127.0.0.1 | POST     "/api/chat"
+[GIN] 2026/12/02 - 18:37:51 | 200 |  5.256736725s |       127.0.0.1 | POST     "/api/chat"

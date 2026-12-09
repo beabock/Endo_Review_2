@@ -1,0 +1,19 @@
+{"D027b": {"status": "complete", "aim": "natprod", "source": "study", "uncult": "no", "strain": "single",
+  "country": "not stated", "coords": "no", "loc": "inferable", "biome": "mangrove", "q9": 1, "steril": "unclear", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "yes", "m_inoc": "no",
+  "blocks": [["Penicillium sp.", "Ceriops tagal", "stem", "endo", "nr", "ns", "obs"]],
+  "summary": "1 strain (Penicillium sp. JY246) from mangrove Ceriops tagal stem; chemistry/insecticidal assays only",
+  "unsure": "Location is only 'South China Sea' (a sea, not a country) -> country not stated, loc inferable. Biome: text says mangrove and 'marine mangrove'; gave mangrove only (could add marine). Sterilisation not described at all -> unclear; isolation implied in this study so m_culture yes per convention.",
+  "evidence": {
+    "aim": "Title: 'Four New Insecticidal Xanthene Derivatives from the Mangrove-Derived Fungus Penicillium sp. JY246'",
+    "source": "p.6 s3.2: 'Penicillium sp. JY246 was isolated from the stem of mangrove Ceriops tagal, collected in the South China Sea in July 2016'",
+    "lifestyle": "Abstract: 'a marine mangrove endophytic fungus Penicillium sp. JY246 that was obtained from the stem of Ceriops tagal'",
+    "q9": "Only one fungus (Penicillium sp. JY246) and one host (Ceriops tagal) in the study; other fungi appear only in references/intro",
+    "country": "Only 'collected in the South China Sea' (p.1, p.6); no country named for collection site; China appears only in affiliations/funding",
+    "coords": "none given",
+    "steril": "No surface sterilisation or isolation procedure described (p.6 s3.2)",
+    "m_isoseq": "p.6: 'identified ... by ... sequencing of the ITS region ... GenBank accession MK050979'",
+    "strain": "single strain JY246 studied",
+    "ubiq": "Intro first paragraph is about Penicillium secondary metabolites; no ubiquity claim",
+    "effect": "No plant health information reported"
+  }}}

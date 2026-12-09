@@ -1,0 +1,8 @@
+{"D002b": {
+  "status": "notfip",
+  "unsure": "Only bacteria studied: the two poplar endophyte strains are WP5 (Rahnella sp.) and WP42 (Burkholderia sp.), inoculated onto Populus trichocarpa. Fungi appear only as a generic background mention ('Mycorrhizal fungal symbiotic associations with plants have long been known to increase transport of P') in the introduction and in cited reference titles; no fungus is examined, so no blocks. Paper is in English.",
+  "evidence": {
+    "status": "p.2 Microbial Strains: 'strains WP5 (Rahnella sp.; Khan et al., 2015) and WP42 (Burkholderia sp.; Kandel et al., 2017) were selected for further study. All bacteria, and controls...'; abstract: 'the impact of two endophyte strains of wild poplar (Populus trichocarpa) that solubilize phosphate' and 'symbiotic associations between poplar and the endophytic bacteria'; Discussion p.11: 'the genera of the two endophyte strains, Rahnella and Burkholderia'",
+    "fungi_mentions": "p.2 Introduction only: 'Mycorrhizal fungal symbiotic associations with plants have long been known to increase transport of P (Clark and Zeto, 2000)' - background, not studied"
+  }
+}}

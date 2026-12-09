@@ -1,0 +1,7 @@
+arm,stage,model_pairs,model_unclear,bea_blocks,bea_unclear,matched_pairs,matched_both_unclear,matched_model_unclear_bea_specific,matched_bea_unclear_model_specific
+"arm 0 (v5, mistral)",abstract,28,0,28,7,13,0,0,1
+"arm 0 (v5, mistral)",full text,425,102,27,3,7,0,0,2
+"arm 1 (v6, mistral)",abstract,37,16,28,7,14,4,0,1
+"arm 1 (v6, mistral)",full text,120,70,27,3,9,0,5,2
+"arm 2 (v6, qwen2.5:32b)",abstract,28,6,28,7,13,5,0,1
+"arm 2 (v6, qwen2.5:32b)",full text,77,37,27,3,12,1,1,1

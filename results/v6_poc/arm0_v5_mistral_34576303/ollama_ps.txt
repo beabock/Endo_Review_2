@@ -1,0 +1,2 @@
+NAME              ID              SIZE      PROCESSOR    CONTEXT    UNTIL             
+mistral:latest    6577803aa9a0    6.0 GB    100% GPU     8192       24 hours from now    

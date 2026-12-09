@@ -1,0 +1,28 @@
+{"D025b": {"status": "complete", "aim": "eco", "source": "study", "uncult": "no", "strain": "yes",
+  "country": "Czech Republic", "coords": "yes", "loc": "explicit",
+  "biome": "other: research plot (unpolluted) and risk element-polluted mining/smelting area",
+  "q9": 24, "steril": "nocheck", "ubiq": "yes",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "yes", "m_inoc": "no",
+  "blocks": [
+    ["Cladosporium", "Populus nigra × P. maximowiczii", "leaf, root", "endo", "nr", "ns", "obs"],
+    ["Sordariomycetes", "Populus nigra × P. maximowiczii", "root", "endo", "nr", "ns", "obs"],
+    ["Aureobasidium", "Populus nigra × P. maximowiczii", "leaf, root", "endo", "nr", "ns", "obs"],
+    ["Epicoccum / Glonium", "Populus nigra × P. maximowiczii", "leaf, root", "endo", "nr", "ns", "obs"],
+    ["Fusarium sp.", "Populus nigra × P. maximowiczii", "leaf, root", "endo", "nr", "ns", "obs"]
+  ],
+  "summary": "171 cultured fungal isolates (116 unpolluted / 55 polluted site), 18 + 10 genus-level taxa in Fig. 2 (24 distinct names, one host clone Max-4) from leaves and roots; unpolluted dominated by Cladosporium, polluted by unclassified Sordariomycetes; 19 more named pairs (e.g. Taphrina, Elsinoe, Penicillium, Leptodontidium, Paeciliomyces, Ilyonectria); fungal PGP traits tested only in vitro. Bacteria (Pseudomonas, Rhizobium, Bacillus...) also isolated, not counted.",
+  "unsure": "Q1 eco vs growth: abstract states aim 'isolating poplar endophytes able to increase their hosts' fitness' but title and most results are the community comparison; PGP only tested in vitro, no plant inoculation. Q9: counted Fig. 2 genus-level entries incl. 'Dothioraceae, unclassified', 'Dothideales, unclassified' and 'Sordariomycetes, unclassified' as higher-group names; Leptodontidium orchidicola (site A) and Leptodontidium (site B) merged as one (text says Leptodontidium found at both sites) - would be 25 if kept separate. Q5 yes based on 'quantity varied to a great extent even between isolates of the same genus' (genus, not species level). Q8: no biome word; sites are a 'research plot' of a landscape/ornamental gardening institute and a mining/smelting-polluted area.",
+  "evidence": {
+    "q9": "Fig. 2 (p. 961) genus legend: unpolluted 18 taxa (Sporobolomyces, Cryptococcus, Genelevuria-related, Taphrina, Elsinoe, Endosporium, Aureobasidium, Dothioraceae unclassified, Dothideales unclassified, Cladosporium, Alternaria, Coniothyrium/Phoma/Didymella, Paraconiothyrium, Epicoccum/Glonium, Leptodontidium orchidicola, Bionectria/Clonostachys, Fusarium sp., Plectosphaerella); polluted 10 (Entomocorticum, Aureobasidium, Dothioraceae, Epicoccum/Glonium, Penicillium, Leptodontidium, Pseudeurotium, Paeciliomyces, Ilyonectria, Sordariomycetes unclassified); 4 shared -> 24. Text p.959: '116 vs. 55 isolates, belonging to 18 vs. 10 genera'",
+    "host": "p.956 'Populus nigra × P. maximowiczii clone Max-4 was selected as an isolation source'",
+    "country": "p.956 'Two contrasting sites in central Czech Republic'; abstract 'in the Czech Republic'",
+    "coords": "p.957 'coordinates N 49:59.516667 E 14:34.266667' (Pruhonice); 'N 49:42.416667 E 13:58.566667' (Nove Podlesi)",
+    "biome": "p.957 'unpolluted research plot of The Silva Tarouca Research Institute for Landscape and Ornamental Gardening'; 'area polluted with risk elements'; 'mining and smelting'",
+    "steril": "p.957 'surface sterilized for 7 min (2.2% active chlorine ...), 70% ethanol ... rinsed four times with sterile deionized water'; no rinse-water check",
+    "ubiq": "p.956 Intro first sentence: 'All plant species host endophytic bacteria and fungi'",
+    "m_isoseq": "p.958 isolates 'PCR-amplified with primers ITS1F and ITS4 ... BLAST searched against ... GenBank'",
+    "aim": "Abstract 'We aimed at isolating poplar endophytes able to increase their hosts' fitness'; p.965 'one major aim of this study was to compare endophyte communities'",
+    "strain": "p.966 'the quantity varied to a great extent even between isolates of the same genus'",
+    "tissue": "Fig. 2 R/L labels: Cladosporium 25.9L/17.2R; unclassified Sordariomycetes 74.5R; Aureobasidium roots at clean site, leaves at contaminated (p.962); Fusarium 'present in roots as well as leaves' (p.962); Epicoccum/Glonium 2.6L 3.4R",
+    "effect": "No plant health reported; PGP traits tested only in vitro (p.965-966)"
+  }}}

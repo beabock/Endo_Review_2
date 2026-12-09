@@ -1,0 +1,58 @@
+{
+"D028a": {"status": "complete", "aim": "eco", "source": "ns", "uncult": "no", "strain": "no",
+  "country": "not stated", "coords": "no", "loc": "none", "biome": "lab", "q9": 1, "steril": "na", "ubiq": "no",
+  "m_culture": "not stated", "m_micro": "yes", "m_dnaseq": "not stated", "m_isoseq": "not stated", "m_inoc": "confirmed",
+  "blocks": [
+    ["Microdochium bolleyi", "reed", "root", "endo", "nr", "ns", "exp"]],
+  "summary": "", "unsure": "Text says 'infection' and shows penetration into living roots, and mentions reed root endophytes; recorded lifestyle as endophyte, shown experimentally. Q1: closest is ecology."},
+"D029a": {"status": "complete", "aim": "eco", "source": "study", "uncult": "no", "strain": "no",
+  "country": "not stated", "coords": "no", "loc": "inferable", "biome": "ns", "q9": 9, "steril": "unclear", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "not stated", "m_inoc": "not stated",
+  "blocks": [
+    ["Pleuroplaconema sp.", "Sequoia sempervirens", "leaf", "endo", "nr", "ns", "obs"],
+    ["Cryptosporiopsis abietina", "Sequoia sempervirens", "leaf", "endo", "nr", "ns", "obs"],
+    ["Phomopsis occulta", "Sequoia sempervirens", "leaf", "endo", "nr", "ns", "obs"],
+    ["Hypoxylon bipapillatum", "Sequoia sempervirens", "leaf", "endo", "nr", "ns", "obs"],
+    ["Gelatinosporium sp.", "Sequoia sempervirens", "leaf", "endo", "nr", "ns", "obs"]],
+  "summary": "4 more named pairs (Nodulisporium sp., Geniculosporium sp., Aureobasidium sp., Phlyctema sp.), redwood leaves; 16 species in total",
+  "unsure": "Oregon and California named without the country -> not stated / inferable."},
+"D031a": {"status": "complete", "aim": "path", "source": "study", "uncult": "no", "strain": "no",
+  "country": "Tanzania", "coords": "no", "loc": "explicit", "biome": "other: genebank seed store", "q9": 6, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "not stated", "m_inoc": "not stated",
+  "blocks": [
+    ["Absidia glauca", "soybean", "seed", "unclear", "harm", "obs", "ns"],
+    ["Aspergillus niger", "soybean", "seed", "unclear", "harm", "obs", "ns"],
+    ["Fusarium spp.", "soybean", "seed", "unclear", "harm", "obs", "ns"],
+    ["Mucor hiemalis", "soybean", "seed", "unclear", "harm", "obs", "ns"],
+    ["Pestalotiopsis versicolor", "soybean", "seed", "unclear", "harm", "obs", "ns"]],
+  "summary": "1 more named pair: Sordaria macrospora, soybean seed",
+  "unsure": "Harm (lower germination with higher fungal incidence) is shown for fungi overall, not per species; applied to each block. Q1: seed health in a genebank; plant pathology is the closest option. Biome: seeds sampled from genebank storage."},
+"D033a": {"status": "notfip", "unsure": "Endophytic bacteria only (Bacillus); no fungi."},
+"D035a": {"status": "complete", "aim": "natprod", "source": "study", "uncult": "no", "strain": "no",
+  "country": "China", "coords": "no", "loc": "explicit", "biome": "ns", "q9": 2, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "yes", "m_inoc": "not stated",
+  "blocks": [
+    ["Fusarium oxysporum", "A. mongholicus", "ns", "endo", "nr", "ns", "obs"],
+    ["Bionectria ochroleuca", "A. mongholicus", "ns", "endo", "nr", "ns", "obs"]],
+  "summary": "", "unsure": ""},
+"D037a": {"status": "complete", "aim": "natprod", "source": "study", "uncult": "no", "strain": "no",
+  "country": "not stated", "coords": "no", "loc": "none", "biome": "ns", "q9": 3, "steril": "unclear", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "not stated", "m_inoc": "not stated",
+  "blocks": [
+    ["Fusarium solani", "E. buniifolium", "ns", "endo", "nr", "ns", "obs"],
+    ["Alternaria alternata", "E. buniifolium", "ns", "endo", "nr", "ns", "obs"],
+    ["Neofusicoccum sp.", "E. buniifolium", "ns", "endo", "nr", "ns", "obs"]],
+  "summary": "", "unsure": "Biotransformation of the plant's essential oil; chose natural products / bioprospecting."},
+"D039a": {"status": "complete", "aim": "tax", "source": "study", "uncult": "no", "strain": "no",
+  "country": "United States", "coords": "no", "loc": "explicit", "biome": "ns", "q9": 1, "steril": "unclear", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "yes", "m_inoc": "notconfirmed",
+  "blocks": [
+    ["Gaeumannomyces nanograminis", "ultradwarf bermudagrass", "root", "path", "harm", "exp", "exp"]],
+  "summary": "", "unsure": "Pathogenicity test shows colonisation by ectotrophic (surface) runner hyphae; not clearly re-isolated or seen inside, so inoculation 'not confirmed'."},
+"D040a": {"status": "complete", "aim": "biocontrol", "source": "ns", "uncult": "no", "strain": "yes",
+  "country": "not stated", "coords": "no", "loc": "none", "biome": "ns", "q9": 1, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "not stated", "m_dnaseq": "not stated", "m_isoseq": "yes", "m_inoc": "confirmed",
+  "blocks": [
+    ["Beauveria bassiana", "maize", "leaf, stem, root", "endo", "ben", "exp", "exp"]],
+  "summary": "", "unsure": "Benefit = fall armyworm mortality on colonised plants (protection), counted as beneficial. Nested PCR on tissue is detection, not sequencing. Two isolates colonised differently -> strain variation yes."}
+}

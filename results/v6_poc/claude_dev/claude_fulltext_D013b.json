@@ -1,0 +1,20 @@
+{"D013b": {"status": "complete", "aim": "eco", "source": "study", "uncult": "yes", "strain": "no",
+  "country": "China", "coords": "no", "loc": "explicit", "biome": "desert, temp_grass", "q9": 1, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "no", "m_micro": "yes", "m_dnaseq": "yes", "m_isoseq": "no", "m_inoc": "no",
+  "blocks": [["Glomus", "Sabina vulgaris", "root", "myco", "nr", "ns", "obs"]],
+  "summary": "TRFLP of Sabina vulgaris roots by soil depth: 47 AMF, 118 endophytic fungi (EF) and 52 endophytic bacteria phylotypes; 26 cloned AMF TRF sequences all Glomeromycota / genus Glomus (codes TRF-A1..A25 only); EF never sequenced or named; dark septate fungi (DSF) and AMF colonization by microscopy only",
+  "unsure": "Q9: only one name tied to this host (Glomus; 'Glomeromycota' also said of the same sequences, not counted separately). Fig. 4 reference taxa (Glomus mosseae etc.) are database sequences, not counted. Biome: text says 'semiarid desert' and 'cool-temperate steppe zone', gave both. m_dnaseq yes based on cloning + sequencing of AMF LSU from root DNA (TRFLP itself is not sequencing). Steril: roots ultrasonicated and rinsed in 70% ethanol before DNA extraction, treated as sterilised without check. Could not render PDF pages (no poppler), relied on extracted text for Fig. 4.",
+  "evidence": {
+    "aim": "'we examined the effect of soil depth on the colonization and community structure of AMF, EF, and EB in a semiarid ecosystem' (p.420)",
+    "source": "Roots collected from three S. vulgaris trees, Sept 2008 (p.420)",
+    "uncult": "TRFLP phylotypes and cloned sequences only; 'From the TRFLP analyses, we detected 47, 118, and 52 phylotypes' (p.423); no culturing",
+    "country": "'Our study site was located in the Mu-Us desert, in the southern part of the Ordos plateau in Inner Mongolia, China' (p.420)",
+    "coords": "no latitude/longitude given",
+    "biome": "'semiarid desert with shallow groundwater' (abstract); 'southern end of the cool-temperate steppe zone' (p.420)",
+    "q9": "'We identified 26 TRF sequences ... all of these species belonged to the genus Glomus (Fig. 4)' (p.426); EF/EB not sequenced: 'For EF and EB, we did not examine the sequences' (p.427) -> 1 pair Glomus x Sabina vulgaris",
+    "steril": "'Roots were washed in an ultrasonicator and rinsed with 70% ethanol three times with vortexing' (p.421); no check described",
+    "ubiq": "Intro first paragraph about root depth in arid lands; no 'all plants'/'ubiquitous' statement",
+    "m_micro": "roots cleared, stained in 0.05% trypan blue, observed under light microscope, AMF and DSF colonization by intersection method (p.421)",
+    "m_dnaseq": "AMF LSU rRNA amplified from root DNA, cloned (TOPO TA) and sequenced, BLASTN + NJ tree (p.422)",
+    "m_inoc": "no inoculation"
+  }}}

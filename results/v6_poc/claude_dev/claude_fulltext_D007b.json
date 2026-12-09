@@ -1,0 +1,85 @@
+{
+ "D007b": {
+  "status": "complete",
+  "aim": "eco",
+  "source": "study",
+  "uncult": "no",
+  "strain": "no",
+  "country": "Brazil",
+  "coords": "yes",
+  "loc": "explicit",
+  "biome": "wetland, savanna",
+  "q9": 45,
+  "steril": "nocheck",
+  "ubiq": "no",
+  "m_culture": "yes",
+  "m_micro": "no",
+  "m_dnaseq": "no",
+  "m_isoseq": "yes",
+  "m_inoc": "no",
+  "blocks": [
+   [
+    "Diaporthe",
+    "Vochysia divergens, Stryphnodendron adstringens",
+    "leaf",
+    "endo",
+    "nosymp",
+    "obs",
+    "obs"
+   ],
+   [
+    "Phyllosticta",
+    "Vochysia divergens, Stryphnodendron adstringens",
+    "leaf",
+    "endo",
+    "nosymp",
+    "obs",
+    "obs"
+   ],
+   [
+    "Neofusicoccum",
+    "Vochysia divergens, Stryphnodendron adstringens",
+    "leaf",
+    "endo",
+    "nosymp",
+    "obs",
+    "obs"
+   ],
+   [
+    "Neofusicoccum brasiliense",
+    "Vochysia divergens, Stryphnodendron adstringens",
+    "leaf",
+    "endo",
+    "nosymp",
+    "obs",
+    "obs"
+   ],
+   [
+    "Diaporthe cf. heveae",
+    "Vochysia divergens, Stryphnodendron adstringens",
+    "leaf",
+    "endo",
+    "nosymp",
+    "obs",
+    "obs"
+   ]
+  ],
+  "summary": "1,146 isolates / 124 morphotypes / 24 genera (authors: 48 taxa, listed in suppl. Table S1) from leaves and petioles of Vochysia divergens (Pantanal) and Stryphnodendron adstringens (Cerrado); 45 taxa named in Table 1 (e.g. Diaporthe spp., Diaporthe cf. heveae, Neofusicoccum brasiliense, Colletotrichum siamense, Epicoccum spp., Fusarium spp.), mostly not assigned to one host (Acrocalymma only S. adstringens; Alternaria, Coniochaeta, Neopestalotiopsis, Paraphaeosphaeria, Daldinia, Efibula, Roussoella only V. divergens); dominant Diaporthe, Phyllosticta, Neofusicoccum; 3 lab target phytopathogens (P. citricarpa, C. abscissum, F. verticillioides) not counted: their crop links come only from cited work. Candida albicans (clinical target, no plant) not counted.",
+  "unsure": "Q9 = 45 endophyte taxa from Table 1, each once, host 'both plants' since species are not assigned to a host; lab target pathogens excluded (study's own pairs only). Blocks 4-5 are the next fungi named in the abstract (N. brasiliense, Diaporthe cf. heveae). Q1: title leads with 'Bioprospecting' (natprod possible) but research questions and most of the paper are community ecology. Q10: January collection was a 'preliminary test for the epiphytic elimination protocol', but no rinse-water/imprint check is described, so nocheck. Q5: several 'Diaporthe sp.' isolates (LGMF1530/1548/1583/1614) differ in activity, but not stated as the same species, so no. Petioles coded as leaf.",
+  "evidence": {
+   "q9": "Table 1 (p7) lists 45 named taxa from S. adstringens and V. divergens (Acrocalymma medigans ... Efibula sp.); abstract/methods name 3 target phytopathogens linked to crops: 'importance in citrus (C. abscissum and P. citricarpa) and maize (Fusarium verticillioides)' (p4).",
+   "country": "'collected in January and June 2016 from two Brazilian biomes' ... 'Corumba, Mato Grosso do Sul State, Brazil' (p2)",
+   "coords": "'Pantanal of Miranda River (19 32'36.9''S 57 02'21.8''W)' and 'BR262 road (20 18'10.8''S 56 15'44.3''W)' (p2)",
+   "biome": "'Pantanal (wetland), and Cerrado (savannah)' (abstract); 'Cerrado (Savanna) and Pantanal' (p2)",
+   "steril": "'submerged in autoclaved water for 1 min, immersion in 70% ethanol ... 3 min in sodium hypochlorite 3% ... washed in sterilized distilled water' (p3); no check described",
+   "aim": "Intro questions: 'What is the taxonomic composition and diversity of these endophytic fungi? Is the endophytic community biome-specific? ... What is the biotechnological potential' (p2)",
+   "effect": "'The leaves and petioles, without lesions, from healthy plants, were used for endophytic fungi isolation' (p3)",
+   "dominant": "'Diaporthe was the dominant genus in both plants' ... 'second most frequent genus was Phyllosticta ... followed by Neofusicoccum' (p5)",
+   "m_isoseq": "'One isolate of each morphotype was identified by sequencing of internal transcribed spacer (ITS)' (abstract; p3)",
+   "m_inoc": "Antifungal tests were dual culture on PDA plates only; no inoculation of living plants",
+   "uncult": "All taxa from cultured isolates; 9 morphotypes 'did not grow ... after few replications' were still isolated in culture (p5)",
+   "pathogens": "P. citricarpa 'the causal agent of Citrus Black Spot (CBS), a disease that affects fruits and leaves of several citrus hosts (Kotze, 1996)'; C. abscissum 'the epidemiological agent of Post-bloom Fruit Drop (PFD) (Pinho et al., 2015...)' (p11)",
+   "ubiq": "Intro first paragraph: medicinal plants as 'a reservoir of new endophytic strains'; endophytic community 'highly variable' -- no ubiquity claim (p2)"
+  }
+ }
+}

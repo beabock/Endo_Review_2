@@ -1,0 +1,17 @@
+{"D016b": {"status": "complete", "aim": "biocontrol", "source": "mix", "uncult": "no", "strain": "no",
+  "country": "Indonesia", "coords": "no", "loc": "explicit", "biome": "agri", "q9": 3, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "yes", "m_inoc": "notconfirmed",
+  "blocks": [
+    ["Trichoderma asperellum", "shallot", "ns", "endo", "neutral", "exp", "obs"],
+    ["Fusarium oxysporum", "shallot", "root", "path", "harm", "lit", "lit"],
+    ["Aspergillus flavus", "shallot", "ns", "endo", "neutral", "exp", "obs"]],
+  "summary": "11-12 endophytic isolates from roots, tubers, stems and leaves of healthy shallots, only 4 identified (3 T. asperellum, 1 A. flavus); antagonism against F. oxysporum tested in vitro only",
+  "unsure": "Q9 counts this study's pairs only; the introduction cites ~7 more (Gliocladium sp. etc. from pepper, Xylariaceae and Calocybe gambosa from cocoa pods) that would count under a literal reading. Tissue per isolate is never stated (codes like AB4D1 may encode it, but the text does not say), so 'not stated'. Effect: the seed-germination pathogenicity test found AB4D1, AB2B3 and AB3U3 harmless -> neutral (plant response tested); the text also says 'four isolates posed a risk', contradicting this. Text calls the A. flavus isolate ABAU3, Table 5 calls it AB3U3. F. oxysporum came from the lab's collection (originally from shallot roots) and its harm is from the introduction's citations -> lit. Q2 mix: own isolates + collection pathogen. Biocontrol shown only on plates, not on plants. Seeds were sown on fungal cultures, not checked for colonisation -> inoculated, not confirmed.",
+  "evidence": {
+    "q9": "Table 5: AB4D1, AB2B3, PC21 = Trichoderma asperellum; AB3U3 = Aspergillus flavus; Methods: 'The F. oxysporum fungus ... a collection from Andalas University ... The shallot roots yielded the fungus'",
+    "country": "'shallot plantations in Air Batumbuak Village, Alahan Panjang, West Sumatra, Indonesia'",
+    "steril": "'70% alcohol, 2% NaOCl, and 70% alcohol for one minute each, and rinsing them three times with distilled water' - no check",
+    "effect": "'The three isolates, AB3U3, AB2B3, and AB4D1, did not produce necrosis in shallot sprouts'",
+    "m_isoseq": "ITS1/ITS4 sequencing, BLAST (Table 5)",
+    "ubiq": "Intro first paragraph is about shallot production; endophytes 'can be found in plant tissues' - no ubiquity claim"
+  }}}

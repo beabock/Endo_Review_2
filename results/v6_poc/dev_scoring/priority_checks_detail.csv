@@ -1,0 +1,186 @@
+arm,row_id,stage,check,bea,model,agree,bea_named,model_named
+"arm 0 (v5, mistral)",D001a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D001a,abstract,country (v5 sampling_location text),Shadegan International Wetland (southwest of Iran),Shadegan International Wetland,True,True,True
+"arm 0 (v5, mistral)",D002b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 0 (v5, mistral)",D003a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D003a,abstract,country (v5 sampling_location text),not stated,field conditions,False,False,True
+"arm 0 (v5, mistral)",D004b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 0 (v5, mistral)",D005a,abstract,text_status,complete,(blank),False,,
+"arm 0 (v5, mistral)",D005a,abstract,country (v5 sampling_location text),Malaysia,,False,True,False
+"arm 0 (v5, mistral)",D006a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D006a,abstract,country (v5 sampling_location text),not stated,not stated,True,False,False
+"arm 0 (v5, mistral)",D007b,full text,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 0 (v5, mistral)",D007b,full text,country (v5 sampling_location text),Brazil,"Université de Montréal, Canada",False,True,True
+"arm 0 (v5, mistral)",D008a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D008a,abstract,country (v5 sampling_location text),Ghana,"Eastern Region, Ashanti regions (not stated coordinates)",False,True,True
+"arm 0 (v5, mistral)",D009a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D009a,abstract,country (v5 sampling_location text),United States,old established turfs throughout the United States (not stated coordinates),True,True,True
+"arm 0 (v5, mistral)",D010a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D010a,abstract,country (v5 sampling_location text),China,"continental desert area in Central China (35°40'N, 106°20'E)",True,True,True
+"arm 0 (v5, mistral)",D011a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D011a,abstract,country (v5 sampling_location text),not stated,Old-growth Pseudotsuga menziesii var. menziesii forests,False,False,True
+"arm 0 (v5, mistral)",D012b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D012b,full text,country (v5 sampling_location text),India,"Lakkavalli Region, Karnataka",False,True,True
+"arm 0 (v5, mistral)",D013b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D013b,full text,country (v5 sampling_location text),China,semiarid desert ecosystem with shallow groundwater,False,True,True
+"arm 0 (v5, mistral)",D014b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D014b,full text,country (v5 sampling_location text),India,not stated,False,True,False
+"arm 0 (v5, mistral)",D015a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D015a,abstract,country (v5 sampling_location text),not stated,not stated,True,False,False
+"arm 0 (v5, mistral)",D016b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D016b,full text,country (v5 sampling_location text),Indonesia,shallot production centers in Indonesia,True,True,True
+"arm 0 (v5, mistral)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 0 (v5, mistral)",D018b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D018b,full text,country (v5 sampling_location text),not stated,"Jl. Prof. Jacob Rais, Kampus UNDIP Tembalang, Semarang 50275, East Java, Indonesia",False,False,True
+"arm 0 (v5, mistral)",D019a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D019a,abstract,country (v5 sampling_location text),United States,nine sites throughout the southeastern United States (coordinates not stated),True,True,True
+"arm 0 (v5, mistral)",D020a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D020a,abstract,country (v5 sampling_location text),not stated,Long-term field experiment,False,False,True
+"arm 0 (v5, mistral)",D021b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D021b,full text,country (v5 sampling_location text),Lithuania,"Institute of Forestry, Liepu˛ Str. 1, Girionys",False,True,True
+"arm 0 (v5, mistral)",D022a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D022a,abstract,country (v5 sampling_location text),not stated,coffee tissues,False,False,True
+"arm 0 (v5, mistral)",D023a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D023a,abstract,country (v5 sampling_location text),not stated,inoculated sterile soil and natural soil,False,False,True
+"arm 0 (v5, mistral)",D024a,abstract,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D024a,abstract,country (v5 sampling_location text),not stated,ambient laboratory conditions,False,False,True
+"arm 0 (v5, mistral)",D025b,full text,text_status,complete,complete,True,,
+"arm 0 (v5, mistral)",D025b,full text,country (v5 sampling_location text),Czech Republic,unpolluted site; risk element-polluted site (exact locations not given),False,True,True
+"arm 1 (v6, mistral)",D001a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 1 (v6, mistral)",D002b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 1 (v6, mistral)",D003a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D003a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D004b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 1 (v6, mistral)",D005a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D005a,abstract,country_named,Malaysia,Malaysia,True,True,True
+"arm 1 (v6, mistral)",D006a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D006a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D006a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D007b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 1 (v6, mistral)",D008a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 1 (v6, mistral)",D009a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D009a,abstract,country_named,United States,Europe; United States,True,True,True
+"arm 1 (v6, mistral)",D010a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D010a,abstract,country_named,China,China,True,True,True
+"arm 1 (v6, mistral)",D011a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D011a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D012b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D012b,full text,country_named,India,"Karnataka, India",True,True,True
+"arm 1 (v6, mistral)",D013b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D013b,full text,country_named,China,China,True,True,True
+"arm 1 (v6, mistral)",D014b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D014b,full text,country_named,India,India,True,True,True
+"arm 1 (v6, mistral)",D015a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D015a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D016b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 1 (v6, mistral)",D017a,abstract,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 1 (v6, mistral)",D018b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D018b,full text,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D019a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D019a,abstract,country_named,United States,not stated,False,True,False
+"arm 1 (v6, mistral)",D020a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D020a,abstract,country_named,not stated,United States,False,False,True
+"arm 1 (v6, mistral)",D021b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 1 (v6, mistral)",D022a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D022a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D023a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D023a,abstract,country_named,not stated,not stated,True,False,False
+"arm 1 (v6, mistral)",D024a,abstract,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 1 (v6, mistral)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 1 (v6, mistral)",D025b,full text,text_status,complete,complete,True,,
+"arm 1 (v6, mistral)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 1 (v6, mistral)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D001a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D002b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 2 (v6, qwen2.5:32b)",D003a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 2 (v6, qwen2.5:32b)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D003a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D004b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 2 (v6, qwen2.5:32b)",D005a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D005a,abstract,country_named,Malaysia,West Malaysia,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D006a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D006a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D006a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D007b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D008a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D009a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D009a,abstract,country_named,United States,United States; Europe,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D010a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D010a,abstract,country_named,China,China,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D011a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D011a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D012b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D012b,full text,country_named,India,India,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D013b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D013b,full text,country_named,China,China,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D014b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D014b,full text,country_named,India,India,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D015a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D015a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D016b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 2 (v6, qwen2.5:32b)",D018b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D018b,full text,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D019a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D019a,abstract,country_named,United States,United States,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D020a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D020a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D021b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 2 (v6, qwen2.5:32b)",D022a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D022a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D023a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D023a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D024a,abstract,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 2 (v6, qwen2.5:32b)",D024a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 2 (v6, qwen2.5:32b)",D025b,full text,text_status,complete,complete,True,,
+"arm 2 (v6, qwen2.5:32b)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 2 (v6, qwen2.5:32b)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True

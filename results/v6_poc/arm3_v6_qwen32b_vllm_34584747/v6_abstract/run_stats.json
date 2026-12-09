@@ -1,0 +1,84 @@
+{
+  "run_id": "20261203T111008-86c521",
+  "wall_seconds": 108.2,
+  "papers": 25,
+  "n_calls": 106,
+  "per_stage": {
+    "stage1": {
+      "calls": 25,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 37543,
+      "completion_tokens": 14564,
+      "mean_seconds": 14.66,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage2": {
+      "calls": 25,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 21318,
+      "completion_tokens": 4744,
+      "mean_seconds": 4.65,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage3": {
+      "calls": 22,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 22206,
+      "completion_tokens": 5160,
+      "mean_seconds": 5.95,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage4_rederive": {
+      "calls": 34,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 4310,
+      "completion_tokens": 421,
+      "mean_seconds": 0.38,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    }
+  },
+  "calls_failed_first_attempt": 0,
+  "calls_unrecoverable": 0,
+  "unrecoverable_rate": 0.0,
+  "status_counts": {
+    "ok": 106
+  },
+  "prompt_tokens": 85377,
+  "completion_tokens": 24889,
+  "completion_tokens_per_s": 230.0,
+  "papers_per_hour": 831.8,
+  "gpu_seconds_per_paper": 4.3,
+  "lifestyle_quote_support_rate_among_nonempty": 1.0,
+  "effect_quote_support_rate_among_nonempty": 1.0,
+  "entity_quote_support_counts": {
+    "exact": 45
+  },
+  "entity_quote_support_rate": 1.0,
+  "pairs_flagged": 6,
+  "pairs_total": 45,
+  "card_quote_support_counts": {
+    "empty": 35,
+    "exact": 113,
+    "none": 14,
+    "fuzzy": 2
+  },
+  "card_quote_support_rate": 0.701,
+  "papers_ok": 25,
+  "papers_failed": {}
+}

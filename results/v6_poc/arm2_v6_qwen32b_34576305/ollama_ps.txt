@@ -1,0 +1,2 @@
+NAME           ID              SIZE     PROCESSOR    CONTEXT    UNTIL             
+qwen2.5:32b    9f13ba1299af    64 GB    100% GPU     16384      24 hours from now    

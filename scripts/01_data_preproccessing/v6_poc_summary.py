@@ -197,7 +197,8 @@ def v6_section(run: Path, label: str, row_of: dict) -> tuple[str, dict]:
     for f in CARD_FIELDS:
         vals = split_multi([c.get(f) for c in cards]) if f == "biome_text" else [c.get(f) for c in cards]
         if f == "country_named":
-            vals = ["not stated" if str(v).strip().lower() in ("not stated", "", "none") else "named" for v in vals]
+            vals = ["not stated" if str(v).strip().lower() in ("not stated", "not_stated", "", "none") else "named"
+                    for v in vals]                     # qwen writes not_stated (fixed 2026-12-09: was counted as named)
         L.append(f"- `{f}`: {dist_line(vals)}")
     pr = rows[rows.get("fungus").notna()] if len(rows) and "fungus" in rows else pd.DataFrame()
     L.append(f"\n(pairs, n={len(pr)})\n")

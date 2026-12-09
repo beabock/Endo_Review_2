@@ -1,0 +1,7 @@
+{"D004b": {"status": "notfip",
+  "unsure": "Only organism studied in/on the plant is the bacterium Pseudomonas aeruginosa AL2-14B (leaf endophyte of Achyranthes aspera, Manipur, India). The only fungi in the primary work are Rhizoctonia solani, Fusarium oxysporum and Pyricularia oryzae, used as in vitro dual-culture targets on PDA plates with no plant involved. Fungal endophytes (Piriformospora indica, Phyllosticta sp., Trametes hirsuta) appear only in cited literature in the intro/discussion. So: bacteria-only paper = notfip. Intro does say 'Endophytic bacteria ... are ubiquitous' (about bacteria), irrelevant once notfip.",
+  "evidence": {
+    "status": "Abstract p1: 'A plant growth promoting bacterial endophyte designated as AL2-14B isolated from the leaves of Achyranthes aspera L. was identified as Pseudomonas aeruginosa ... 16S rRNA'",
+    "fungi_in_vitro_only": "p3 Antifungal Activity: 'tested in vitro against three strains of pathogenic fungi, i.e., Rhizoctonia solani, Fusarium oxysporum, and Pyricularia oryzae ... dual culture method'",
+    "fungi_cited_only": "p11 Discussion: Piriformospora indica and Phyllosticta sp. mentioned only via Prasad et al. 2013, Baltruschat et al. 2008, Srinivasan et al. 2010"
+  }}}

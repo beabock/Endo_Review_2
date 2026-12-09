@@ -1,0 +1,20 @@
+{"D032b": {"status": "complete", "aim": "biocontrol", "source": "study", "uncult": "no", "strain": "no",
+  "country": "Brazil", "coords": "yes", "loc": "explicit", "biome": "agri", "q9": 21, "steril": "nocheck", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "yes", "m_inoc": "no",
+  "blocks": [
+    ["Cladosporium", "strawberry", "leaf", "endo", "nr", "ns", "obs"],
+    ["Aspergillus", "strawberry", "leaf", "endo", "nr", "ns", "obs"],
+    ["Paecilomyces", "strawberry", "leaf", "endo", "nr", "ns", "obs"],
+    ["Diaporthe", "strawberry", "leaf", "endo", "nr", "ns", "obs"],
+    ["Alternaria", "strawberry", "leaf", "endo", "nr", "ns", "obs"]],
+  "summary": "16 more named pairs, all strawberry leaves (Table 3 genera + 7 sequenced species: Aspergillus terreus, A. sydowii, Paecilomyces lilacinus, Diaporthe endophytica, Cladosporium sphaerospermum, C. cladosporioides, Fusarium solani); 517 colonies from 4 farms, 239 unidentified; isolates tested against the insect pest Duponchelia fovealis on artificial diet, not on plants",
+  "unsure": "Q1: biocontrol of an insect pest (larvae killed on artificial diet), chose biocontrol. Q9 = 14 Table 3 genera + 7 species from Table 4, all on strawberry ('Mycelia sterilia' not a name); Phyllosticta is in Table 3 but not the abstract list. Blocks: the abstract names 13 genera; chose the 4 genera the abstract mentions twice (tested isolates) plus Alternaria (2nd most common) instead of strict abstract order. Effect on the plant not tested (only on larvae) -> nr. Q5: the two P. lilacinus isolates gave 80 vs 88% mortality but the text calls their LC50s similar and never says they differ -> no. Microscopy only of cultures -> m_micro no. Read from text extracted from the publisher PDF (SciELO); accented letters garbled but tables readable.",
+  "evidence": {
+    "q9": "Table 3: Trichoderma, Fusarium, Paecilomyces, Nigrospora, Ulocladium, Diaporthe, Phyllosticta, Bipolaris, Phoma, Chaetomium, Penicillium, Aspergillus, Alternaria, Cladosporium (14); Table 4: A. terreus, A. sydowwi, P. lilacinus, D. endophytica, C. sphaerospermum, C. cladosporides, F. solani (7)",
+    "country": "2.1 'four commercial farms in the state of Paraná, Brazil (Table 1)'",
+    "coords": "Table 1, e.g. '25°23'30\" S and 49°07'30\" W'",
+    "biome": "commercial strawberry farms, organic and conventional (Table 1)",
+    "steril": "2.2 '70% ethanol for 30 seconds and 1% sodium hypochlorite solution for 3 minutes ... rinsed twice in sterile distilled water'; no check",
+    "m_isoseq": "2.4 ITS, beta-tubulin, calmodulin sequenced, BLAST; Table 4 GenBank numbers",
+    "ubiq": "Intro: endophytes 'detected in hundreds of plant species' - not all plants"
+  }}}

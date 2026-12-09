@@ -1,0 +1,25 @@
+{"D012b": {"status": "complete", "aim": "eco", "source": "study", "uncult": "no", "strain": "no",
+  "country": "India", "coords": "yes", "loc": "explicit", "biome": "forest", "q9": 81, "steril": "notsterilised", "ubiq": "no",
+  "m_culture": "yes", "m_micro": "no", "m_dnaseq": "no", "m_isoseq": "no", "m_inoc": "no",
+  "blocks": [
+    ["Aspergillus", "Alloteropsis cimicina, Digitaria bicornis, Heteropogon contortus, Ischaemum ciliare, Paspalidium flavidum", "root, other: rhizosphere soil", "epi", "nr", "ns", "obs"],
+    ["Chaetomium", "Digitaria bicornis, Heteropogon contortus, Ischaemum ciliare, Paspalidium flavidum", "root, other: rhizosphere soil", "epi", "nr", "ns", "obs"],
+    ["Penicillium", "Alloteropsis cimicina, Digitaria bicornis, Heteropogon contortus, Ischaemum ciliare, Paspalidium flavidum", "root, other: rhizosphere soil", "epi", "nr", "ns", "obs"],
+    ["Trichoderma", "Alloteropsis cimicina, Digitaria bicornis, Heteropogon contortus, Ischaemum ciliare, Paspalidium flavidum", "root, other: rhizosphere soil", "epi", "nr", "ns", "obs"],
+    ["Fusarium oxysporum", "Alloteropsis cimicina, Digitaria bicornis, Heteropogon contortus, Ischaemum ciliare, Paspalidium flavidum", "root, other: rhizosphere soil", "epi", "nr", "ns", "obs"]
+  ],
+  "summary": "about 61 named species (authors: 54 spp./31 genera rhizosphere, 57 spp./34 genera rhizoplane on PDA, plus 5 CZA-only) from rhizosphere soil and unsterilised root surfaces of 5 Panicoideae grasses; ~76 more pairs beyond the 5 blocks; plus unnamed non-sporulating fungi (NSF isolate codes); no effect on plants tested",
+  "unsure": "Rhizosphere (soil) and rhizoplane (root surface, roots only washed in water) fungi, never called endophytes: kept as complete since fungi were grown from root segments, lifestyle set to epiphyte from 'localization on the root surface' (could be argued unclear). m_culture=yes by convention although tissue was not surface-sterilised. Q9 is rule-based: species rows in Tables 2/3/6/7 counted per grass they occur in (35 pairs, rhizosphere+rhizoplane union); species named only in footnotes / text / media paragraph without a per-grass assignment counted once each (46); genus 'spp.' summary rows not counted separately; Haematonectria haematococca = 'Fusarium solani' counted once; footnote species ranges are internally inconsistent with per-grass species counts, so true per-host pairs are higher. Biome 'forest' from 'forests of the Western Ghats' / 'Lakkavalli state forest' though the plots are grasses.",
+  "evidence": {
+    "q9": "35 per-host pairs from species rows of Tables 2,3,6,7 (e.g. F. oxysporum, Myrothecium roridum, Khuskia oryzae, Cochliobolus lunatus in all 5 grasses) + 46 species named only in footnotes/text (Aspergillus 6, Cladosporium 3, Penicillium 5, Pestalotiopsis 3, Trichoderma 4, Chaetomium 2, Cunninghamella 2, Cochliobolus spicifer, 12 <2% species in Table 2 footnote, Amorphotheca resinae, Aureobasidium pullulans, Absidia glauca, 5 CZA-only species p.229) = 81",
+    "country": "p.228 'growing in the area adjoining the Bhadra reservoir in the Lakkavalli state forest of Karnataka, India'",
+    "coords": "p.228 'The Lakkavalli state forest (13°34'–13°39' N latitude, 75°36'–75°39' E longitude)'",
+    "biome": "abstract 'perennial grasses ... growing in forests of the Western Ghats in India'; p.229 'The study area supported herbaceous plants and shrubs, and a few tree species'",
+    "steril": "p.229 'Root samples ... were washed in slow running tap water for 30 min, and then in sterile distilled water twice' then plated; no sterilant",
+    "m_culture": "p.229 'Root segments were placed on 9-cm dia. Petri dishes containing the above media'",
+    "m_isoseq": "p.234 'The study involved the identification of more than 7,000 fungal isolates; hence molecular techniques could not be employed.' Identification morphological only",
+    "lifestyle": "p.234 'localization of fungal communities in the middle of the root might point out at their spatial distribution and localization on the root surface'",
+    "ubiq": "Intro first para: 'Fungi colonize diverse habitats and substrates' - no ubiquity statement",
+    "aim": "p.228 'aimed at understanding the diversity, evenness and richness of fungal communities in different seasons in the rhizosphere and rhizoplane'",
+    "strain": "no statement that strains of the same species differed"
+  }}}

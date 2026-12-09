@@ -1,0 +1,89 @@
+{
+  "run_id": "20261202T180758-b5dfb7",
+  "wall_seconds": 1793.0,
+  "papers": 10,
+  "n_calls": 355,
+  "per_stage": {
+    "stage1": {
+      "calls": 10,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 79317,
+      "completion_tokens": 6608,
+      "mean_seconds": 154.07,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage2": {
+      "calls": 291,
+      "non_ok": 1,
+      "malformed": 1,
+      "timeouts": 0,
+      "prompt_tokens": 283493,
+      "completion_tokens": 38103,
+      "mean_seconds": 20.35,
+      "truncated_finish": 1,
+      "first_attempt_truncated": 2,
+      "first_attempt_failed": 2
+    },
+    "stage3": {
+      "calls": 20,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 71652,
+      "completion_tokens": 6279,
+      "mean_seconds": 42.67,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage4_rederive": {
+      "calls": 34,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 4350,
+      "completion_tokens": 506,
+      "mean_seconds": 2.2,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    }
+  },
+  "calls_failed_first_attempt": 2,
+  "calls_unrecoverable": 1,
+  "unrecoverable_rate": 0.0028,
+  "status_counts": {
+    "ok": 353,
+    "ok_retry": 1,
+    "malformed": 1
+  },
+  "input_truncation_suspects": 0,
+  "max_prompt_tokens": 11708,
+  "prompt_tokens": 438812,
+  "completion_tokens": 51496,
+  "completion_tokens_per_s": 28.7,
+  "papers_per_hour": 20.1,
+  "gpu_seconds_per_paper": 179.3,
+  "lifestyle_quote_support_rate_among_nonempty": 0.9,
+  "effect_quote_support_rate_among_nonempty": 1.0,
+  "entity_quote_support_counts": {
+    "exact": 67,
+    "fuzzy": 10
+  },
+  "entity_quote_support_rate": 1.0,
+  "pairs_flagged": 12,
+  "pairs_total": 77,
+  "card_quote_support_counts": {
+    "none": 17,
+    "exact": 30,
+    "empty": 33,
+    "fuzzy": 3
+  },
+  "card_quote_support_rate": 0.398,
+  "papers_ok": 10,
+  "papers_failed": {}
+}

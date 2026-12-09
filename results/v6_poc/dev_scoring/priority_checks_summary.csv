@@ -1,0 +1,17 @@
+arm,check,stage,n,agree,bea_named,model_named,model_named_bea_not,bea_named_model_not,both_named_diff_country,bea_values,model_values
+"arm 0 (v5, mistral)",country (v5 sampling_location text),abstract,14,6,6.0,11.0,6.0,1.0,1.0,,
+"arm 0 (v5, mistral)",country (v5 sampling_location text),full text,8,1,7.0,7.0,1.0,1.0,5.0,,
+"arm 0 (v5, mistral)",text_status,abstract,15,14,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 13, '(blank)': 1, 'not_fungus_in_plant_study': 1}"
+"arm 0 (v5, mistral)",text_status,full text,10,7,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 9, 'not_fungus_in_plant_study': 1}"
+"arm 1 (v6, mistral)",country_named,abstract,14,11,6.0,7.0,2.0,1.0,0.0,,
+"arm 1 (v6, mistral)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 1 (v6, mistral)",text_status,abstract,15,14,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}",{'complete': 15}
+"arm 1 (v6, mistral)",text_status,full text,10,8,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}",{'complete': 10}
+"arm 1 (v6, mistral)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
+"arm 1 (v6, mistral)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
+"arm 2 (v6, qwen2.5:32b)",country_named,abstract,14,14,6.0,6.0,0.0,0.0,0.0,,
+"arm 2 (v6, qwen2.5:32b)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 2 (v6, qwen2.5:32b)",text_status,abstract,15,14,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 13, 'not_fungus_in_plant_study': 2}"
+"arm 2 (v6, qwen2.5:32b)",text_status,full text,10,8,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}",{'complete': 10}
+"arm 2 (v6, qwen2.5:32b)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
+"arm 2 (v6, qwen2.5:32b)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
