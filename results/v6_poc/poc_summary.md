@@ -327,7 +327,7 @@ best-match score over all 2 unsupported quotes: ≥85: 1, 70–85: 1, <70: 0
 - `method_microscopy_in_tissue`: no (23), not_stated (1), yes (1)
 - `method_direct_sequencing`: no (20), yes (4), not_stated (1)
 - `method_isolate_id_sequencing`: not_stated (13), yes (9), no (3)
-- `country_named`: **STUCK** named (25)
+- `country_named`: not stated (16), named (9)
 - `biome_text`: not_stated (14), agriculture_cultivated (4), wetland_flooded_grassland (2), desert_xeric (2), tropical_moist_forest (2), tropical_grassland_savanna (1), temperate_boreal_forest (1)
 
 (pairs, n=42)
@@ -404,7 +404,7 @@ best-match score over all 20 unsupported quotes: ≥85: 2, 70–85: 10, <70: 8
 - `method_microscopy_in_tissue`: no (9), not_stated (1)
 - `method_direct_sequencing`: no (6), yes (2), not_stated (2)
 - `method_isolate_id_sequencing`: yes (6), not_stated (3), no (1)
-- `country_named`: **STUCK** named (10)
+- `country_named`: named (8), not stated (2)
 - `biome_text`: not_stated (5), temperate_grassland_steppe (1), agriculture_cultivated (1), temperate_boreal_forest (1), wetland_flooded_grassland (1), tropical_grassland_savanna (1), forest_unspecified (1)
 
 (pairs, n=77)
@@ -507,7 +507,7 @@ best-match score over all 14 unsupported quotes: ≥85: 1, 70–85: 10, <70: 3
 - `method_microscopy_in_tissue`: not_stated (23), no (1), yes (1)
 - `method_direct_sequencing`: not_stated (23), no (2)
 - `method_isolate_id_sequencing`: not_stated (16), yes (8), no (1)
-- `country_named`: **STUCK** named (25)
+- `country_named`: not stated (14), named (11)
 - `biome_text`: not_stated (13), agriculture_cultivated (3), desert_xeric (2), forest_unspecified (2), wetland_flooded_grassland (2), temperate_boreal_forest (1), tropical_grassland_savanna (1), urban_garden (1), +1 more
 
 (pairs, n=45)
@@ -584,7 +584,7 @@ best-match score over all 16 unsupported quotes: ≥85: 4, 70–85: 5, <70: 7
 - `method_microscopy_in_tissue`: not_stated (8), yes (1), no (1)
 - `method_direct_sequencing`: not_stated (9), no (1)
 - `method_isolate_id_sequencing`: not_stated (6), yes (4)
-- `country_named`: **STUCK** named (10)
+- `country_named`: named (8), not stated (2)
 - `biome_text`: not_stated (6), desert_xeric (1), [] (1), tropical_moist_forest (1), wetland_flooded_grassland (1), tropical_grassland_savanna (1)
 
 (pairs, n=80)

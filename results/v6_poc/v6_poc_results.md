@@ -56,7 +56,7 @@ two. v5 for comparison: 8 % of abstract calls and 1 % of full-text chunks malfor
 | `text_status` | complete ✱ / complete ✱ | complete 21, not_fungus_in_plant_study 4 / complete ✱ | Mistral says `complete` for D004b, a *Pseudomonas* (bacterial) endophyte paper (v5 also flagged 2 abstracts as not fungus-in-plant). Qwen separates them on abstracts. Mistral cannot do this field. |
 | `uncultured_taxa` | no ✱ / no ✱ | no 23, yes 2 / no 8, yes 2 | Mistral-only collapse. |
 | `method_culture_sterilised` | not_stated 19, yes 6 / mixed | not_stated ✱ / mixed | Abstracts rarely state it; plausible. |
-| `country_named` | not stated 15, named 10 / named 9 | named ✱ / named ✱ | **Suspicious**: 25/25 abstracts "named" by qwen. Check against Q6a; if qwen fills in countries from world knowledge this is the failure the dev1 `location_text` + gazetteer path exists to prevent. |
+| `country_named` | not stated 15, named 10 / named 9, not stated 1 | not stated 16, named 9 / named 8, not stated 2 | **Corrected 2026-12-09.** The first version said qwen named a country on 25/25 abstracts. That was a bug in `v6_poc_summary.py`: qwen writes `not_stated`, mistral `not stated`, and the summary counted `not_stated` as a country. Against Bea's Q6a, qwen agrees on all 22 complete papers and mistral on 19 (`dev_scoring/README.md`). |
 | `biome_text` | [] in 24/25 / [] 5 of 10 | varied | Mistral abstract biome is effectively empty. |
 
 **Interaction fields** (pairs): none collapses. `fungal_lifestyle` is heavy on `unclear` (mistral
@@ -69,7 +69,8 @@ abstracts); v6 does not (it gives `cannot_tell`, `not_sterilised`, `no_check`, �
 **Verdict: GO.** The locked vocabulary is producible: valid JSON on > 99.7 % of calls, every field
 except the ones above takes several values. Nothing here argues for simplifying the workbook while
 reviewers annotate. Two things to check when the first 25 are scored: `ubiquity_claim` and
-`country_named` (qwen).
+`country_named` (qwen). (Scored 2026-12-09, `dev_scoring/`: the `country_named` flag was a summary bug,
+see the table; `ubiquity_claim` missed the one "yes" in Bea's 25, D025b, in both v6 arms.)
 
 ## 3. Q2 — does staging help? (arm 0 vs arm 1, same model)
 
@@ -252,8 +253,9 @@ Same model family, so close but not identical: different quantisation (AWQ vs Q4
 (xgrammar vs Ollama's grammar) change some answers, e.g. `text_status` now 19 complete / 5 not fungus /
 1 review. This arm therefore measures engine + quantisation together, not the engine alone.
 
-**Fields.** `country_named` is "named" for 35/35 papers again: a qwen trait on both engines, not an
-engine artefact. Check it against Bea's Q6a first. `ubiquity_claim` now has one "yes" on abstracts too.
+**Fields.** `country_named` (corrected 2026-12-09): named on 11 of 25 abstracts and 8 of 10 full texts,
+close to arm 2. The earlier "35/35 named" was the same `not_stated` counting bug as in §2.
+`ubiquity_claim` now has one "yes" on abstracts too.
 
 **Log check: no memory errors.** The job's check counted one line, but `server.log` has no line with
 "out of memory" or "CUDA error" (Bea, 2026-12-03): the check's bare `oom` pattern also matched words
