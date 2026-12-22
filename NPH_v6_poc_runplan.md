@@ -239,7 +239,7 @@ sbatch scripts/01_data_preproccessing/run_v6_parse.sbatch
 sbatch --job-name=v6_arm4 --gres=gpu:a100:1 --time=01:30:00 \
   --export=ALL,STEP=poc,ENGINE=vllm,MODEL=qwen2.5-32b-awq,ARM=arm4_v6poc2_qwen32b_vllm,MAX_LEN=20480,\
 SCHEMA=poc2,PARSE_CACHE=/scratch/bmb646/v6_parse_cache/dev_prefix25,\
-MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="source ~/venvs/vllm/bin/activate" \
+MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="export PATH=$HOME/venvs/vllm/bin:\$PATH" \
   scripts/01_data_preproccessing/run_v6_poc.sbatch
 ```
 
@@ -343,7 +343,7 @@ cd /scratch/bmb646/Endo_Review_2      # PARSE_CACHE from run_v6_parse.sbatch is 
 sbatch --job-name=v6_arm5 --gres=gpu:a100:1 --time=01:30:00 \
   --export=ALL,STEP=poc,ENGINE=vllm,MODEL=qwen3-32b-awq,ARM=arm5_v6poc2_qwen3_32b_vllm,MAX_LEN=20480,\
 SCHEMA=poc2,PARSE_CACHE=/scratch/bmb646/v6_parse_cache/dev_prefix25,\
-MODEL_PATH=/scratch/bmb646/hf/Qwen3-32B-AWQ,VLLM_SETUP="source ~/venvs/vllm/bin/activate" \
+MODEL_PATH=/scratch/bmb646/hf/Qwen3-32B-AWQ,VLLM_SETUP="export PATH=$HOME/venvs/vllm/bin:\$PATH" \
   scripts/01_data_preproccessing/run_v6_poc.sbatch
 # arm 6: MODEL=mistral-small-3.1-24b-w4a16, ARM=arm6_v6poc2_mistralsmall24b_vllm,
 #        MODEL_PATH=/scratch/bmb646/hf/Mistral-Small-3.1-24B-w4a16

@@ -104,7 +104,7 @@ and a shared copy may already exist.
    ```bash
    sbatch --job-name=v6_arm3 --gres=gpu:a100:1 --time=03:00:00 \
      --export=ALL,STEP=both,ENGINE=vllm,MODEL=qwen2.5-32b-awq,ARM=arm3_v6_qwen32b_vllm,MAX_LEN=20480,\
-   MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="source ~/venvs/vllm/bin/activate" \
+   MODEL_PATH=/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ,VLLM_SETUP="export PATH=$HOME/venvs/vllm/bin:\$PATH" \
      scripts/01_data_preproccessing/run_v6_poc.sbatch
    ```
    (For option B, `VLLM_SETUP` would wrap `vllm` in `apptainer exec --nv`. That needs a small sbatch
