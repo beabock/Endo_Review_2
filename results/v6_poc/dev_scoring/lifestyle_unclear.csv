@@ -5,3 +5,7 @@ arm,stage,model_pairs,model_unclear,bea_blocks,bea_unclear,matched_pairs,matched
 "arm 1 (v6, mistral)",full text,120,70,27,3,9,0,5,2
 "arm 2 (v6, qwen2.5:32b)",abstract,28,6,28,7,13,5,0,1
 "arm 2 (v6, qwen2.5:32b)",full text,77,37,27,3,12,1,1,1
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,31,11,28,7,18,6,3,1
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,80,30,27,3,4,1,0,0
+"arm 4 (as arm 3, schema poc2)",abstract,31,11,28,7,19,6,3,1
+"arm 4 (as arm 3, schema poc2)",full text,47,10,27,3,3,0,0,0

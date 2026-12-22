@@ -35,3 +35,27 @@ arm,reading_stage,field,accuracy,n_both_coded,n_matched,human_blank,model_blank
 "arm 2 (v6, qwen2.5:32b)",full text,evidence_basis_lifestyle,0.333,9.0,12,2,1
 "arm 2 (v6, qwen2.5:32b)",full text,fungal_lifestyle,0.667,12.0,12,0,0
 "arm 2 (v6, qwen2.5:32b)",full text,tissue,0.417,12.0,12,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,effect_on_host,0.667,18.0,18,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,evidence_basis,0.25,8.0,18,7,9
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,evidence_basis_effect,0.333,6.0,18,11,10
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,evidence_basis_lifestyle,0.125,8.0,18,7,9
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,fungal_lifestyle,0.5,18.0,18,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",abstract,tissue,0.722,18.0,18,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,effect_on_host,0.5,4.0,4,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,evidence_basis,1.0,3.0,4,1,1
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,evidence_basis_effect,,,4,4,2
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,evidence_basis_lifestyle,1.0,3.0,4,1,1
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,fungal_lifestyle,0.5,4.0,4,0,0
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,tissue,0.5,4.0,4,0,0
+"arm 4 (as arm 3, schema poc2)",abstract,effect_on_host,0.684,19.0,19,0,0
+"arm 4 (as arm 3, schema poc2)",abstract,evidence_basis,0.333,9.0,19,7,9
+"arm 4 (as arm 3, schema poc2)",abstract,evidence_basis_effect,0.667,3.0,19,12,14
+"arm 4 (as arm 3, schema poc2)",abstract,evidence_basis_lifestyle,0.111,9.0,19,7,9
+"arm 4 (as arm 3, schema poc2)",abstract,fungal_lifestyle,0.684,19.0,19,0,0
+"arm 4 (as arm 3, schema poc2)",abstract,tissue,0.684,19.0,19,0,0
+"arm 4 (as arm 3, schema poc2)",full text,effect_on_host,0.333,3.0,3,0,0
+"arm 4 (as arm 3, schema poc2)",full text,evidence_basis,1.0,3.0,3,0,0
+"arm 4 (as arm 3, schema poc2)",full text,evidence_basis_effect,1.0,2.0,3,1,1
+"arm 4 (as arm 3, schema poc2)",full text,evidence_basis_lifestyle,1.0,3.0,3,0,0
+"arm 4 (as arm 3, schema poc2)",full text,fungal_lifestyle,1.0,3.0,3,0,0
+"arm 4 (as arm 3, schema poc2)",full text,tissue,0.667,3.0,3,0,0

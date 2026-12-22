@@ -1,4 +1,4 @@
-# v6 PoC arms 0-2 vs Bea's DEV annotations (first 25 papers)
+# v6 PoC arms 0-4 vs Bea's DEV annotations (first 25 papers)
 
 Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. **Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement with a Claude-seeded, human-reviewed reference.
 
@@ -24,6 +24,18 @@ Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted).
 | arm 2 (v6, qwen2.5:32b) | text_status | full text | 10 | 8 |  |  |  |  |  |
 | arm 2 (v6, qwen2.5:32b) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
 | arm 2 (v6, qwen2.5:32b) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | country_named | abstract | 14 | 12 | 6.0 | 8.0 | 2.0 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | text_status | abstract | 15 | 13 |  |  |  |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | text_status | full text | 10 | 7 |  |  |  |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | ubiquity_claim | abstract | 14 | 13 |  |  |  |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 4 (as arm 3, schema poc2) | country_named | abstract | 14 | 12 | 6.0 | 8.0 | 2.0 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | text_status | abstract | 15 | 15 |  |  |  |  |  |
+| arm 4 (as arm 3, schema poc2) | text_status | full text | 10 | 9 |  |  |  |  |  |
+| arm 4 (as arm 3, schema poc2) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
+| arm 4 (as arm 3, schema poc2) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
 
 Values seen (text_status, ubiquity_claim):
 
@@ -39,6 +51,14 @@ Values seen (text_status, ubiquity_claim):
 | arm 2 (v6, qwen2.5:32b) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 10} |
 | arm 2 (v6, qwen2.5:32b) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
 | arm 2 (v6, qwen2.5:32b) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 12, 'not_fungus_in_plant_study': 2, 'review_or_compilation': 1} |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 9, 'not_fungus_in_plant_study': 1} |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | ubiquity_claim | abstract | {'no': 14} | {'no': 13, 'yes': 1} |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 4 (as arm 3, schema poc2) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 14, 'not_fungus_in_plant_study': 1} |
+| arm 4 (as arm 3, schema poc2) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 7, 'not_fungus_in_plant_study': 3} |
+| arm 4 (as arm 3, schema poc2) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
+| arm 4 (as arm 3, schema poc2) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
 
 ### Lifestyle 'unclear'
 
@@ -50,6 +70,10 @@ Values seen (text_status, ubiquity_claim):
 | arm 1 (v6, mistral) | full text | 120 | 70 | 27 | 3 | 9 | 0 | 5 | 2 |
 | arm 2 (v6, qwen2.5:32b) | abstract | 28 | 6 | 28 | 7 | 13 | 5 | 0 | 1 |
 | arm 2 (v6, qwen2.5:32b) | full text | 77 | 37 | 27 | 3 | 12 | 1 | 1 | 1 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | 31 | 11 | 28 | 7 | 18 | 6 | 3 | 1 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | 80 | 30 | 27 | 3 | 4 | 1 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | abstract | 31 | 11 | 28 | 7 | 19 | 6 | 3 | 1 |
+| arm 4 (as arm 3, schema poc2) | full text | 47 | 10 | 27 | 3 | 3 | 0 | 0 | 0 |
 
 Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares have different bases. The matched-pair columns compare like with like.
 
@@ -87,17 +111,34 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 2 (v6, qwen2.5:32b) | D003a | abstract | text_status | complete | not_fungus_in_plant_study |
 | arm 2 (v6, qwen2.5:32b) | D004b | full text | text_status | not_fungus_in_plant_study | complete |
 | arm 2 (v6, qwen2.5:32b) | D025b | full text | ubiquity_claim | yes | no |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D002b | full text | text_status | not_fungus_in_plant_study | complete |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D003a | abstract | text_status | complete | not_fungus_in_plant_study |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D004b | full text | text_status | not_fungus_in_plant_study | complete |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D006a | abstract | text_status | complete | review_or_compilation |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D006a | abstract | ubiquity_claim | no | yes |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D018b | full text | text_status | complete | not_fungus_in_plant_study |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D020a | abstract | country_named | not stated | United States |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | D025b | full text | ubiquity_claim | yes | no |
+| arm 4 (as arm 3, schema poc2) | D018b | full text | text_status | complete | not_fungus_in_plant_study |
+| arm 4 (as arm 3, schema poc2) | D020a | abstract | country_named | not stated | United States |
+| arm 4 (as arm 3, schema poc2) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 4 (as arm 3, schema poc2) | D025b | full text | ubiquity_claim | yes | no |
 
 ## 2. Pairs (precision / recall / F1, genus-level pair key)
 
-| arm | reading_stage | tp | fp | fn | precision | recall | f1 | species_level_tp |
-|---|---|---|---|---|---|---|---|---|
-| arm 0 (v5, mistral) | abstract | 9 | 10 | 15 | 0.474 | 0.375 | 0.419 | 8 |
-| arm 0 (v5, mistral) | full text | 7 | 66 | 18 | 0.096 | 0.28 | 0.143 | 4 |
-| arm 1 (v6, mistral) | abstract | 12 | 12 | 12 | 0.5 | 0.5 | 0.5 | 8 |
-| arm 1 (v6, mistral) | full text | 8 | 43 | 17 | 0.157 | 0.32 | 0.211 | 8 |
-| arm 2 (v6, qwen2.5:32b) | abstract | 12 | 4 | 12 | 0.75 | 0.5 | 0.6 | 8 |
-| arm 2 (v6, qwen2.5:32b) | full text | 11 | 19 | 14 | 0.367 | 0.44 | 0.4 | 8 |
+| arm | reading_stage | tp | fp | fn | precision | recall | f1 | species_level_tp | n_papers | precision_lo | precision_hi | recall_lo | recall_hi | f1_lo | f1_hi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| arm 0 (v5, mistral) | abstract | 9 | 10 | 15 | 0.474 | 0.375 | 0.419 | 8 | 10 | 0.235 | 0.933 | 0.206 | 0.688 | 0.235 | 0.733 |
+| arm 0 (v5, mistral) | full text | 7 | 66 | 18 | 0.096 | 0.28 | 0.143 | 4 | 8 | 0.021 | 0.345 | 0.04 | 0.6 | 0.031 | 0.357 |
+| arm 1 (v6, mistral) | abstract | 12 | 12 | 12 | 0.5 | 0.5 | 0.5 | 8 | 10 | 0.263 | 0.842 | 0.333 | 0.722 | 0.305 | 0.735 |
+| arm 1 (v6, mistral) | full text | 8 | 43 | 17 | 0.157 | 0.32 | 0.211 | 8 | 8 | 0.043 | 0.455 | 0.107 | 0.615 | 0.065 | 0.449 |
+| arm 2 (v6, qwen2.5:32b) | abstract | 12 | 4 | 12 | 0.75 | 0.5 | 0.6 | 8 | 10 | 0.417 | 0.938 | 0.25 | 0.75 | 0.32 | 0.816 |
+| arm 2 (v6, qwen2.5:32b) | full text | 11 | 19 | 14 | 0.367 | 0.44 | 0.4 | 8 | 8 | 0.1 | 0.812 | 0.15 | 0.727 | 0.128 | 0.71 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | 15 | 7 | 9 | 0.682 | 0.625 | 0.652 | 15 | 10 | 0.4 | 0.882 | 0.333 | 0.889 | 0.364 | 0.857 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | 4 | 24 | 21 | 0.143 | 0.16 | 0.151 | 4 | 8 | 0.0 | 0.546 | 0.0 | 0.391 | 0.0 | 0.4 |
+| arm 4 (as arm 3, schema poc2) | abstract | 16 | 6 | 8 | 0.727 | 0.667 | 0.696 | 16 | 10 | 0.476 | 0.929 | 0.381 | 0.933 | 0.45 | 0.895 |
+| arm 4 (as arm 3, schema poc2) | full text | 3 | 3 | 22 | 0.5 | 0.12 | 0.194 | 3 | 8 | 0.0 | 1.0 | 0.0 | 0.35 | 0.0 | 0.483 |
 
 ## 3. Fields on matched pairs (accuracy where both sides coded)
 
@@ -139,92 +180,172 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 2 (v6, qwen2.5:32b) | full text | evidence_basis_lifestyle | 0.333 | 9.0 | 12 | 2 | 1 |
 | arm 2 (v6, qwen2.5:32b) | full text | fungal_lifestyle | 0.667 | 12.0 | 12 | 0 | 0 |
 | arm 2 (v6, qwen2.5:32b) | full text | tissue | 0.417 | 12.0 | 12 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | effect_on_host | 0.667 | 18.0 | 18 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | evidence_basis | 0.25 | 8.0 | 18 | 7 | 9 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | evidence_basis_effect | 0.333 | 6.0 | 18 | 11 | 10 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | evidence_basis_lifestyle | 0.125 | 8.0 | 18 | 7 | 9 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | fungal_lifestyle | 0.5 | 18.0 | 18 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | tissue | 0.722 | 18.0 | 18 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | effect_on_host | 0.5 | 4.0 | 4 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | evidence_basis | 1.0 | 3.0 | 4 | 1 | 1 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | evidence_basis_effect |  |  | 4 | 4 | 2 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | evidence_basis_lifestyle | 1.0 | 3.0 | 4 | 1 | 1 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | fungal_lifestyle | 0.5 | 4.0 | 4 | 0 | 0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | tissue | 0.5 | 4.0 | 4 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | abstract | effect_on_host | 0.684 | 19.0 | 19 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | abstract | evidence_basis | 0.333 | 9.0 | 19 | 7 | 9 |
+| arm 4 (as arm 3, schema poc2) | abstract | evidence_basis_effect | 0.667 | 3.0 | 19 | 12 | 14 |
+| arm 4 (as arm 3, schema poc2) | abstract | evidence_basis_lifestyle | 0.111 | 9.0 | 19 | 7 | 9 |
+| arm 4 (as arm 3, schema poc2) | abstract | fungal_lifestyle | 0.684 | 19.0 | 19 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | abstract | tissue | 0.684 | 19.0 | 19 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | full text | effect_on_host | 0.333 | 3.0 | 3 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | full text | evidence_basis | 1.0 | 3.0 | 3 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | full text | evidence_basis_effect | 1.0 | 2.0 | 3 | 1 | 1 |
+| arm 4 (as arm 3, schema poc2) | full text | evidence_basis_lifestyle | 1.0 | 3.0 | 3 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | full text | fungal_lifestyle | 1.0 | 3.0 | 3 | 0 | 0 |
+| arm 4 (as arm 3, schema poc2) | full text | tissue | 0.667 | 3.0 | 3 | 0 | 0 |
 
 ## 4. Paper-level fields (accuracy where both answered)
 
-| arm | reading_stage | field | n_papers | both_answered | accuracy | human_blank | model_blank |
-|---|---|---|---|---|---|---|---|
-| arm 0 (v5, mistral) | abstract | q1 | 14 | 13 | 1.0 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | primary_aim | 14 | 13 | 0.077 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | fungus_source | 14 | 0 |  | 0.0 | 14.0 |
-| arm 0 (v5, mistral) | abstract | language | 14 | 13 | 1.0 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | uncultured_taxa | 14 | 5 | 1.0 | 0.0 | 9.0 |
-| arm 0 (v5, mistral) | abstract | strain_variation | 14 | 5 | 0.4 | 0.0 | 9.0 |
-| arm 0 (v5, mistral) | abstract | sterilisation_checked | 14 | 13 | 0.154 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | biome | 14 | 13 | 0.462 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | n_pairs | 14 | 13 | 0.462 | 0.0 | 1.0 |
-| arm 0 (v5, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.333 |  |  |
-| arm 0 (v5, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.417 |  |  |
-| arm 0 (v5, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.833 |  |  |
-| arm 0 (v5, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 |  |  |
-| arm 0 (v5, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.667 |  |  |
-| arm 0 (v5, mistral) | full text | q1 | 8 | 8 | 0.875 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | fungus_source | 8 | 0 |  | 0.0 | 8.0 |
-| arm 0 (v5, mistral) | full text | language | 8 | 8 | 1.0 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | uncultured_taxa | 8 | 8 | 0.75 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | strain_variation | 8 | 8 | 0.625 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | sterilisation_checked | 8 | 8 | 0.25 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | biome | 8 | 8 | 0.0 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.0 |
-| arm 0 (v5, mistral) | full text | method: culture_sterilised | 8 | 8 | 0.5 |  |  |
-| arm 0 (v5, mistral) | full text | method: microscopy_in_tissue | 8 | 8 | 0.25 |  |  |
-| arm 0 (v5, mistral) | full text | method: direct_sequencing | 8 | 8 | 0.5 |  |  |
-| arm 0 (v5, mistral) | full text | method: isolate_id_sequencing | 8 | 8 | 0.75 |  |  |
-| arm 0 (v5, mistral) | full text | method: resynthesis_inoculation | 8 | 8 | 0.875 |  |  |
-| arm 1 (v6, mistral) | abstract | q1 | 14 | 14 | 1.0 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | primary_aim | 14 | 14 | 0.0 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | fungus_source | 14 | 14 | 0.5 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | language | 14 | 14 | 1.0 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | uncultured_taxa | 14 | 14 | 0.857 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | strain_variation | 14 | 14 | 0.071 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | sterilisation_checked | 14 | 14 | 0.143 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | biome | 14 | 0 |  | 0.0 | 14.0 |
-| arm 1 (v6, mistral) | abstract | n_pairs | 14 | 14 | 0.357 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.5 |  |  |
-| arm 1 (v6, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.667 |  |  |
-| arm 1 (v6, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.25 |  |  |
-| arm 1 (v6, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 |  |  |
-| arm 1 (v6, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.833 |  |  |
-| arm 1 (v6, mistral) | full text | q1 | 8 | 8 | 1.0 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | fungus_source | 8 | 8 | 0.25 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | language | 8 | 8 | 0.875 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | uncultured_taxa | 8 | 8 | 0.75 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | strain_variation | 8 | 8 | 0.375 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | sterilisation_checked | 8 | 8 | 0.25 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | biome | 8 | 4 | 0.0 | 0.0 | 4.0 |
-| arm 1 (v6, mistral) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.0 |
-| arm 1 (v6, mistral) | full text | method: culture_sterilised | 8 | 7 | 0.714 |  |  |
-| arm 1 (v6, mistral) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 |  |  |
-| arm 1 (v6, mistral) | full text | method: direct_sequencing | 8 | 7 | 0.286 |  |  |
-| arm 1 (v6, mistral) | full text | method: isolate_id_sequencing | 8 | 7 | 0.714 |  |  |
-| arm 1 (v6, mistral) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | q1 | 14 | 14 | 0.929 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | primary_aim | 14 | 14 | 0.071 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | fungus_source | 14 | 14 | 0.714 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | language | 14 | 14 | 1.0 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | strain_variation | 14 | 14 | 0.429 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | sterilisation_checked | 14 | 14 | 0.357 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | biome | 14 | 14 | 0.571 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | n_pairs | 14 | 14 | 0.5 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: culture_sterilised | 14 | 9 | 0.222 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.667 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: direct_sequencing | 14 | 9 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.333 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: resynthesis_inoculation | 14 | 9 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | q1 | 8 | 8 | 1.0 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | primary_aim | 8 | 8 | 0.25 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | fungus_source | 8 | 8 | 0.625 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | language | 8 | 8 | 0.875 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | uncultured_taxa | 8 | 8 | 1.0 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | strain_variation | 8 | 8 | 0.625 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | sterilisation_checked | 8 | 8 | 0.5 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | biome | 8 | 8 | 0.75 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.0 |
-| arm 2 (v6, qwen2.5:32b) | full text | method: culture_sterilised | 8 | 7 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | method: direct_sequencing | 8 | 7 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | method: isolate_id_sequencing | 8 | 7 | 0.286 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 |  |  |
+| arm | reading_stage | field | n_papers | both_answered | accuracy | accuracy_lo | accuracy_hi | human_blank | model_blank |
+|---|---|---|---|---|---|---|---|---|---|
+| arm 0 (v5, mistral) | abstract | q1 | 14 | 13 | 1.0 | 0.772 | 1.0 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | primary_aim | 14 | 13 | 0.077 | 0.014 | 0.333 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | fungus_source | 14 | 0 |  |  |  | 0.0 | 14.0 |
+| arm 0 (v5, mistral) | abstract | language | 14 | 13 | 1.0 | 0.772 | 1.0 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | uncultured_taxa | 14 | 5 | 1.0 | 0.566 | 1.0 | 0.0 | 9.0 |
+| arm 0 (v5, mistral) | abstract | strain_variation | 14 | 5 | 0.4 | 0.118 | 0.769 | 0.0 | 9.0 |
+| arm 0 (v5, mistral) | abstract | sterilisation_checked | 14 | 13 | 0.154 | 0.043 | 0.422 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | biome | 14 | 13 | 0.462 | 0.232 | 0.709 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | n_pairs | 14 | 13 | 0.462 | 0.232 | 0.709 | 0.0 | 1.0 |
+| arm 0 (v5, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.333 | 0.138 | 0.609 |  |  |
+| arm 0 (v5, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.417 | 0.193 | 0.68 |  |  |
+| arm 0 (v5, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.833 | 0.552 | 0.953 |  |  |
+| arm 0 (v5, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 | 0.646 | 0.985 |  |  |
+| arm 0 (v5, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.667 | 0.391 | 0.862 |  |  |
+| arm 0 (v5, mistral) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | fungus_source | 8 | 0 |  |  |  | 0.0 | 8.0 |
+| arm 0 (v5, mistral) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | uncultured_taxa | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | strain_variation | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | sterilisation_checked | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | biome | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 0 (v5, mistral) | full text | method: culture_sterilised | 8 | 8 | 0.5 | 0.215 | 0.785 |  |  |
+| arm 0 (v5, mistral) | full text | method: microscopy_in_tissue | 8 | 8 | 0.25 | 0.071 | 0.591 |  |  |
+| arm 0 (v5, mistral) | full text | method: direct_sequencing | 8 | 8 | 0.5 | 0.215 | 0.785 |  |  |
+| arm 0 (v5, mistral) | full text | method: isolate_id_sequencing | 8 | 8 | 0.75 | 0.409 | 0.929 |  |  |
+| arm 0 (v5, mistral) | full text | method: resynthesis_inoculation | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
+| arm 1 (v6, mistral) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | primary_aim | 14 | 14 | 0.0 | 0.0 | 0.215 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | fungus_source | 14 | 14 | 0.5 | 0.268 | 0.732 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | uncultured_taxa | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | strain_variation | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | sterilisation_checked | 14 | 14 | 0.143 | 0.04 | 0.399 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | biome | 14 | 0 |  |  |  | 0.0 | 14.0 |
+| arm 1 (v6, mistral) | abstract | n_pairs | 14 | 14 | 0.357 | 0.163 | 0.612 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.5 | 0.254 | 0.746 |  |  |
+| arm 1 (v6, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.667 | 0.391 | 0.862 |  |  |
+| arm 1 (v6, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.25 | 0.089 | 0.532 |  |  |
+| arm 1 (v6, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 | 0.646 | 0.985 |  |  |
+| arm 1 (v6, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.833 | 0.552 | 0.953 |  |  |
+| arm 1 (v6, mistral) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | fungus_source | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | language | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | uncultured_taxa | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | strain_variation | 8 | 8 | 0.375 | 0.137 | 0.694 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | sterilisation_checked | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | biome | 8 | 4 | 0.0 | 0.0 | 0.49 | 0.0 | 4.0 |
+| arm 1 (v6, mistral) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 1 (v6, mistral) | full text | method: culture_sterilised | 8 | 7 | 0.714 | 0.359 | 0.918 |  |  |
+| arm 1 (v6, mistral) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
+| arm 1 (v6, mistral) | full text | method: direct_sequencing | 8 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 1 (v6, mistral) | full text | method: isolate_id_sequencing | 8 | 7 | 0.714 | 0.359 | 0.918 |  |  |
+| arm 1 (v6, mistral) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | q1 | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | fungus_source | 14 | 14 | 0.714 | 0.454 | 0.883 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | strain_variation | 14 | 14 | 0.429 | 0.214 | 0.674 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | sterilisation_checked | 14 | 14 | 0.357 | 0.163 | 0.612 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | biome | 14 | 14 | 0.571 | 0.326 | 0.786 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | n_pairs | 14 | 14 | 0.5 | 0.268 | 0.732 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: culture_sterilised | 14 | 9 | 0.222 | 0.063 | 0.547 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.667 | 0.354 | 0.879 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.333 | 0.121 | 0.646 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: resynthesis_inoculation | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | primary_aim | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | language | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | uncultured_taxa | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | strain_variation | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | sterilisation_checked | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | biome | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 2 (v6, qwen2.5:32b) | full text | method: culture_sterilised | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | method: direct_sequencing | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | method: isolate_id_sequencing | 8 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | q1 | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | fungus_source | 14 | 14 | 0.714 | 0.454 | 0.883 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | strain_variation | 14 | 14 | 0.571 | 0.326 | 0.786 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | sterilisation_checked | 14 | 14 | 0.5 | 0.268 | 0.732 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | biome | 14 | 13 | 0.769 | 0.497 | 0.918 | 0.0 | 1.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | n_pairs | 14 | 14 | 0.429 | 0.214 | 0.674 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: culture_sterilised | 14 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: microscopy_in_tissue | 14 | 7 | 0.714 | 0.359 | 0.918 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: direct_sequencing | 14 | 7 | 0.857 | 0.487 | 0.974 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: isolate_id_sequencing | 14 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: resynthesis_inoculation | 14 | 7 | 0.857 | 0.487 | 0.974 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | primary_aim | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | uncultured_taxa | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | strain_variation | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | sterilisation_checked | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | biome | 8 | 7 | 0.429 | 0.158 | 0.75 | 0.0 | 1.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: culture_sterilised | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: microscopy_in_tissue | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: direct_sequencing | 8 | 4 | 0.75 | 0.301 | 0.954 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: isolate_id_sequencing | 8 | 4 | 0.25 | 0.046 | 0.699 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: resynthesis_inoculation | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | fungus_source | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | strain_variation | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | sterilisation_checked | 14 | 14 | 0.786 | 0.524 | 0.924 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | biome | 14 | 14 | 0.5 | 0.268 | 0.732 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | n_pairs | 14 | 14 | 0.429 | 0.214 | 0.674 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | abstract | method: culture_sterilised | 14 | 9 | 0.556 | 0.267 | 0.811 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.778 | 0.453 | 0.937 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.444 | 0.189 | 0.733 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | method: resynthesis_inoculation | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | uncultured_taxa | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | strain_variation | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | sterilisation_checked | 8 | 8 | 0.375 | 0.137 | 0.694 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | biome | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | n_pairs | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 4 (as arm 3, schema poc2) | full text | method: culture_sterilised | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | method: microscopy_in_tissue | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | method: isolate_id_sequencing | 8 | 5 | 0.2 | 0.036 | 0.624 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |

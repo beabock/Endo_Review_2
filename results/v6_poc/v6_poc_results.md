@@ -267,3 +267,27 @@ be a cheap Ollama arm first.
 
 Design-doc sections updated for schema dev1 (geography + host records): header, §0 row 5, §2 S6,
 §3 diagram, §3.1, §3.2, §3.5, §4, §8 note, §10.6; for S1: §0 note, §2 S1, §6.2 R2, §10.1.
+
+## 9. Arm 4: same model as arm 3, with the December 9 fixes (added 2026-12-22)
+
+Job 34852162, one A100-PCIE-40GB, schema `poc2`. 25 of 25 abstracts and 10 of 10 full texts, no failed
+calls. Scored in `dev_scoring/`. Descriptive only, against the Claude-seeded DEV reference.
+
+| | arm 3 | arm 4 |
+|---|---|---|
+| Study type (`text_status`) right, abstracts / full text | 13 of 15 / 7 of 10 | 15 of 15 / 9 of 10 |
+| Pair F1, abstracts (95 % interval) | 0.65 (0.36 to 0.86) | 0.70 (0.45 to 0.90) |
+| Pair F1, full text (95 % interval) | 0.15 (0.00 to 0.40) | 0.19 (0.00 to 0.48) |
+| Reference fungi found, host ignored, abstracts | 17 of 18 | 17 of 18 |
+| Reference fungi found, host ignored, full text | 17 of 25 | 11 of 25 |
+| Fungus-host entries found in Stage 2, full text | 202 | 47 |
+| GPU seconds per abstract / full text | 4.3 / 50.3 | 4.4 / 27.0 |
+
+- **The gate fix worked.** The one wrong call left is D018b (*Aspergillus* from *Eugenia uniflora*, tested for
+  enzyme inhibitors): marked "not a fungus-in-plant study", so the paper would be dropped.
+- **Packing lost fungi.** Stage 2 now reads windows of about 20,000 characters and lists only a few names
+  from each. D021b went from 7 fungi to 1, D025b from 28 to 6, D012b from 75 to 18, D007b from 50 to 15.
+  Arm 4 should not be used for full texts as it is. The other changes ran in the same job, so packing is
+  the likely cause and not a proven one; a run with smaller windows would show it.
+- **Hosts are the other half of the full-text problem, in both arms.** The fungus is often right and the
+  host is "not stated", a common name ("hybrid poplars (Populus nigra x ...)") or an abbreviation.

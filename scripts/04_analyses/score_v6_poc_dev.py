@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the v6 PoC arms 0-2 on the first 25 DEV papers against Bea's DEV workbook.
+"""Score the v6 PoC arms 0-4 on the first 25 DEV papers against Bea's DEV workbook.
 
 DESCRIPTIVE ONLY: 25 papers (15 abstract rows + 10 full-text rows) cannot rank models (PoC plan
 section 1). The output describes what each arm got right and wrong; it does not pick a winner.
@@ -41,7 +41,9 @@ REF = ROOT / "results" / "manual_validation" / "dev_set" / "devset_bea.xlsx"
 DEV = ROOT / "results" / "manual_validation" / "dev_set" / "dev_set_selected.csv"
 ARMS = [("arm 0 (v5, mistral)", "arm0_v5_mistral_*", "v5"),
         ("arm 1 (v6, mistral)", "arm1_v6_mistral_*", "v6"),
-        ("arm 2 (v6, qwen2.5:32b)", "arm2_v6_qwen32b_*", "v6")]
+        ("arm 2 (v6, qwen2.5:32b)", "arm2_v6_qwen32b_*", "v6"),
+        ("arm 3 (v6, qwen2.5-32b AWQ, vLLM)", "arm3_v6_qwen32b_vllm_*", "v6"),
+        ("arm 4 (as arm 3, schema poc2)", "arm4_v6poc2_qwen32b_vllm_*", "v6")]
 NOT_NAMED = {"", "not stated", "not_stated", "none", "unclear", "nan", "na", "n/a", "not stated in text"}
 
 
@@ -256,7 +258,7 @@ def run(out_root: Path, arms=ARMS, fake: dict | None = None) -> int:
     pf.to_csv(out_root / "paper_field_agreement.csv", index=False)
 
     dis = det[(det.get("agree") == False) & det["check"].notna()]  # noqa: E712
-    L_ = ["# v6 PoC arms 0-2 vs Bea's DEV annotations (first 25 papers)\n",
+    L_ = ["# v6 PoC arms 0-4 vs Bea's DEV annotations (first 25 papers)\n",
           "Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. "
           "**Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV "
           "annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement "

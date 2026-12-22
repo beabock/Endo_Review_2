@@ -184,3 +184,141 @@ arm,row_id,stage,check,bea,model,agree,bea_named,model_named
 "arm 2 (v6, qwen2.5:32b)",D025b,full text,text_status,complete,complete,True,,
 "arm 2 (v6, qwen2.5:32b)",D025b,full text,ubiquity_claim,yes,no,False,,
 "arm 2 (v6, qwen2.5:32b)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D001a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D002b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D003a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D003a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D004b,full text,text_status,not_fungus_in_plant_study,complete,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D005a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D005a,abstract,country_named,Malaysia,Malaysia,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D006a,abstract,text_status,complete,review_or_compilation,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D006a,abstract,ubiquity_claim,no,yes,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D006a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D007b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D008a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D009a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D009a,abstract,country_named,United States,United States,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D010a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D010a,abstract,country_named,China,China,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D011a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D011a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D012b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D012b,full text,country_named,India,India,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D013b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D013b,full text,country_named,China,China,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D014b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D014b,full text,country_named,India,India,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D015a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D015a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D016b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D018b,full text,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D018b,full text,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D019a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D019a,abstract,country_named,United States,United States,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D020a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D020a,abstract,country_named,not stated,United States,False,False,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D021b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D022a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D022a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D023a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D023a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D024a,abstract,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D025b,full text,text_status,complete,complete,True,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 3 (v6, qwen2.5-32b AWQ, vLLM)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 4 (as arm 3, schema poc2)",D001a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 4 (as arm 3, schema poc2)",D002b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 4 (as arm 3, schema poc2)",D003a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D003a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D004b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 4 (as arm 3, schema poc2)",D005a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D005a,abstract,country_named,Malaysia,West Malaysia,True,True,True
+"arm 4 (as arm 3, schema poc2)",D006a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D006a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D006a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D007b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 4 (as arm 3, schema poc2)",D008a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 4 (as arm 3, schema poc2)",D009a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D009a,abstract,country_named,United States,United States,True,True,True
+"arm 4 (as arm 3, schema poc2)",D010a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D010a,abstract,country_named,China,China,True,True,True
+"arm 4 (as arm 3, schema poc2)",D011a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D011a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D012b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D012b,full text,country_named,India,India,True,True,True
+"arm 4 (as arm 3, schema poc2)",D013b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D013b,full text,country_named,China,China,True,True,True
+"arm 4 (as arm 3, schema poc2)",D014b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D014b,full text,country_named,India,India,True,True,True
+"arm 4 (as arm 3, schema poc2)",D015a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D015a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D016b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 4 (as arm 3, schema poc2)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 4 (as arm 3, schema poc2)",D018b,full text,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 4 (as arm 3, schema poc2)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D018b,full text,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D019a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D019a,abstract,country_named,United States,United States,True,True,True
+"arm 4 (as arm 3, schema poc2)",D020a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D020a,abstract,country_named,not stated,United States,False,False,True
+"arm 4 (as arm 3, schema poc2)",D021b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 4 (as arm 3, schema poc2)",D022a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D022a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D023a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D023a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 4 (as arm 3, schema poc2)",D024a,abstract,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 4 (as arm 3, schema poc2)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 4 (as arm 3, schema poc2)",D025b,full text,text_status,complete,complete,True,,
+"arm 4 (as arm 3, schema poc2)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 4 (as arm 3, schema poc2)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True

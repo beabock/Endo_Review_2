@@ -1,29 +1,29 @@
-reading_stage,field,n_papers,both_answered,accuracy,human_blank,model_blank
-abstract,q1,14,14,0.929,0.0,0.0
-abstract,primary_aim,14,14,0.071,0.0,0.0
-abstract,fungus_source,14,14,0.714,0.0,0.0
-abstract,language,14,14,1.0,0.0,0.0
-abstract,uncultured_taxa,14,14,0.929,0.0,0.0
-abstract,strain_variation,14,14,0.429,0.0,0.0
-abstract,sterilisation_checked,14,14,0.357,0.0,0.0
-abstract,biome,14,14,0.571,0.0,0.0
-abstract,n_pairs,14,14,0.5,0.0,0.0
-abstract,method: culture_sterilised,14,9,0.222,,
-abstract,method: microscopy_in_tissue,14,9,0.667,,
-abstract,method: direct_sequencing,14,9,1.0,,
-abstract,method: isolate_id_sequencing,14,9,0.333,,
-abstract,method: resynthesis_inoculation,14,9,1.0,,
-full text,q1,8,8,1.0,0.0,0.0
-full text,primary_aim,8,8,0.25,0.0,0.0
-full text,fungus_source,8,8,0.625,0.0,0.0
-full text,language,8,8,0.875,0.0,0.0
-full text,uncultured_taxa,8,8,1.0,0.0,0.0
-full text,strain_variation,8,8,0.625,0.0,0.0
-full text,sterilisation_checked,8,8,0.5,0.0,0.0
-full text,biome,8,8,0.75,0.0,0.0
-full text,n_pairs,8,8,0.0,0.0,0.0
-full text,method: culture_sterilised,8,7,1.0,,
-full text,method: microscopy_in_tissue,8,7,0.857,,
-full text,method: direct_sequencing,8,7,1.0,,
-full text,method: isolate_id_sequencing,8,7,0.286,,
-full text,method: resynthesis_inoculation,8,7,1.0,,
+reading_stage,field,n_papers,both_answered,accuracy,accuracy_lo,accuracy_hi,human_blank,model_blank
+abstract,q1,14,14,0.929,0.685,0.987,0.0,0.0
+abstract,primary_aim,14,14,0.071,0.013,0.315,0.0,0.0
+abstract,fungus_source,14,14,0.714,0.454,0.883,0.0,0.0
+abstract,language,14,14,1.0,0.785,1.0,0.0,0.0
+abstract,uncultured_taxa,14,14,0.929,0.685,0.987,0.0,0.0
+abstract,strain_variation,14,14,0.429,0.214,0.674,0.0,0.0
+abstract,sterilisation_checked,14,14,0.357,0.163,0.612,0.0,0.0
+abstract,biome,14,14,0.571,0.326,0.786,0.0,0.0
+abstract,n_pairs,14,14,0.5,0.268,0.732,0.0,0.0
+abstract,method: culture_sterilised,14,9,0.222,0.063,0.547,,
+abstract,method: microscopy_in_tissue,14,9,0.667,0.354,0.879,,
+abstract,method: direct_sequencing,14,9,1.0,0.701,1.0,,
+abstract,method: isolate_id_sequencing,14,9,0.333,0.121,0.646,,
+abstract,method: resynthesis_inoculation,14,9,1.0,0.701,1.0,,
+full text,q1,8,8,1.0,0.676,1.0,0.0,0.0
+full text,primary_aim,8,8,0.25,0.071,0.591,0.0,0.0
+full text,fungus_source,8,8,0.625,0.306,0.863,0.0,0.0
+full text,language,8,8,0.875,0.529,0.978,0.0,0.0
+full text,uncultured_taxa,8,8,1.0,0.676,1.0,0.0,0.0
+full text,strain_variation,8,8,0.625,0.306,0.863,0.0,0.0
+full text,sterilisation_checked,8,8,0.5,0.215,0.785,0.0,0.0
+full text,biome,8,8,0.75,0.409,0.929,0.0,0.0
+full text,n_pairs,8,8,0.0,0.0,0.324,0.0,0.0
+full text,method: culture_sterilised,8,7,1.0,0.646,1.0,,
+full text,method: microscopy_in_tissue,8,7,0.857,0.487,0.974,,
+full text,method: direct_sequencing,8,7,1.0,0.646,1.0,,
+full text,method: isolate_id_sequencing,8,7,0.286,0.082,0.641,,
+full text,method: resynthesis_inoculation,8,7,1.0,0.646,1.0,,
