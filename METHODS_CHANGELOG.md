@@ -17,6 +17,10 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 - Full texts: the model now gets the whole methods section, including subsections.
 - New prompt wording for fungus source, strain variation, biome, sterilisation check and methods.
   `primary_aim` is unchanged. Details: `results/v6_poc/v6_poc_results.md`, section 11.
+- Decision (Bea): fungi isolated from plant tissue count as "cultured" even when the text does not mention
+  surface-sterilising; sterilisation is recorded in its own question. In the paper, describe this category as
+  "cultured from plant tissue", not "from surface-sterilised tissue". The reviewer guide and column title
+  still say "surface-sterilised", so reviewers may have answered more strictly; check this when scoring.
 - To do: arm 6 on the 25 DEV papers.
 
 ## 2026-12-22: v6 pipeline 0.3 (after arm 4)

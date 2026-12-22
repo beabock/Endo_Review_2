@@ -349,7 +349,7 @@ Every disagreement in arm 5 was read against the abstract or the quote. `primary
 | Biome | The model wrote labels instead of the paper's words, missed crop fields, and guessed from the plant | Copies the place words first; clearer crop, "forest" and "other" rules |
 | Strain variation | Different species, or a list of isolates, counted as strain differences | Only differences within one species |
 | Fungus source | Natural infection in plots read as "isolated here" | "Not stated" unless the text says so |
-| Cultured from tissue | Abstracts that say "isolated from leaves" were "not stated" | Counts as yes, as in the DEV reference (Bea to confirm) |
+| Cultured from tissue | Abstracts that say "isolated from leaves" were "not stated" | Counts as yes, as in the DEV reference (confirmed by Bea, 2026-12-22) |
 
 Checked on the open-access PDFs of D021b and D007b: before, the "methods" text was the first 24,000 characters
 of the paper; now it is the methods section (13,567 and 13,921 characters). D018b had received about 4,000
