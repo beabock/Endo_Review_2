@@ -17,10 +17,7 @@ suppressPackageStartupMessages({
 source("scripts/05_plotting/theme_utils.R")
 source("scripts/utils/biogeographic_mapping.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_year.csv"
-if (!file.exists(INPUT_FILE)) {
-  INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
-}
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 
 OUTPUT_DIR <- "results/biome_analysis"
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)

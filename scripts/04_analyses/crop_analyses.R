@@ -10,7 +10,7 @@ library(scales)
 
 source("scripts/utils/pipeline_helpers.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 OUTPUT_DIR <- "results/crop_analysis"
 
 if (!dir.exists(OUTPUT_DIR)) {

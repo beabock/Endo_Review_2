@@ -10,7 +10,7 @@ library(scales)
 
 source("scripts/utils/pipeline_helpers.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 PBDB_FILE <- "data/Reference_datasets/pbdb_all.csv"
 OUTPUT_DIR <- "results/taxonomy_analysis"
 

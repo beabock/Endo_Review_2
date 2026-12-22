@@ -7,13 +7,11 @@ library(dplyr)
 library(readr)
 library(stringr)
 
-INPUT_YEAR <- "data/Ollama_cleaned_synresolved_standardized_year.csv"
-INPUT_FINAL <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+input_file <- "data/Ollama_cleaned_synresolved_filtered.csv"
 OUTPUT_DIR <- "results/interaction_analysis"
 
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
-input_file <- if (file.exists(INPUT_YEAR)) INPUT_YEAR else INPUT_FINAL
 if (!file.exists(input_file)) {
   stop("Input file not found: ", input_file)
 }

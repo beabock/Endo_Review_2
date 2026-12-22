@@ -12,7 +12,7 @@ library(scales)
 
 INPUT_ENDOPHYTE_COUNTRIES <- "results/country_analysis/country_study_summary.csv"
 INPUT_UNSTUDIED_COUNTRIES <- "results/understudied_analysis/unstudied_countries.csv"
-INPUT_ENDOPHYTE_DATA <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_ENDOPHYTE_DATA <- "data/Ollama_cleaned_synresolved_filtered.csv"
 
 first_existing <- function(...) {
   candidates <- c(...)

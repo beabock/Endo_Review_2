@@ -14,7 +14,7 @@ library(sf)
 source("scripts/utils/pipeline_helpers.R")
 source("scripts/05_plotting/theme_utils.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 COUNTRY_FILE <- "data/country_enriched_data.csv"
 OUTPUT_DIR <- "results/interaction_analysis"
 

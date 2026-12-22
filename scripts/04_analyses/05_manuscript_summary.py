@@ -8,7 +8,7 @@ from pathlib import Path
 import csv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-INPUT_FILE = PROJECT_ROOT / "data" / "Ollama_cleaned_synresolved_standardized_year.csv"
+INPUT_FILE = PROJECT_ROOT / "data" / "Ollama_cleaned_synresolved_filtered.csv"
 OUTPUT_MD = PROJECT_ROOT / "results" / "manuscript_dataset_summary.md"
 OUTPUT_TXT = PROJECT_ROOT / "results" / "manuscript_dataset_summary.txt"
 

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 # BMB 2026-06-05
 # Filters out low-quality records - irrelevant papers, bad taxon entries,
-# and clear non-endophyte studies.
+# and clear non-endophyte studies. Every stage 04 and 05 script reads the output.
+#
+# Mycorrhizal and plant-growth-promoting records are left out. Set INCLUDE_EXCLUDED_GUILDS=1 to keep
+# them; scripts/run_supplementary_guilds_included.sbatch does that in a separate folder.
 
 import csv
 import os
+import re
 from importlib import util
 from pathlib import Path
 
@@ -30,6 +34,17 @@ ALLOWED_KINGDOMS = set(get_allowed_kingdoms())
 EXCLUDED_PHYLA = set(get_excluded_phyla())
 EXCLUDED_CLASSES = set(get_excluded_classes())
 EXCLUDED_GUILDS = set(get_excluded_guilds())
+INCLUDE_EXCLUDED_GUILDS = os.environ.get('INCLUDE_EXCLUDED_GUILDS', '0') == '1'
+
+
+def normalize_guild(value):
+    """The labels vary: "mycorrhizal" and "ectomycorrhiza" are mycorrhiza; "growth promoting" is pgpr."""
+    text = str(value).lower()
+    if 'mycorrhiz' in text:
+        return 'mycorrhiza'
+    if 'pgpr' in text or re.search(r'growth.?promot', text):
+        return 'pgpr'
+    return text
 
 def filter_dataset():
     if not os.path.exists(INPUT_FILE):
@@ -114,7 +129,7 @@ def filter_dataset():
                     continue
 
                 # Rule 4: Guild Exclusion (Removes Mycorrhizae)
-                if guild in EXCLUDED_GUILDS:
+                if not INCLUDE_EXCLUDED_GUILDS and normalize_guild(guild) in EXCLUDED_GUILDS:
                     if paper_id:
                         papers_by_filter['guild'].add(paper_id)
                     filtered_row = dict(row)
@@ -134,7 +149,7 @@ def filter_dataset():
     after_phylum = after_kingdom - papers_by_filter['phylum_class']
     after_guild = after_phylum - papers_by_filter['guild']
 
-    print("Filtering complete.")
+    print("Filtering complete." + (" Mycorrhizal and PGPR records were KEPT." if INCLUDE_EXCLUDED_GUILDS else ""))
     print(f"\nStarting dataset: {in_count:,} interactions | {len(initial_papers):,} unique papers")
 
     print(f"\nPapers lost by filter:")

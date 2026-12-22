@@ -79,7 +79,6 @@ Rscript -e "for (p in c('leaflet', 'htmlwidgets', 'jsonlite')) if (!requireNames
 
 # Required inputs check
 REQUIRED_FILES=(
-    "data/Ollama_cleaned_synresolved_standardized_final.csv"
     "data/Ollama_cleaned_synresolved_filtered.csv"
     "data/country_enriched_data.csv"
 )
@@ -93,7 +92,7 @@ done
 
 echo "--- Taxon reference: must be the taxonomy the dataset was resolved against ---"
 "$PYTHON_BIN" scripts/utils/build_taxon_reference.py ${TAXON_TSV:+--taxon-tsv "$TAXON_TSV"} \
-    --check-ids data/Ollama_cleaned_synresolved_standardized_final.csv
+    --check-ids data/Ollama_cleaned_synresolved_filtered.csv
 
 echo "--- Starting Stage 04 Analyses ---"
 echo "Step 1: Geographic Bias Analysis (study count vs latitude)"

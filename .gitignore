@@ -52,3 +52,6 @@ data/kappa_pdfs_for_drive/
 data/*_pdfs_for_drive/
 data/pdf_manifest.csv
 NPH_thread_prompts.md
+
+# supplementary re-runs (scripts/run_supplementary_guilds_included.sbatch)
+/runs/

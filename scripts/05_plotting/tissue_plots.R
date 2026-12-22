@@ -14,11 +14,7 @@ library(purrr)
 
 source("scripts/05_plotting/theme_utils.R")
 
-# Use the year-enriched file if available, fallback to final
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_year.csv"
-if (!file.exists(INPUT_FILE)) {
-  INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
-}
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 
 OUTPUT_DIR <- "results/tissue_analysis"
 RAW_COUNTS_FILE <- file.path(OUTPUT_DIR, "tissue_counts_by_study_raw.csv")

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 
-INPUT_FILE = "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE = "data/Ollama_cleaned_synresolved_filtered.csv"
 # accepted Fungi and Plantae from the taxonomy the dataset was resolved to
 TAXON_REFERENCE = "data/Reference_datasets/taxon_reference.tsv"
 PLANT_COVERAGE_FILE = "results/taxonomy_analysis/plant_species_coverage_summary.csv"

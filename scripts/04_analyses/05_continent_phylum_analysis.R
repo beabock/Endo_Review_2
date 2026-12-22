@@ -11,7 +11,7 @@ library(sf)
 
 source("scripts/utils/pipeline_helpers.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 OUTPUT_DIR <- "results/understudied_analysis"
 
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)

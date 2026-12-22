@@ -173,7 +173,7 @@ write.csv(zero_countries, "results/countries_study_count_zero.csv", row.names = 
 # Time series: top countries over time
 cat("\nGenerating time series plot for top countries...\n")
 
-TIME_SERIES_INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_year.csv"
+TIME_SERIES_INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 if (file.exists(TIME_SERIES_INPUT_FILE)) {
 
   time_df <- read_csv(TIME_SERIES_INPUT_FILE, show_col_types = FALSE)

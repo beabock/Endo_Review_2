@@ -9,7 +9,7 @@ library(tidyr)
 
 source("scripts/utils/pipeline_helpers.R")
 
-INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
+INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 
 cat("Loading data...\n")
 df <- read_csv(INPUT_FILE, show_col_types = FALSE)

@@ -40,7 +40,7 @@ phylum_common_names <- tibble(
 # Create output directory
 dir.create(PLOTS_OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
-TIME_SERIES_INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_year.csv"
+TIME_SERIES_INPUT_FILE <- "data/Ollama_cleaned_synresolved_filtered.csv"
 time_df <- if (file.exists(TIME_SERIES_INPUT_FILE)) {
   read_csv(TIME_SERIES_INPUT_FILE, show_col_types = FALSE)
 } else {
