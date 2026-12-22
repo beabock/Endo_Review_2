@@ -42,7 +42,7 @@
      abstract      method: culture_sterilised        14              9     0.556        0.267        0.811          NaN          NaN
      abstract    method: microscopy_in_tissue        14              9     0.778        0.453        0.937          NaN          NaN
      abstract       method: direct_sequencing        14              9     1.000        0.701        1.000          NaN          NaN
-     abstract   method: isolate_id_sequencing        14              9     0.444        0.189        0.733          NaN          NaN
+     abstract   method: isolate_id_sequencing        14              9     0.889        0.565        0.980          NaN          NaN
      abstract method: resynthesis_inoculation        14              9     0.889        0.565        0.980          NaN          NaN
     full text                              q1         8              8     0.875        0.529        0.978          0.0          0.0
     full text                     primary_aim         8              8     0.125        0.022        0.471          0.0          0.0
@@ -56,7 +56,7 @@
     full text      method: culture_sterilised         8              5     0.800        0.376        0.964          NaN          NaN
     full text    method: microscopy_in_tissue         8              5     1.000        0.566        1.000          NaN          NaN
     full text       method: direct_sequencing         8              5     1.000        0.566        1.000          NaN          NaN
-    full text   method: isolate_id_sequencing         8              5     0.200        0.036        0.624          NaN          NaN
+    full text   method: isolate_id_sequencing         8              5     0.800        0.376        0.964          NaN          NaN
     full text method: resynthesis_inoculation         8              5     1.000        0.566        1.000          NaN          NaN
 
 == false positive / negative ==

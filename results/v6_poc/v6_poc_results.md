@@ -332,7 +332,30 @@ written while looking at these papers.
 - **Cost.** Scaled to 19,586 abstracts and 5,957 full texts: about 25 + 101 = 125 A100-hours. This may be high,
   because with only 10 full texts the last long papers run alone.
 - **Paper-level fields did not change** (same prompts) and are now the weakest part. Agreement on
-  abstracts / full text: `primary_aim` 7 % / 13 %, isolate identification by sequencing 44 % / 20 %, biome
+  abstracts / full text: `primary_aim` 7 % / 13 %, isolate identification by sequencing 89 % / 80 % (first reported as 44 % / 20 %; the scorer had skipped that workbook column, see section 11), biome
   50 % / 50 %, sterilisation check 79 % / 38 %. `primary_aim` waits for Bea's blind re-check
   (`dev_scoring/primary_aim_recheck.md`), since the reference itself is uncertain there.
 - D018b is still called "not a fungus-in-plant study".
+
+## 11. Paper-level fields: what was wrong, and arm 6 (added 2026-12-22)
+
+Every disagreement in arm 5 was read against the abstract or the quote. `primary_aim` was not touched.
+
+| Field | Cause | Fix (schema `poc3`, pipeline 0.4) |
+|---|---|---|
+| Isolate identified by sequencing | Scorer: it looked for "isolate ID", but the column in this workbook is "sequenced a cultured fungal isolate ..." | Both headers are read. All arms re-scored; pair scores did not change |
+| All full-text fields | Text selection: bold headings from the PDF reader were missed, and subsections of the methods were dropped | The whole methods section is taken, from its heading to the results |
+| Sterilisation checked | The model counted rinses in sterile water as a check (3 of 8 full texts) | Prompt says a rinse is not a check. "Yes" becomes "no check described" when no wording of a check is found in the paper; the model's answer is kept |
+| Biome | The model wrote labels instead of the paper's words, missed crop fields, and guessed from the plant | Copies the place words first; clearer crop, "forest" and "other" rules |
+| Strain variation | Different species, or a list of isolates, counted as strain differences | Only differences within one species |
+| Fungus source | Natural infection in plots read as "isolated here" | "Not stated" unless the text says so |
+| Cultured from tissue | Abstracts that say "isolated from leaves" were "not stated" | Counts as yes, as in the DEV reference (Bea to confirm) |
+
+Checked on the open-access PDFs of D021b and D007b: before, the "methods" text was the first 24,000 characters
+of the paper; now it is the methods section (13,567 and 13,921 characters). D018b had received about 4,000
+characters in total.
+
+**Reference answers to look at.** Microscopy in tissue is "yes" for D001a, D005a and D010a, but those abstracts
+describe looking at cultures or morphology, which the reviewer guide does not count. The prompt follows the guide.
+
+The effect on the scores is not known until arm 6 runs. The fixes were written from these same papers.

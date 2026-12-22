@@ -427,6 +427,7 @@ METHOD_COL_TO_TOKEN = {
     "Methods: performed microscopy on tissue": "microscopy_in_tissue",
     "Methods: molecular (DNA) sequencing from tissue": "direct_sequencing",
     "Methods: isolate ID by sequencing": "isolate_id_sequencing",
+    "Methods: sequenced a cultured fungal isolate to identify its identity": "isolate_id_sequencing",
     "Methods: fungus inoculated onto a plant": "resynthesis_inoculation",
     "culture from sterilised tissue": "culture_sterilised",
     "microscopy in tissue": "microscopy_in_tissue",

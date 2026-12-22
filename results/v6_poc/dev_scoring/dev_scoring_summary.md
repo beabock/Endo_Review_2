@@ -1,8 +1,10 @@
-# v6 PoC arms 0-5 vs Bea's DEV annotations (first 25 papers)
+# v6 PoC arms 0-6 vs Bea's DEV annotations (first 25 papers)
 
 Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. **Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement with a Claude-seeded, human-reviewed reference.
 
 Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted). Papers with Q9 > 5 count toward recall only: D007b, D009a, D012b, D021b, D024a, D025b.
+
+> arm 6 (arm 5 + paper-level fields, schema poc3): no output found (results/v6_poc/arm6_v6poc3_qwen32b_vllm_*)
 
 ## 1. Priority checks
 
@@ -251,7 +253,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 0 (v5, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.333 | 0.138 | 0.609 |  |  |
 | arm 0 (v5, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.417 | 0.193 | 0.68 |  |  |
 | arm 0 (v5, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.833 | 0.552 | 0.953 |  |  |
-| arm 0 (v5, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 | 0.646 | 0.985 |  |  |
+| arm 0 (v5, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.583 | 0.32 | 0.807 |  |  |
 | arm 0 (v5, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.667 | 0.391 | 0.862 |  |  |
 | arm 0 (v5, mistral) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
 | arm 0 (v5, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
@@ -265,7 +267,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 0 (v5, mistral) | full text | method: culture_sterilised | 8 | 8 | 0.5 | 0.215 | 0.785 |  |  |
 | arm 0 (v5, mistral) | full text | method: microscopy_in_tissue | 8 | 8 | 0.25 | 0.071 | 0.591 |  |  |
 | arm 0 (v5, mistral) | full text | method: direct_sequencing | 8 | 8 | 0.5 | 0.215 | 0.785 |  |  |
-| arm 0 (v5, mistral) | full text | method: isolate_id_sequencing | 8 | 8 | 0.75 | 0.409 | 0.929 |  |  |
+| arm 0 (v5, mistral) | full text | method: isolate_id_sequencing | 8 | 8 | 0.625 | 0.306 | 0.863 |  |  |
 | arm 0 (v5, mistral) | full text | method: resynthesis_inoculation | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
 | arm 1 (v6, mistral) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
 | arm 1 (v6, mistral) | abstract | primary_aim | 14 | 14 | 0.0 | 0.0 | 0.215 | 0.0 | 0.0 |
@@ -279,7 +281,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 1 (v6, mistral) | abstract | method: culture_sterilised | 14 | 12 | 0.5 | 0.254 | 0.746 |  |  |
 | arm 1 (v6, mistral) | abstract | method: microscopy_in_tissue | 14 | 12 | 0.667 | 0.391 | 0.862 |  |  |
 | arm 1 (v6, mistral) | abstract | method: direct_sequencing | 14 | 12 | 0.25 | 0.089 | 0.532 |  |  |
-| arm 1 (v6, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.917 | 0.646 | 0.985 |  |  |
+| arm 1 (v6, mistral) | abstract | method: isolate_id_sequencing | 14 | 12 | 0.667 | 0.391 | 0.862 |  |  |
 | arm 1 (v6, mistral) | abstract | method: resynthesis_inoculation | 14 | 12 | 0.833 | 0.552 | 0.953 |  |  |
 | arm 1 (v6, mistral) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
 | arm 1 (v6, mistral) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
@@ -293,7 +295,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 1 (v6, mistral) | full text | method: culture_sterilised | 8 | 7 | 0.714 | 0.359 | 0.918 |  |  |
 | arm 1 (v6, mistral) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
 | arm 1 (v6, mistral) | full text | method: direct_sequencing | 8 | 7 | 0.286 | 0.082 | 0.641 |  |  |
-| arm 1 (v6, mistral) | full text | method: isolate_id_sequencing | 8 | 7 | 0.714 | 0.359 | 0.918 |  |  |
+| arm 1 (v6, mistral) | full text | method: isolate_id_sequencing | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
 | arm 1 (v6, mistral) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
 | arm 2 (v6, qwen2.5:32b) | abstract | q1 | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
 | arm 2 (v6, qwen2.5:32b) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
@@ -307,7 +309,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 2 (v6, qwen2.5:32b) | abstract | method: culture_sterilised | 14 | 9 | 0.222 | 0.063 | 0.547 |  |  |
 | arm 2 (v6, qwen2.5:32b) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.667 | 0.354 | 0.879 |  |  |
 | arm 2 (v6, qwen2.5:32b) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.333 | 0.121 | 0.646 |  |  |
+| arm 2 (v6, qwen2.5:32b) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.667 | 0.354 | 0.879 |  |  |
 | arm 2 (v6, qwen2.5:32b) | abstract | method: resynthesis_inoculation | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
 | arm 2 (v6, qwen2.5:32b) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
 | arm 2 (v6, qwen2.5:32b) | full text | primary_aim | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
@@ -321,7 +323,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 2 (v6, qwen2.5:32b) | full text | method: culture_sterilised | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
 | arm 2 (v6, qwen2.5:32b) | full text | method: microscopy_in_tissue | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
 | arm 2 (v6, qwen2.5:32b) | full text | method: direct_sequencing | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
-| arm 2 (v6, qwen2.5:32b) | full text | method: isolate_id_sequencing | 8 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 2 (v6, qwen2.5:32b) | full text | method: isolate_id_sequencing | 8 | 7 | 0.714 | 0.359 | 0.918 |  |  |
 | arm 2 (v6, qwen2.5:32b) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | q1 | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
@@ -335,7 +337,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: culture_sterilised | 14 | 7 | 0.286 | 0.082 | 0.641 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: microscopy_in_tissue | 14 | 7 | 0.714 | 0.359 | 0.918 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: direct_sequencing | 14 | 7 | 0.857 | 0.487 | 0.974 |  |  |
-| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: isolate_id_sequencing | 14 | 7 | 0.286 | 0.082 | 0.641 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: isolate_id_sequencing | 14 | 7 | 0.857 | 0.487 | 0.974 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | abstract | method: resynthesis_inoculation | 14 | 7 | 0.857 | 0.487 | 0.974 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | primary_aim | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
@@ -349,7 +351,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: culture_sterilised | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: microscopy_in_tissue | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: direct_sequencing | 8 | 4 | 0.75 | 0.301 | 0.954 |  |  |
-| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: isolate_id_sequencing | 8 | 4 | 0.25 | 0.046 | 0.699 |  |  |
+| arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: isolate_id_sequencing | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | method: resynthesis_inoculation | 8 | 4 | 1.0 | 0.51 | 1.0 |  |  |
 | arm 4 (as arm 3, schema poc2) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
 | arm 4 (as arm 3, schema poc2) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
@@ -363,7 +365,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | abstract | method: culture_sterilised | 14 | 9 | 0.556 | 0.267 | 0.811 |  |  |
 | arm 4 (as arm 3, schema poc2) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.778 | 0.453 | 0.937 |  |  |
 | arm 4 (as arm 3, schema poc2) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
-| arm 4 (as arm 3, schema poc2) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.444 | 0.189 | 0.733 |  |  |
+| arm 4 (as arm 3, schema poc2) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
 | arm 4 (as arm 3, schema poc2) | abstract | method: resynthesis_inoculation | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
 | arm 4 (as arm 3, schema poc2) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
@@ -377,7 +379,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | full text | method: culture_sterilised | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | method: microscopy_in_tissue | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
-| arm 4 (as arm 3, schema poc2) | full text | method: isolate_id_sequencing | 8 | 5 | 0.2 | 0.036 | 0.624 |  |  |
+| arm 4 (as arm 3, schema poc2) | full text | method: isolate_id_sequencing | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
@@ -391,7 +393,7 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: culture_sterilised | 14 | 9 | 0.556 | 0.267 | 0.811 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.778 | 0.453 | 0.937 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
-| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.444 | 0.189 | 0.733 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: resynthesis_inoculation | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
@@ -405,5 +407,5 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: culture_sterilised | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: microscopy_in_tissue | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
-| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: isolate_id_sequencing | 8 | 5 | 0.2 | 0.036 | 0.624 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: isolate_id_sequencing | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |

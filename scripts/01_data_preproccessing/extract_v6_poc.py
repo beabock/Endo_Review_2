@@ -61,7 +61,7 @@ try:
 except Exception:                   # pragma: no cover
     requests = None
 
-PIPELINE_VERSION = "v6-poc-0.3"   # 0.3 (2026-12-22): names cleaned (v6_names.py), smaller windows, gene-id filter fixed
+PIPELINE_VERSION = "v6-poc-0.4"   # 0.3 (2026-12-22): names cleaned (v6_names.py), smaller windows, gene-id filter fixed
 #                                   0.2 (2026-12-09): packing, no pair cap, reference strip, poc2/dev2
 TIMEOUT_EXC = requests.exceptions.Timeout if requests else TimeoutError
 
@@ -94,7 +94,7 @@ def plain(props: dict, req: list, name: str, vals) -> None:
     req.append(name)
 
 
-SCHEMA_VERSIONS = ("poc", "dev1", "poc2", "dev2")
+SCHEMA_VERSIONS = ("poc", "dev1", "poc2", "dev2", "poc3", "dev3")
 # poc  = the schema the 2026-12 PoC jobs run (unchanged, default).
 # dev1 = + location_text (stage 1) + host-level records (stage 2) + deterministic country resolution
 #        (v6_geo.py); Bea approved 2026-12-01, spec docs/geography_and_host_records_spec.md. Adds fields
@@ -113,12 +113,17 @@ STERIL_FIX = [v for v in S.STERILISATION_CHECKED if v != "not_culture_based"]
 
 
 def is_fix(version: str) -> bool:
-    return version in ("poc2", "dev2")
+    return version in ("poc2", "dev2", "poc3", "dev3")
+
+
+def is_v3(version: str) -> bool:
+    """poc3 / dev3 (2026-12-22): paper-level fields after arm 5 (see STAGE1_PROMPT_V3)."""
+    return version in ("poc3", "dev3")
 
 
 def is_dev(version: str) -> bool:
     """dev1 additions (location_text, host records, country resolution)."""
-    return version in ("dev1", "dev2")
+    return version in ("dev1", "dev2", "dev3")
 N_UNIT = ["isolates", "taxa", "OTUs", "morphotypes", "not_given"]
 
 
@@ -344,8 +349,70 @@ STAGE1_PROMPT_FIX = STAGE1_PROMPT.replace(_TS_OLD, _TS_NEW).replace(_ST_OLD, _ST
 assert STAGE1_PROMPT_FIX.count("organisms_studied") >= 1 and "NEVER not_applicable_external" in STAGE1_PROMPT_FIX
 
 
+# ---- poc3 / dev3 (2026-12-22): paper-level bullets REPLACED after arm 5 (v6_poc_results.md section 11):
+# fungus_source, strain_variation, habitat/biome, sterilisation_checked, methods. primary_aim is NOT touched
+# (waits for Bea's blind re-check). Everything else is word for word poc2.
+def _bullet(start: str, end: str, src: str) -> str:
+    return src[src.index(start):src.index(end)]
+
+
+_V3 = [
+    ("- fungus_source:", "- sampling_approach:", """- fungus_source: from_study_plants = isolated/detected from plants sampled in this study (still true if
+  later put back onto plants); external = culture collection / company / earlier study, then put onto
+  plants here; external_not_inoculated = collection or earlier study, only grown in the lab; both = some
+  fungi of each kind (e.g. isolates from the study's plants tested against a pathogen strain obtained
+  elsewhere); not_stated = the text does not say. A field trial against a naturally occurring disease, plots or
+  stands that are simply infected / uninfected, and fungi or spores taken from soil do NOT tell you the
+  fungi were isolated from the study's plants -> not_stated.
+"""),
+    ("- strain_variation:", "- country_named:", """- strain_variation: yes ONLY if the text says that strains / isolates of the SAME species differed from each
+  other (in effect on the plant, chemistry, activity, genetics), even if citing others. Not enough -> no:
+  different SPECIES compared; several isolates listed or counted; one strain picked as the most active when the
+  strains are not said to be one species; bacterial strains. single_strain = the WHOLE paper works with one
+  fungal isolate (sequencing one isolate per morphotype in a survey is NOT single_strain). Otherwise no.
+"""),
+    ("- habitat_text + biome_text:", "- sterilisation_checked", """- habitat_text (fill this FIRST): the words that describe the PLACE where the plants grew or were sampled, copied
+  from the text ("cloud forest reserve", "wheat field trial", "coastal dunes"); "not stated" if there are none.
+  Never write a biome label here. Read the study-site / sampling part of the methods for it.
+- biome_text: the label(s) for those words ONLY:
+  rainforest / cloud forest / tropical forest -> tropical_moist_forest; dry forest -> tropical_dry_forest;
+  temperate, boreal, conifer, pine or spruce forest, forest stands of a named conifer -> temperate_boreal_forest;
+  "forest", "natural forest" or "woodland" with no type -> forest_unspecified; fynbos / chaparral / maquis ->
+  mediterranean_scrub; savanna / cerrado -> tropical_grassland_savanna; prairie / steppe ->
+  temperate_grassland_steppe; paramo / puna / alpine -> montane_grassland_alpine; desert -> desert_xeric;
+  marsh / bog / wetland -> wetland_flooded_grassland; mangrove; tundra / polar; sea / coast / seaweed ->
+  marine_coastal; crop grown in the field (field trial or experiment on a crop, farm, crop rotation, orchard,
+  crop plantation, crop-producing area, sown pasture) -> agriculture_cultivated; garden / park / lawn /
+  campus / city -> urban_garden; ONLY greenhouse, growth chamber, pots or laboratory -> greenhouse_growthchamber;
+  a described habitat that fits none of these (roadside, abandoned field, mine site) -> other.
+  A word that describes the PLANT ("a tropical tree", "a desert shrub") or the country is not a habitat: never
+  guess a biome from it. No habitat described -> not_stated. Several habitats -> several labels.
+"""),
+    ("- sterilisation_checked", "- methods (yes", _ST_NEW
+        .replace("yes_control = a check of the surface sterilisation is described (final rinse water plated\n     or sequenced, tissue imprint / press onto a plate);",
+                 "yes_control = the text describes a SEPARATE TEST that the surface sterilisation worked (final rinse\n     water plated or sequenced, tissue pressed onto a plate). Rinsing in sterile water, however many times, is part\n     of the washing and is NOT a check; neither is looking at the plates for growth. The quote must show the test;")),
+    ("- methods (yes", "- ubiquity_claim:", """- methods (yes / no / not_stated). yes = the text says or clearly implies it was done in this study, abstracts
+  included. no = the text describes its methods and this is not among them. not_stated = methods not described.
+  culture_sterilised: fungi were grown out of plant tissue sampled in this study ("isolated from the leaves",
+  "colonies were obtained from seeds"); answer yes even when sterilising is not mentioned, because
+  sterilisation has its own question above. microscopy_in_tissue: the fungus was seen INSIDE plant tissue
+  (stained roots, sections, electron microscopy); looking at cultures, spores or fruiting bodies is NOT this.
+  direct_sequencing: fungal DNA sequenced or amplified straight from plant tissue (metabarcoding,
+  high-throughput sequencing of leaves or roots). isolate_id_sequencing: cultured isolates identified with DNA
+  ("ITS sequences of the isolates", "molecular identification", new species described with molecular data).
+  inoculation: yes_confirmed_inside (put onto a living plant and re-isolated / seen in tissue),
+  yes_not_confirmed, no, not_stated.
+"""),
+]
+STAGE1_PROMPT_V3 = STAGE1_PROMPT_FIX
+for _a, _b, _new in _V3:
+    STAGE1_PROMPT_V3 = STAGE1_PROMPT_V3.replace(_bullet(_a, _b, STAGE1_PROMPT_V3), _new)
+assert "SEPARATE TEST" in STAGE1_PROMPT_V3 and STAGE1_PROMPT_V3.count("- sterilisation_checked") == 1
+assert _bullet("- primary_aim:", "- fungus_source:", STAGE1_PROMPT_V3) == _bullet("- primary_aim:", "- fungus_source:", STAGE1_PROMPT)
+
+
 def stage_prompt(stage: str, version: str = "poc") -> str:
-    s1 = STAGE1_PROMPT_FIX if is_fix(version) else STAGE1_PROMPT
+    s1 = STAGE1_PROMPT_V3 if is_v3(version) else STAGE1_PROMPT_FIX if is_fix(version) else STAGE1_PROMPT
     base = {"stage1": s1, "stage2": STAGE2_PROMPT, "stage3": STAGE3_PROMPT}[stage]
     if is_dev(version):
         base += {"stage1": STAGE1_DEV1_ADD, "stage2": STAGE2_DEV1_ADD}.get(stage, "")
@@ -821,8 +888,51 @@ def parse_cached(row: dict, pdf_dir: Path | None, cache_dir: Path | None) -> dic
     return parsed
 
 
+METH_START = re.compile(r"(?:(?:plant|study|general)?(?:materials?(?:and|&)?methods?|methods?(?:and|&)?materials?|methods?|methodology|"
+                        r"materials?|experimental(?:section|procedures?|part|methods?|design)?|patientsandmethods))$")
+METH_END = re.compile(r"(?:results?(?:and|&)?(?:discussions?)?|discussions?|conclusions?|acknowledge?ments?|references|"
+                      r"literaturecited|authorcontributions?|fundings?|resultsanddiscussions?|dataavailability(?:statement)?)$")
+
+
+def _heading_key(line: str) -> str:
+    """'**2.** **Materials and Methods**' / 'M A T E R I A L S  A N D ...' -> 'materialsandmethods'; '' if not heading-like."""
+    if len(line) > 110 or not line.strip():
+        return ""
+    words = re.sub(r"[*_#]", "", line).strip()
+    if words.endswith((",", ";")) or len(words) > 60:
+        return ""
+    return re.sub(r"[^a-z&]", "", words.lower())
+
+
+def methods_region(text: str, min_chars: int = 800) -> tuple[int, int] | None:
+    """Character span of the methods section WITH its subsections: from a methods heading to the next
+    top-level heading (results, discussion, ...). The old picker missed bold headings and dropped every
+    subsection whose title did not start with a methods word. Longest candidate wins; None if none is long enough."""
+    spans, start, pos = [], None, 0
+    for line in text.splitlines(keepends=True):
+        k = _heading_key(line)
+        if k and METH_START.match(k) and start is None:
+            start = pos
+        elif k and METH_END.match(k) and start is not None:
+            spans.append((start, pos))
+            start = None
+        pos += len(line)
+    if start is not None:
+        spans.append((start, len(text)))
+    best = max(spans, key=lambda s: s[1] - s[0], default=None)
+    return best if best and best[1] - best[0] >= min_chars else None
+
+
+_RINSE = r"(?:rins(?:e|ing) (?:water|solution)|wash(?:ing)? (?:water|solution)|(?:last|final|third|fourth) (?:rins\w*|wash\w*))"
+_PLATED = r"(?:plated|spread|streak|incubat|cultur|inoculat|sequenc|aliquot)"
+STERIL_CHECK_CUE = re.compile(
+    rf"(?is)\bimprint|{_RINSE}[^.]{{0,120}}{_PLATED}|{_PLATED}[^.]{{0,120}}{_RINSE}|"
+    r"(?:effective|efficien|efficac|success|confirm|verif|validat|check|test)\w*[^.]{0,80}(?:steriliz|sterilis|disinfect|disinfest|sterility)|"
+    r"(?:steriliz|sterilis|disinfect|disinfest|sterility)\w*[^.]{0,80}(?:effective|efficien|efficac|success|confirm|verif|validat|was checked|was tested|control)")
+
+
 def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int, *, chunk_chars: int = 0,
-                 strip_refs: bool = False, parse_cache: Path | None = None) -> dict:
+                 strip_refs: bool = False, parse_cache: Path | None = None, v3: bool = False) -> dict:
     """chunk_chars > 0: pack sections into Stage-2 windows of about that many characters (v6 2026-12-09);
     0 = one window per kept section, as the PoC ran. strip_refs: cut the reference list first."""
     title, abstract = str(row.get("title") or ""), str(row.get("abstract") or "")
@@ -848,11 +958,15 @@ def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int, *, 
     methods, intro = pick(HEAD_METH), pick(HEAD_INTRO)
     caps = "\n".join(p.strip() for p in re.split(r"\n\s*\n", parsed["text"])
                      if pdf_segment.TABLE_CAP_RE.match(p.strip()))[:4000]
-    if not methods:                                       # heading detection failed -> whole-text prefix
-        methods = parsed["text"][: max_chars]
+    region, how = (methods_region(parsed["text"]) if v3 else None), "headings"
+    if region:
+        methods, how = parsed["text"][region[0]:region[1]], "region"
+    elif not methods or (v3 and len(methods) < 1500):      # heading detection failed -> whole-text prefix
+        methods, how = parsed["text"][: max_chars], "prefix"
+    rest = (parsed["text"][:region[0]] + "\n\n" + parsed["text"][region[0] + max_chars:]) if region else parsed["text"]
     stage1 = (f"TITLE: {title}\nABSTRACT: {abstract}\n\nINTRODUCTION (start):\n{intro[:2500]}\n\n"
               f"METHODS:\n{methods[:max_chars]}\n\nTABLE/FIGURE CAPTIONS:\n{caps}\n\n"
-              f"KEYWORD-MATCHED PASSAGES:\n{kw_windows(parsed['text'])}")
+              f"KEYWORD-MATCHED PASSAGES:\n{kw_windows(rest)}")
     segs = pdf_segment.segment(parsed)
     if chunk_chars > 0:
         chunks = pdf_segment.pack_segments(segs, max_chars=chunk_chars)
@@ -860,7 +974,8 @@ def prepare_text(row: dict, mode: str, pdf_dir: Path | None, max_chars: int, *, 
         chunks = pdf_segment.chunk_segments(segs, doi=str(row["paper_id"]), max_chars=max_chars)
     return {"ok": True, "stage1_text": stage1, "chunks": chunks, "full_text": parsed["text"],
             "n_pages": parsed["n_pages"], "note": parsed["parser"], "references": refs,
-            "parse_cached": bool(parsed.get("from_cache")), "n_segments": len(segs)}
+            "parse_cached": bool(parsed.get("from_cache")), "n_segments": len(segs),
+            "methods_source": how, "methods_chars": min(len(methods), max_chars)}
 
 
 # ============================================================================ per-paper pipeline
@@ -926,7 +1041,7 @@ def merge_hosts(host_recs: list[dict], ranked: list[dict]) -> list[dict]:
     return out
 
 
-def card_checks(card: dict) -> list[str]:
+def card_checks(card: dict, text: str | None = None) -> list[str]:
     """poc2/dev2 deterministic checks on the Stage-1 card (mutates card; the model's own values are kept in
     *_model / *_rejected fields, so nothing is lost):
     - fungus gate: text_status 'complete' while organisms_studied says no fungus, or fungus_plant_link is
@@ -947,6 +1062,12 @@ def card_checks(card: dict) -> list[str]:
     if card.get("sterilisation_checked") == "not_applicable_external" and \
             card.get("fungus_source") in ("from_study_plants", "both"):
         flags.append("steril_na_but_isolated_here")
+    if text is not None and card.get("sterilisation_checked") == "yes_control" and \
+            not STERIL_CHECK_CUE.search(str(card.get("sterilisation_checked_quote") or "")) and \
+            not STERIL_CHECK_CUE.search(text):
+        # poc3: no wording of a check anywhere in the paper -> sterilised, no check described
+        card["sterilisation_checked_model"], card["sterilisation_checked"] = "yes_control", "no_check"
+        flags.append("steril_check_not_in_text")
     ct = str(card.get("coordinates_text") or "")
     if ct.strip() and not coords_plausible(ct, card.get("coordinates_quote", "")):
         card["coordinates_text_rejected"], card["coordinates_text"] = ct, ""
@@ -1004,7 +1125,9 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
            "schema_variant": getattr(a, "schema_version", "poc")}
     t0 = time.time()
     prep = prepare_text(row, a.mode, a.pdf_dir, a.max_chars, chunk_chars=getattr(a, "chunk_chars", 0),
-                        strip_refs=getattr(a, "strip_references", False), parse_cache=getattr(a, "parse_cache", None))
+                        strip_refs=getattr(a, "strip_references", False), parse_cache=getattr(a, "parse_cache", None),
+                        v3=is_v3(getattr(a, "schema_version", "poc")))
+    rec["methods_source"], rec["methods_chars"] = prep.get("methods_source"), prep.get("methods_chars")
     rec["note"], rec["n_pages"] = prep.get("note", ""), prep.get("n_pages")
     rec["references"], rec["parse_cached"] = prep.get("references"), prep.get("parse_cached")
     if not prep["ok"]:
@@ -1045,7 +1168,7 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
             qs["location_text"]["best"] = best_match(lt, s1_norm)
     rec["card_quote_checks"] = qs
     if is_fix(V):
-        rec["card_flags"] = card_checks(card)    # gate override, sterilisation / coordinates checks
+        rec["card_flags"] = card_checks(card, prep["full_text"] if is_v3(V) else None)    # gate override, sterilisation / coordinates checks
 
     # ---- stage 2 (per chunk), union + dedup
     ents, n_chunk_bad, host_recs = {}, 0, []

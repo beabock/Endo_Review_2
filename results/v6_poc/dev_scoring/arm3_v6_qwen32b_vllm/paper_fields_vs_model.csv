@@ -11,7 +11,7 @@ abstract,n_pairs,14,14,0.429,0.214,0.674,0.0,0.0
 abstract,method: culture_sterilised,14,7,0.286,0.082,0.641,,
 abstract,method: microscopy_in_tissue,14,7,0.714,0.359,0.918,,
 abstract,method: direct_sequencing,14,7,0.857,0.487,0.974,,
-abstract,method: isolate_id_sequencing,14,7,0.286,0.082,0.641,,
+abstract,method: isolate_id_sequencing,14,7,0.857,0.487,0.974,,
 abstract,method: resynthesis_inoculation,14,7,0.857,0.487,0.974,,
 full text,q1,8,8,0.875,0.529,0.978,0.0,0.0
 full text,primary_aim,8,8,0.25,0.071,0.591,0.0,0.0
@@ -25,5 +25,5 @@ full text,n_pairs,8,8,0.0,0.0,0.324,0.0,0.0
 full text,method: culture_sterilised,8,4,1.0,0.51,1.0,,
 full text,method: microscopy_in_tissue,8,4,1.0,0.51,1.0,,
 full text,method: direct_sequencing,8,4,0.75,0.301,0.954,,
-full text,method: isolate_id_sequencing,8,4,0.25,0.046,0.699,,
+full text,method: isolate_id_sequencing,8,4,1.0,0.51,1.0,,
 full text,method: resynthesis_inoculation,8,4,1.0,0.51,1.0,,

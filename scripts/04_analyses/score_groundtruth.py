@@ -113,7 +113,7 @@ METHOD_FIELDS = [                     # method column -> DETECTION_METHODS token
     ("culture_sterilised", ("surface-sterilised tissue", "culture from sterilised")),
     ("microscopy_in_tissue", ("microscopy",)),
     ("direct_sequencing", ("sequencing from tissue",)),
-    ("isolate_id_sequencing", ("isolate id",)),
+    ("isolate_id_sequencing", ("isolate id", "sequenced a cultured")),   # both workbook headers in use
     ("resynthesis_inoculation", ("inoculat", "resynthesis")),
 ]
 # q1 is now implied by text_reviewed (complete = yes; review / not fungus-in-plant = no), so its

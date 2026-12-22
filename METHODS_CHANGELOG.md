@@ -10,6 +10,15 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
+- `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that
+  header (DEV and two of the three completed kappa workbooks). Fixed. Any agreement figure for that column
+  made before today must be recomputed.
+- Full texts: the model now gets the whole methods section, including subsections.
+- New prompt wording for fungus source, strain variation, biome, sterilisation check and methods.
+  `primary_aim` is unchanged. Details: `results/v6_poc/v6_poc_results.md`, section 11.
+- To do: arm 6 on the 25 DEV papers.
+
 ## 2026-12-22: v6 pipeline 0.3 (after arm 4)
 - Fixed: the gene-id filter dropped italic fungus names from PDFs. New: `v6_names.py` cleans fungus and host
   names from the paper's own text and keeps the originals. Full-text windows are 6,000 characters. The
