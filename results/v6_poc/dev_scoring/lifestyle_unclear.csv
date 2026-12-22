@@ -9,3 +9,5 @@ arm,stage,model_pairs,model_unclear,bea_blocks,bea_unclear,matched_pairs,matched
 "arm 3 (v6, qwen2.5-32b AWQ, vLLM)",full text,80,30,27,3,4,1,0,0
 "arm 4 (as arm 3, schema poc2)",abstract,31,11,28,7,19,6,3,1
 "arm 4 (as arm 3, schema poc2)",full text,47,10,27,3,3,0,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,43,6,28,7,19,5,0,2
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,182,66,27,3,19,3,4,0

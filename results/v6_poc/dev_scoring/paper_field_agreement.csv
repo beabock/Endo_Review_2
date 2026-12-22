@@ -139,3 +139,31 @@ arm,reading_stage,field,n_papers,both_answered,accuracy,accuracy_lo,accuracy_hi,
 "arm 4 (as arm 3, schema poc2)",full text,method: direct_sequencing,8,5,1.0,0.566,1.0,,
 "arm 4 (as arm 3, schema poc2)",full text,method: isolate_id_sequencing,8,5,0.2,0.036,0.624,,
 "arm 4 (as arm 3, schema poc2)",full text,method: resynthesis_inoculation,8,5,1.0,0.566,1.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,q1,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,primary_aim,14,14,0.071,0.013,0.315,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,fungus_source,14,14,0.643,0.388,0.837,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,language,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,uncultured_taxa,14,14,0.929,0.685,0.987,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,strain_variation,14,14,0.643,0.388,0.837,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,sterilisation_checked,14,14,0.786,0.524,0.924,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,biome,14,14,0.5,0.268,0.732,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,n_pairs,14,14,0.429,0.214,0.674,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,method: culture_sterilised,14,9,0.556,0.267,0.811,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,method: microscopy_in_tissue,14,9,0.778,0.453,0.937,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,method: direct_sequencing,14,9,1.0,0.701,1.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,method: isolate_id_sequencing,14,9,0.444,0.189,0.733,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,method: resynthesis_inoculation,14,9,0.889,0.565,0.98,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,q1,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,primary_aim,8,8,0.125,0.022,0.471,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,fungus_source,8,8,0.625,0.306,0.863,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,language,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,uncultured_taxa,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,strain_variation,8,8,0.5,0.215,0.785,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,sterilisation_checked,8,8,0.375,0.137,0.694,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,biome,8,8,0.5,0.215,0.785,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,n_pairs,8,8,0.125,0.022,0.471,0.0,0.0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,method: culture_sterilised,8,5,0.8,0.376,0.964,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,method: microscopy_in_tissue,8,5,1.0,0.566,1.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,method: direct_sequencing,8,5,1.0,0.566,1.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,method: isolate_id_sequencing,8,5,0.2,0.036,0.624,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,method: resynthesis_inoculation,8,5,1.0,0.566,1.0,,

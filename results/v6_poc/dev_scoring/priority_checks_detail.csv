@@ -322,3 +322,72 @@ arm,row_id,stage,check,bea,model,agree,bea_named,model_named
 "arm 4 (as arm 3, schema poc2)",D025b,full text,text_status,complete,complete,True,,
 "arm 4 (as arm 3, schema poc2)",D025b,full text,ubiquity_claim,yes,no,False,,
 "arm 4 (as arm 3, schema poc2)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D001a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D002b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D003a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D003a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D004b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D005a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D005a,abstract,country_named,Malaysia,West Malaysia,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D006a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D006a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D006a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D007b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D008a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D009a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D009a,abstract,country_named,United States,United States,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D010a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D010a,abstract,country_named,China,China,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D011a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D011a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D012b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D012b,full text,country_named,India,India,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D013b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D013b,full text,country_named,China,China,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D014b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D014b,full text,country_named,India,India,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D015a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D015a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D016b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D018b,full text,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D018b,full text,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D019a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D019a,abstract,country_named,United States,United States,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D020a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D020a,abstract,country_named,not stated,United States,False,False,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D021b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D022a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D022a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D023a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D023a,abstract,country_named,not stated,not_stated,True,False,False
+"arm 5 (arm 4 + name cleaning, smaller windows)",D024a,abstract,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 5 (arm 4 + name cleaning, smaller windows)",D025b,full text,text_status,complete,complete,True,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True

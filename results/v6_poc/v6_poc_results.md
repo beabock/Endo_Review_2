@@ -313,3 +313,26 @@ paper text was not available, so slightly fewer abbreviations are expanded than 
 
 These rules were written while looking at these same papers, so the replayed numbers are optimistic. The 15
 DEV rows outside `poc_prefix_25` have not been looked at and stay the check before freezing.
+
+## 10. Arm 5: pipeline 0.3 (added 2026-12-22)
+
+Job 34854200, same model, prompts and GPU type as arm 4. 25 of 25 abstracts, 10 of 10 full texts, no
+failed calls. Same caveats: descriptive, few papers, Claude-seeded reference, and the name rules were
+written while looking at these papers.
+
+| | arm 3 | arm 4 | arm 5 |
+|---|---|---|---|
+| Pair F1, abstracts (95 % interval) | 0.65 (0.36 to 0.86) | 0.70 (0.45 to 0.90) | 0.71 (0.47 to 0.90) |
+| Pair F1, full text (95 % interval) | 0.15 (0.00 to 0.40) | 0.19 (0.00 to 0.48) | **0.75 (0.49 to 0.91)** |
+| Precision / recall, full text | 0.14 / 0.16 | 0.50 / 0.12 | 0.78 / 0.72 |
+| Reference fungi found, host ignored, full text | 17 of 25 | 11 of 25 | 21 of 25 |
+| Study type right, abstracts / full text | 13 of 15 / 7 of 10 | 15 of 15 / 9 of 10 | 15 of 15 / 9 of 10 |
+| GPU seconds per abstract / full text | 4.3 / 50.3 | 4.4 / 27.0 | 4.5 / 60.9 |
+
+- **Cost.** Scaled to 19,586 abstracts and 5,957 full texts: about 25 + 101 = 125 A100-hours. This may be high,
+  because with only 10 full texts the last long papers run alone.
+- **Paper-level fields did not change** (same prompts) and are now the weakest part. Agreement on
+  abstracts / full text: `primary_aim` 7 % / 13 %, isolate identification by sequencing 44 % / 20 %, biome
+  50 % / 50 %, sterilisation check 79 % / 38 %. `primary_aim` waits for Bea's blind re-check
+  (`dev_scoring/primary_aim_recheck.md`), since the reference itself is uncertain there.
+- D018b is still called "not a fungus-in-plant study".

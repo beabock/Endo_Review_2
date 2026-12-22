@@ -59,3 +59,15 @@ arm,reading_stage,field,accuracy,n_both_coded,n_matched,human_blank,model_blank
 "arm 4 (as arm 3, schema poc2)",full text,evidence_basis_lifestyle,1.0,3.0,3,0,0
 "arm 4 (as arm 3, schema poc2)",full text,fungal_lifestyle,1.0,3.0,3,0,0
 "arm 4 (as arm 3, schema poc2)",full text,tissue,0.667,3.0,3,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,effect_on_host,0.632,19.0,19,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,evidence_basis,0.5,12.0,19,7,5
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,evidence_basis_effect,0.333,6.0,19,12,10
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,evidence_basis_lifestyle,0.333,12.0,19,7,5
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,fungal_lifestyle,0.632,19.0,19,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",abstract,tissue,0.684,19.0,19,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,effect_on_host,0.579,19.0,19,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,evidence_basis,0.692,13.0,19,3,5
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,evidence_basis_effect,1.0,2.0,19,15,13
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,evidence_basis_lifestyle,0.833,12.0,19,3,6
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,fungal_lifestyle,0.632,19.0,19,0,0
+"arm 5 (arm 4 + name cleaning, smaller windows)",full text,tissue,0.789,19.0,19,0,0

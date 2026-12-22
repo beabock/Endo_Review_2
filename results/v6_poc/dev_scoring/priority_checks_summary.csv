@@ -27,3 +27,9 @@ arm,check,stage,n,agree,bea_named,model_named,model_named_bea_not,bea_named_mode
 "arm 4 (as arm 3, schema poc2)",text_status,full text,10,9,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 7, 'not_fungus_in_plant_study': 3}"
 "arm 4 (as arm 3, schema poc2)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
 "arm 4 (as arm 3, schema poc2)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
+"arm 5 (arm 4 + name cleaning, smaller windows)",country_named,abstract,14,12,6.0,8.0,2.0,0.0,0.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 5 (arm 4 + name cleaning, smaller windows)",text_status,abstract,15,15,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 14, 'not_fungus_in_plant_study': 1}"
+"arm 5 (arm 4 + name cleaning, smaller windows)",text_status,full text,10,9,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 7, 'not_fungus_in_plant_study': 3}"
+"arm 5 (arm 4 + name cleaning, smaller windows)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
+"arm 5 (arm 4 + name cleaning, smaller windows)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}

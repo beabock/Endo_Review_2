@@ -1,4 +1,4 @@
-# v6 PoC arms 0-4 vs Bea's DEV annotations (first 25 papers)
+# v6 PoC arms 0-5 vs Bea's DEV annotations (first 25 papers)
 
 Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. **Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement with a Claude-seeded, human-reviewed reference.
 
@@ -36,6 +36,12 @@ Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted).
 | arm 4 (as arm 3, schema poc2) | text_status | full text | 10 | 9 |  |  |  |  |  |
 | arm 4 (as arm 3, schema poc2) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
 | arm 4 (as arm 3, schema poc2) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | country_named | abstract | 14 | 12 | 6.0 | 8.0 | 2.0 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | text_status | abstract | 15 | 15 |  |  |  |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | text_status | full text | 10 | 9 |  |  |  |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
 
 Values seen (text_status, ubiquity_claim):
 
@@ -59,6 +65,10 @@ Values seen (text_status, ubiquity_claim):
 | arm 4 (as arm 3, schema poc2) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 7, 'not_fungus_in_plant_study': 3} |
 | arm 4 (as arm 3, schema poc2) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
 | arm 4 (as arm 3, schema poc2) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 5 (arm 4 + name cleaning, smaller windows) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 14, 'not_fungus_in_plant_study': 1} |
+| arm 5 (arm 4 + name cleaning, smaller windows) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 7, 'not_fungus_in_plant_study': 3} |
+| arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
+| arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
 
 ### Lifestyle 'unclear'
 
@@ -74,6 +84,8 @@ Values seen (text_status, ubiquity_claim):
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | 80 | 30 | 27 | 3 | 4 | 1 | 0 | 0 |
 | arm 4 (as arm 3, schema poc2) | abstract | 31 | 11 | 28 | 7 | 19 | 6 | 3 | 1 |
 | arm 4 (as arm 3, schema poc2) | full text | 47 | 10 | 27 | 3 | 3 | 0 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | 43 | 6 | 28 | 7 | 19 | 5 | 0 | 2 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | 182 | 66 | 27 | 3 | 19 | 3 | 4 | 0 |
 
 Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares have different bases. The matched-pair columns compare like with like.
 
@@ -124,6 +136,10 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | D020a | abstract | country_named | not stated | United States |
 | arm 4 (as arm 3, schema poc2) | D024a | abstract | country_named | not stated | Indonesia |
 | arm 4 (as arm 3, schema poc2) | D025b | full text | ubiquity_claim | yes | no |
+| arm 5 (arm 4 + name cleaning, smaller windows) | D018b | full text | text_status | complete | not_fungus_in_plant_study |
+| arm 5 (arm 4 + name cleaning, smaller windows) | D020a | abstract | country_named | not stated | United States |
+| arm 5 (arm 4 + name cleaning, smaller windows) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 5 (arm 4 + name cleaning, smaller windows) | D025b | full text | ubiquity_claim | yes | no |
 
 ## 2. Pairs (precision / recall / F1, genus-level pair key)
 
@@ -139,6 +155,8 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 3 (v6, qwen2.5-32b AWQ, vLLM) | full text | 4 | 24 | 21 | 0.143 | 0.16 | 0.151 | 4 | 8 | 0.0 | 0.546 | 0.0 | 0.391 | 0.0 | 0.4 |
 | arm 4 (as arm 3, schema poc2) | abstract | 16 | 6 | 8 | 0.727 | 0.667 | 0.696 | 16 | 10 | 0.476 | 0.929 | 0.381 | 0.933 | 0.45 | 0.895 |
 | arm 4 (as arm 3, schema poc2) | full text | 3 | 3 | 22 | 0.5 | 0.12 | 0.194 | 3 | 8 | 0.0 | 1.0 | 0.0 | 0.35 | 0.0 | 0.483 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | 16 | 5 | 8 | 0.762 | 0.667 | 0.711 | 8 | 10 | 0.545 | 0.938 | 0.381 | 0.933 | 0.474 | 0.898 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | 18 | 5 | 7 | 0.783 | 0.72 | 0.75 | 13 | 8 | 0.474 | 0.97 | 0.48 | 0.885 | 0.486 | 0.906 |
 
 ## 3. Fields on matched pairs (accuracy where both sides coded)
 
@@ -204,6 +222,18 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | full text | evidence_basis_lifestyle | 1.0 | 3.0 | 3 | 0 | 0 |
 | arm 4 (as arm 3, schema poc2) | full text | fungal_lifestyle | 1.0 | 3.0 | 3 | 0 | 0 |
 | arm 4 (as arm 3, schema poc2) | full text | tissue | 0.667 | 3.0 | 3 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | effect_on_host | 0.632 | 19.0 | 19 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | evidence_basis | 0.5 | 12.0 | 19 | 7 | 5 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | evidence_basis_effect | 0.333 | 6.0 | 19 | 12 | 10 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | evidence_basis_lifestyle | 0.333 | 12.0 | 19 | 7 | 5 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | fungal_lifestyle | 0.632 | 19.0 | 19 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | tissue | 0.684 | 19.0 | 19 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | effect_on_host | 0.579 | 19.0 | 19 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | evidence_basis | 0.692 | 13.0 | 19 | 3 | 5 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | evidence_basis_effect | 1.0 | 2.0 | 19 | 15 | 13 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | evidence_basis_lifestyle | 0.833 | 12.0 | 19 | 3 | 6 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | fungal_lifestyle | 0.632 | 19.0 | 19 | 0 | 0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | tissue | 0.789 | 19.0 | 19 | 0 | 0 |
 
 ## 4. Paper-level fields (accuracy where both answered)
 
@@ -349,3 +379,31 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | method: isolate_id_sequencing | 8 | 5 | 0.2 | 0.036 | 0.624 |  |  |
 | arm 4 (as arm 3, schema poc2) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | fungus_source | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | strain_variation | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | sterilisation_checked | 14 | 14 | 0.786 | 0.524 | 0.924 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | biome | 14 | 14 | 0.5 | 0.268 | 0.732 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | n_pairs | 14 | 14 | 0.429 | 0.214 | 0.674 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: culture_sterilised | 14 | 9 | 0.556 | 0.267 | 0.811 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: microscopy_in_tissue | 14 | 9 | 0.778 | 0.453 | 0.937 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: direct_sequencing | 14 | 9 | 1.0 | 0.701 | 1.0 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: isolate_id_sequencing | 14 | 9 | 0.444 | 0.189 | 0.733 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | abstract | method: resynthesis_inoculation | 14 | 9 | 0.889 | 0.565 | 0.98 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | q1 | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | primary_aim | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | uncultured_taxa | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | strain_variation | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | sterilisation_checked | 8 | 8 | 0.375 | 0.137 | 0.694 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | biome | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | n_pairs | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: culture_sterilised | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: microscopy_in_tissue | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: isolate_id_sequencing | 8 | 5 | 0.2 | 0.036 | 0.624 |  |  |
+| arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
