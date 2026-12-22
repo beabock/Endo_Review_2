@@ -285,9 +285,31 @@ calls. Scored in `dev_scoring/`. Descriptive only, against the Claude-seeded DEV
 
 - **The gate fix worked.** The one wrong call left is D018b (*Aspergillus* from *Eugenia uniflora*, tested for
   enzyme inhibitors): marked "not a fungus-in-plant study", so the paper would be dropped.
-- **Packing lost fungi.** Stage 2 now reads windows of about 20,000 characters and lists only a few names
-  from each. D021b went from 7 fungi to 1, D025b from 28 to 6, D012b from 75 to 18, D007b from 50 to 15.
-  Arm 4 should not be used for full texts as it is. The other changes ran in the same job, so packing is
-  the likely cause and not a proven one; a run with smaller windows would show it.
+- **A filter bug threw away real fungi.** The new gene-id filter dropped any name whose first word had an
+  underscore, and the PDF reader writes italics as `_Phacidium lacerum_`. 21 full-text entries were lost,
+  19 of them in D021b, which looked as if it had gone from 7 fungi to 1. *Aspergillus* in D018b was lost too.
+- **Large windows probably lost some as well.** Of the 3 windows of about 20,000 characters in D025b, 2 came back
+  empty (28 entries in arm 3, 6 here). An earlier version of this section blamed packing for all of it.
 - **Hosts are the other half of the full-text problem, in both arms.** The fungus is often right and the
   host is "not stated", a common name ("hybrid poplars (Populus nigra x ...)") or an abbreviation.
+
+### Fixes for arm 5 (pipeline 0.3, 2026-12-22)
+
+- Names are cleaned after the model runs, from what the paper itself says (`v6_names.py`): italics removed,
+  abbreviations written out, the scientific name used where the paper gives one, lists of hosts split, and
+  "not stated" filled in when the paper card names exactly one host. The original stays in `fungus_raw` and
+  `host_plant_raw`, with the rule used. No prompt was changed.
+- Full-text windows are about 6,000 characters, not 20,000.
+- The scorer accepts either spelling of a host ("corn" or *Zea mays*).
+
+The saved model answers of arms 3 and 4 were replayed through the new code (no new model calls; the full
+paper text was not available, so slightly fewer abbreviations are expanded than in a real run):
+
+| pair F1 | arm 3 as run | arm 3 replayed | arm 4 as run | arm 4 replayed |
+|---|---|---|---|---|
+| abstracts | 0.65 | 0.67 | 0.70 | 0.71 |
+| full text | 0.15 | 0.40 | 0.19 | 0.47 |
+| full text: reference fungi found, host ignored | 17 of 25 | 20 of 25 | 11 of 25 | 16 of 25 |
+
+These rules were written while looking at these same papers, so the replayed numbers are optimistic. The 15
+DEV rows outside `poc_prefix_25` have not been looked at and stay the check before freezing.

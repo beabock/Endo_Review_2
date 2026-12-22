@@ -10,6 +10,12 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-22: v6 pipeline 0.3 (after arm 4)
+- Fixed: the gene-id filter dropped italic fungus names from PDFs. New: `v6_names.py` cleans fungus and host
+  names from the paper's own text and keeps the originals. Full-text windows are 6,000 characters. The
+  prompts are unchanged. Reasons and numbers: `results/v6_poc/v6_poc_results.md`, section 9.
+- To do: arm 5 on the same 25 DEV papers, then the 15 untouched DEV rows, then freeze.
+
 ## 2026-12-22: mycorrhizal and PGPR records left out of every analysis (Bea's decision)
 - Before, they were removed only from the country results. All stage 04 and 05 scripts that used the
   unfiltered dataset now read `data/Ollama_cleaned_synresolved_filtered.csv`. That file also leaves out
@@ -70,8 +76,8 @@ No re-run yet, so no committed table or figure is updated, except the resolution
   Wilson for field accuracy). Plan: `docs/validation_with_existing_annotations.md`.
 
 **Open**
-- v6 often writes hosts as common or shortened names ("hybrid poplar", "S. adstringens"). These fail
-  taxon resolution and count as misses in scoring.
+- v6 often writes hosts as common or shortened names ("hybrid poplar", "S. adstringens"). Addressed in
+  pipeline 0.3 above; names the paper gives only in common form ("tall fescue") remain.
 
 ## 2026-12-09 — v6 extraction fixes after scoring the PoC on DEV (schema `poc2` / `dev2`, pipeline 0.2)
 `scripts/01_data_preproccessing/extract_v6_poc.py`, `pdf_segment.py` (new `pack_segments`; v5's

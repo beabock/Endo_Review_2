@@ -54,13 +54,15 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extract_schema as S          # noqa: E402  (vocabularies are LOCKED here)
+import v6_names  # noqa: E402
 
 try:
     import requests                 # noqa: E402
 except Exception:                   # pragma: no cover
     requests = None
 
-PIPELINE_VERSION = "v6-poc-0.2"   # 0.2 (2026-12-09): packing, no pair cap, reference strip, poc2/dev2
+PIPELINE_VERSION = "v6-poc-0.3"   # 0.3 (2026-12-22): names cleaned (v6_names.py), smaller windows, gene-id filter fixed
+#                                   0.2 (2026-12-09): packing, no pair cap, reference strip, poc2/dev2
 TIMEOUT_EXC = requests.exceptions.Timeout if requests else TimeoutError
 
 # ============================================================================ vocab (additions)
@@ -472,7 +474,9 @@ _GENE_ID = re.compile(r"[_]|\d{3,}|^[A-Z0-9]{2,}\d")      # POPTR_0003s14620, AT
 
 def nonfungal_reason(name: str) -> str:
     """'' if the name may be a fungus; else why it is dropped (bacterial genus / gene id)."""
-    n = str(name or "").strip()
+    n = v6_names.clean_markup(name)              # PDF italics (_Phacidium lacerum_) looked like gene ids in 0.2
+    if re.search(r"(?i)\bbacteri", n):
+        return "bacteria"
     g = re.sub(r"[^a-z]", "", n.split()[0].lower()) if n.split() else ""
     if g in BACTERIAL_GENERA:
         return "bacterial_genus"
@@ -639,6 +643,9 @@ def evidence_windows(ent: dict, text: str, host_hint: str, cap: int = 3500) -> s
     if g and len(g) > 3:
         pat.append(re.escape(g[0]) + r"\.\s+" + re.escape(" ".join(ent["fungus"].split()[1:2]) or "zzzz"))
         pat.append(re.escape(g))
+    raw_f = str(ent.get("fungus_raw") or "")
+    if len(raw_f) > 3 and raw_f != ent["fungus"]:
+        pat.append(re.escape(raw_f))
     rx = re.compile("|".join(pat), re.I) if pat else None
     hits = [i for i, s in enumerate(sents) if rx and rx.search(s)]
     picked, seen = [], set()
@@ -648,7 +655,11 @@ def evidence_windows(ent: dict, text: str, host_hint: str, cap: int = 3500) -> s
                 seen.add(j)
                 picked.append(j)
     if host_hint and ent.get("host_plant", "").lower() not in ("", "not stated"):
-        hr = re.compile(re.escape(ent["host_plant"].split()[0]), re.I)
+        words = {ent["host_plant"].split()[0]}
+        raw_h = str(ent.get("host_plant_raw") or "").split()
+        if raw_h and len(raw_h[0]) > 3 and ent.get("host_name_rule") != "single_study_host":
+            words.add(raw_h[0])                     # the text may say "poplar" where the pair now says Populus
+        hr = re.compile("|".join(map(re.escape, sorted(words))), re.I)
         for i, s in enumerate(sents):
             if i not in seen and hr.search(s) and EFFECT_TRIG.search(s) and len(picked) < 24:
                 seen.add(i)
@@ -943,6 +954,36 @@ def card_checks(card: dict) -> list[str]:
     return flags
 
 
+def clean_entities(ents: dict, names) -> tuple[dict, list]:
+    """Clean every fungus and host name (v6_names), then merge entries that became the same pair.
+    -> (entities, entries dropped because the full name is not a fungus)."""
+    out, dropped = {}, []
+    for e in ents.values():
+        raw_f, raw_h = e.get("fungus"), e.get("host_plant")
+        fu, f_rule = names.fungus(raw_f)
+        why = nonfungal_reason(fu)
+        if why:
+            dropped.append({"fungus": raw_f, "reason": why, "chunk": None})
+            continue
+        for ho, h_rule in names.hosts(raw_h):
+            key = (name_key(fu), host_key(ho))
+            if not key[0]:
+                continue
+            cur = out.get(key)
+            if cur is None:
+                out[key] = {**e, "tissue": set(e["tissue"]), "key": key, "fungus": fu, "host_plant": ho,
+                            "fungus_raw": raw_f, "host_plant_raw": raw_h, "fungus_name_rule": f_rule,
+                            "host_name_rule": h_rule}
+                continue
+            cur["tissue"] |= e["tissue"]
+            cur["n_chunks"] += e["n_chunks"]
+            if cur["host_name_rule"] == "single_study_host" and h_rule != "single_study_host":   # a stated host wins
+                cur.update(host_plant_raw=raw_h, host_name_rule=h_rule)
+            if cur["quote_support"] == "none" and e["quote_support"] != "none":
+                cur.update(evidence_quote=e["evidence_quote"], quote_support=e["quote_support"], quote_best=None)
+    return out, dropped
+
+
 def split_chunk(ch: str) -> list[str] | None:
     """Two halves of a Stage-2 window, cut at the paragraph (else line) break nearest the middle."""
     mid = len(ch) // 2
@@ -1049,6 +1090,13 @@ def run_paper(row: dict, llm: LLM, a, genera) -> dict:
             cur["n_chunks"] += 1
             if cur["quote_support"] == "none" and sup != "none":
                 cur.update(evidence_quote=e.get("evidence_quote", ""), quote_support=sup, quote_best=None)
+    if is_fix(V):
+        # one spelling per name, from the paper itself; the same pair written differently becomes one entry
+        names = v6_names.Names(prep["full_text"], card.get("study_hosts"))
+        ents, dup = clean_entities(ents, names)
+        dropped += dup
+        for h in host_recs:
+            h["host_plant"] = names.host(h.get("host_plant"))[0]
     # a fungus listed with a host AND with "not stated" -> drop the host-less duplicate
     byf = {}
     for (fk, hk) in ents:
@@ -1146,7 +1194,8 @@ EXTRA_COLS = ["pipeline_version", "run_id", "arm", "listed_rank", "n_chunks_supp
               "study_hosts", "language_guess", "uncovered_name_candidates"]
 EXTRA_COLS_FIX = ["organisms_studied", "fungus_plant_link", "text_status_model", "card_flags",
                   "coordinates_text_rejected", "n_entities_classified", "n_dropped_nonfungal", "dropped_nonfungal",
-                  "references_removed_chars", "n_chunk_splits"]
+                  "references_removed_chars", "n_chunk_splits", "fungus_raw", "host_plant_raw", "fungus_name_rule",
+                  "host_name_rule"]
 EXTRA_COLS_DEV1 = ["location_text", "country_resolution", "country_conflict", "country_candidates",
                    "n_hosts", "n_hosts_unnamed_only", "n_hosts_none_found"]
 HOST_COLS = ["paper_id", "row_id", "run_id", "arm", "model", "data_source", "host_plant", "endophytes_found",
@@ -1235,7 +1284,8 @@ def to_rows(rec: dict, run_id: str, arm: str, model: str = "") -> list[dict]:
                     "verification_flags": "|".join(it["flags"]),
                     "fungal_taxon": e["fungus"], "plant_host": e["host_plant"],
                     "primary_guild": S.LIFESTYLE_TO_LEGACY_GUILD.get(c.get("lifestyle"), "Unknown"),
-                    "country": card.get("country_named"), "presence_absence": "Present"})
+                    "country": card.get("country_named"), "presence_absence": "Present",
+                    **{k: e[k] for k in ("fungus_raw", "host_plant_raw", "fungus_name_rule", "host_name_rule") if k in e}})
     if not out:
         out.append({**base, "presence_absence": "None Found"})
     return out
@@ -1336,8 +1386,8 @@ def main() -> int:
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--max-pairs", type=int, default=0,
                     help="Stage-3 pairs per paper, top-ranked first; 0 = all (default since 2026-12-09; the PoC used 12)")
-    ap.add_argument("--chunk-chars", type=int, default=20000,
-                    help="full text: pack sections into Stage-2 windows of about this many characters (~5k tokens); "
+    ap.add_argument("--chunk-chars", type=int, default=6000,
+                    help="full text: pack sections into Stage-2 windows of about this many characters (6000 = ~1.5k tokens; 20000 in arm 4 left windows empty); "
                          "0 = one window per section, as the PoC ran")
     ap.add_argument("--stage2-max-tokens", type=int, default=6144,
                     help="completion cap for Stage-2 calls (packed windows list more names); others use --max-tokens")
