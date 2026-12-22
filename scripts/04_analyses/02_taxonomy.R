@@ -1,5 +1,5 @@
 # BMB 2026-06-05
-# Computes plant and fungal taxonomic coverage against the GBIF backbone -
+# Computes plant and fungal taxonomic coverage against the taxonomy the dataset was resolved to -
 # what fraction of known diversity is represented in the dataset.
 
 library(dplyr)
@@ -11,7 +11,6 @@ library(scales)
 source("scripts/utils/pipeline_helpers.R")
 
 INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
-GBIF_TAXON_FILE <- "data/Reference_datasets/gbif_backbone/Taxon.tsv"
 PBDB_FILE <- "data/Reference_datasets/pbdb_all.csv"
 OUTPUT_DIR <- "results/taxonomy_analysis"
 
@@ -24,45 +23,21 @@ resolve_existing_path <- function(candidates) {
 	return(candidates[[1]])
 }
 
-GBIF_TAXON_FILE <- resolve_existing_path(c(
-	GBIF_TAXON_FILE,
-	"../data/Reference_datasets/gbif_backbone/Taxon.tsv",
-	"../../data/Reference_datasets/gbif_backbone/Taxon.tsv"
-))
-
 PBDB_FILE <- resolve_existing_path(c(
 	PBDB_FILE,
 	"../data/Reference_datasets/pbdb_all.csv",
 	"../../data/Reference_datasets/pbdb_all.csv"
 ))
 
-# Use centrally defined cache paths
-GBIF_MIN_RDS <- file.path(CACHE_DIR, "gbif_taxa_min.rds")
-GBIF_REF_RDS <- file.path(CACHE_DIR, "gbif_reference_species.rds")
-GBIF_MIN_QS <- file.path(CACHE_DIR, "gbif_taxa_min.qs")
-GBIF_REF_QS <- file.path(CACHE_DIR, "gbif_reference_species.qs")
-
-# fast reader wrapper: prefer vroom when available
-fast_read_tsv <- function(path, col_select = NULL) {
-	if (requireNamespace("vroom", quietly = TRUE)) {
-		vroom::vroom(path, delim = "\t", col_select = col_select, progress = FALSE)
-	} else {
-		readr::read_tsv(path, show_col_types = FALSE, progress = FALSE, col_select = col_select)
-	}
-}
-
 SUMMARY_FILE <- file.path(OUTPUT_DIR, "plant_species_coverage_summary.csv")
 PHYLUM_FILE <- file.path(OUTPUT_DIR, "plant_species_coverage_by_phylum.csv")
 GENUS_PHYLUM_FILE <- file.path(OUTPUT_DIR, "plant_genus_coverage_by_phylum.csv")
 FAMILY_PHYLUM_FILE <- file.path(OUTPUT_DIR, "plant_family_coverage_by_phylum.csv")
 TOP_SPECIES_FILE <- file.path(OUTPUT_DIR, "top_studied_plant_species.csv")
+STUDIED_TAXA_FILE <- file.path(OUTPUT_DIR, "studied_plant_taxa_all.csv")
 
 if (!file.exists(INPUT_FILE)) {
 	stop("Input file not found: ", INPUT_FILE)
-}
-
-if (!file.exists(GBIF_TAXON_FILE)) {
-	stop("GBIF Taxon.tsv file not found: ", GBIF_TAXON_FILE)
 }
 
 if (!dir.exists(OUTPUT_DIR)) {
@@ -87,155 +62,18 @@ if (length(missing_cols) > 0) {
 	stop("Missing required columns in input data: ", paste(missing_cols, collapse = ", "))
 }
 
-message("Loading GBIF backbone reference species (with caching)...")
+message("Loading the taxon reference...")
+plant_reference <- load_taxon_reference(kingdom = "Plantae")
+taxonomy_label <- taxon_reference_label()
 
-# Define phylum resolution function (needed for both cache build and load)
-resolve_phylum_from_lineage <- function(start_taxon_id, parent_map, phylum_map, max_steps = 40) {
-	current <- start_taxon_id
-	steps <- 0
-	while (!is.na(current) && current != "" && steps < max_steps) {
-		p <- unname(phylum_map[current])
-		if (length(p) > 0 && !is.na(p) && p != "") {
-			return(p)
-		}
-		next_id <- unname(parent_map[current])
-		if (length(next_id) == 0 || is.na(next_id) || next_id == "" || identical(next_id, current)) {
-			break
-		}
-		current <- next_id
-		steps <- steps + 1
-	}
-	""
-}
+# Phylum is already backfilled from the parent chain in the reference file.
+reference_species <- plant_reference %>%
+	filter(taxonRank == "SPECIES") %>%
+	distinct(taxonID, .keep_all = TRUE)
 
-resolve_phylum_lookup <- function(gbif_taxa_min, parent_lookup, max_iter = 40) {
-	resolved_phylum <- setNames(gbif_taxa_min$phylum, gbif_taxa_min$taxonID)
-	unresolved_ids <- names(resolved_phylum)[resolved_phylum == "" | is.na(resolved_phylum)]
-
-	if (length(unresolved_ids) == 0) {
-		return(resolved_phylum)
-	}
-
-	for (i in seq_len(max_iter)) {
-		if (length(unresolved_ids) == 0) {
-			break
-		}
-
-		parent_ids <- unname(parent_lookup[unresolved_ids])
-		parent_phylum <- unname(resolved_phylum[parent_ids])
-		fillable <- !is.na(parent_phylum) & parent_phylum != ""
-
-		if (!any(fillable)) {
-			break
-		}
-
-		resolved_phylum[unresolved_ids[fillable]] <- parent_phylum[fillable]
-		unresolved_ids <- names(resolved_phylum)[resolved_phylum == "" | is.na(resolved_phylum)]
-	}
-
-	resolved_phylum
-}
-
-if (file.exists(GBIF_MIN_RDS) && file.exists(GBIF_REF_RDS)) {
-	message("Loading cached GBIF objects...")
-	gbif_taxa_min <- step_time(
-		"Loading cached GBIF minimal taxonomy cache",
-		cache_read_object(GBIF_MIN_QS, GBIF_MIN_RDS)
-	)
-	reference_species <- step_time(
-		"Loading cached GBIF reference species cache",
-		cache_read_object(GBIF_REF_QS, GBIF_REF_RDS)
-	)
-	
-	# Rebuild lookup tables from cached data
-	parent_lookup <- step_time(
-		"Rebuilding GBIF parent/phylum lookup tables",
-		setNames(gbif_taxa_min$parentNameUsageID, gbif_taxa_min$taxonID)
-	)
-	phylum_lookup <- step_time(
-		"Resolving GBIF phylum lookup from lineage",
-		resolve_phylum_lookup(gbif_taxa_min, parent_lookup)
-	)
-} else {
-	# Build a minimal accepted Plantae taxonomy index for lineage-based phylum backfill.
-	gbif_taxa_min <- step_time(
-		"Building minimal GBIF taxonomy cache",
-		fast_read_tsv(
-			GBIF_TAXON_FILE,
-			col_select = all_of(c("taxonID", "parentNameUsageID", "phylum", "taxonomicStatus", "kingdom"))
-		) %>%
-			mutate(
-				taxonID = as.character(taxonID),
-				parentNameUsageID = as.character(parentNameUsageID),
-				phylum = as.character(phylum),
-				taxonomicStatus = str_to_lower(str_trim(taxonomicStatus)),
-				kingdom = str_trim(kingdom)
-			) %>%
-			filter(
-				kingdom == "Plantae",
-				taxonomicStatus == "accepted",
-				!is.na(taxonID),
-				taxonID != ""
-			) %>%
-			mutate(phylum = if_else(is.na(phylum), "", str_squish(phylum)))
-	)
-
-	parent_lookup <- setNames(gbif_taxa_min$parentNameUsageID, gbif_taxa_min$taxonID)
-	phylum_lookup <- setNames(gbif_taxa_min$phylum, gbif_taxa_min$taxonID)
-
-	reference_species <- step_time(
-		"Building GBIF reference species cache",
-		fast_read_tsv(
-			GBIF_TAXON_FILE,
-			col_select = all_of(c("taxonID", "canonicalName", "taxonRank", "taxonomicStatus", "kingdom", "phylum", "family", "genus"))
-		) %>%
-			mutate(
-				taxonID = as.character(taxonID),
-				taxonRank = str_to_upper(str_trim(taxonRank)),
-				taxonomicStatus = str_to_lower(str_trim(taxonomicStatus)),
-				kingdom = str_trim(kingdom),
-				phylum = if_else(is.na(phylum), "", str_squish(phylum))
-			) %>%
-			filter(
-				kingdom == "Plantae",
-				taxonRank == "SPECIES",
-				taxonomicStatus == "accepted",
-				!is.na(taxonID),
-				taxonID != ""
-			) %>%
-			distinct(taxonID, .keep_all = TRUE)
-	)
-
-	# Save caches for future runs
-	try({
-		cache_write_object(gbif_taxa_min, GBIF_MIN_QS, GBIF_MIN_RDS)
-		cache_write_object(reference_species, GBIF_REF_QS, GBIF_REF_RDS)
-		message("Saved GBIF caches to QS and RDS files.")
-	}, silent = TRUE)
-
-	# Ensure parent/phylum lookups exist in this branch
-	parent_lookup <- setNames(gbif_taxa_min$parentNameUsageID, gbif_taxa_min$taxonID)
-	phylum_lookup <- step_time(
-		"Resolving GBIF phylum lookup from lineage",
-		resolve_phylum_lookup(gbif_taxa_min, parent_lookup)
-	)
-}
-
-missing_phylum_before_backfill <- sum(is.na(reference_species$phylum) | reference_species$phylum == "")
-
-if (missing_phylum_before_backfill > 0) {
-	reference_species <- step_time(
-		"Backfilling missing phylum values from GBIF lineage",
-		{
-			resolved_values <- unname(phylum_lookup[reference_species$taxonID])
-			reference_species %>%
-				mutate(phylum = if_else(phylum == "" & !is.na(resolved_values) & resolved_values != "", resolved_values, phylum))
-		}
-	)
-}
-
-missing_phylum_after_backfill <- sum(is.na(reference_species$phylum) | reference_species$phylum == "")
-phylum_backfilled_count <- missing_phylum_before_backfill - missing_phylum_after_backfill
+missing_phylum_after_backfill <- sum(reference_species$phylum == "")
+phylum_backfilled_count <- sum(reference_species$phylum_backfilled == "1")
+missing_phylum_before_backfill <- missing_phylum_after_backfill + phylum_backfilled_count
 
 total_known_plant_species_raw <- nrow(reference_species)
 
@@ -245,14 +83,12 @@ pbdb_extinct_only_species_count <- 0L
 gbif_species_removed_by_pbdb <- 0L
 
 if (file.exists(PBDB_FILE)) {
-	pbdb_raw <- step_time(
-		"Loading PBDB extinct taxa to exclude extinct plant species from denominator",
+	pbdb_raw <- (
 		read_csv(PBDB_FILE, show_col_types = FALSE, skip = 16)
 	)
 
 	if (all(c("taxon_rank", "taxon_name", "accepted_rank", "accepted_name", "is_extant") %in% names(pbdb_raw))) {
-		pbdb_species_status <- step_time(
-			"Summarizing PBDB extant/extinct species",
+		pbdb_species_status <- (
 			pbdb_raw %>%
 			mutate(
 				taxon_rank = str_to_lower(str_trim(taxon_rank)),
@@ -305,7 +141,7 @@ if (file.exists(PBDB_FILE)) {
 		warning("PBDB file found but expected columns are missing. Extinct-species filtering was skipped.")
 	}
 } else {
-	message("PBDB file not found; denominator uses GBIF accepted species without extinct filtering.")
+	message("PBDB file not found; denominator uses all accepted species without extinct filtering.")
 }
 
 total_known_plant_species <- nrow(reference_species)
@@ -329,6 +165,8 @@ study_species_links <- study_data %>%
 	filter(!is.na(accepted_id), accepted_id != "") %>%
 	distinct(paper_id, plant_host_resolved, accepted_id)
 
+check_reference_match(study_species_links$accepted_id, plant_reference$taxonID, "Plant host")
+
 study_species_matched <- study_species_links %>%
 	inner_join(reference_species, by = c("accepted_id" = "taxonID"))
 
@@ -342,7 +180,9 @@ coverage_pct <- if (total_known_plant_species > 0) {
 	NA_real_
 }
 
+# The "gbif" in the column names below is historical; taxonomy_reference says which taxonomy was used.
 coverage_summary <- tibble(
+	taxonomy_reference = taxonomy_label,
 	dataset_rows = nrow(study_data),
 	rows_with_plantae_host = sum(!is.na(study_data$plant_host_accepted_ids) & study_data$plant_host_accepted_ids != "", na.rm = TRUE),
 	unique_papers_with_plantae_host_ids = n_distinct(study_species_links$paper_id),
@@ -430,11 +270,21 @@ top_studied_species <- study_species_matched %>%
 
 write_csv(top_studied_species, TOP_SPECIES_FILE)
 
+# Every studied host, not just the top 100. A host named only to genus ("Quercus sp.") still means the
+# genus and family have been studied, so all ranks are kept here. Used by the understudied-taxa lists
+# and by the plots that look up a host's family.
+studied_taxa_all <- study_species_links %>%
+	inner_join(plant_reference, by = c("accepted_id" = "taxonID")) %>%
+	distinct(paper_id, accepted_id, canonicalName, taxonRank, phylum, family, genus) %>%
+	count(accepted_id, canonicalName, taxonRank, phylum, family, genus, name = "study_count", sort = TRUE)
+
+write_csv(studied_taxa_all, STUDIED_TAXA_FILE)
+
 message("Taxonomy coverage analysis complete:")
-message("  GBIF species missing phylum before lineage backfill: ", comma(missing_phylum_before_backfill))
-message("  GBIF species phylum backfilled from lineage: ", comma(phylum_backfilled_count))
-message("  GBIF species still missing phylum after backfill: ", comma(missing_phylum_after_backfill))
-message("  Known plant species (GBIF accepted, raw): ", comma(total_known_plant_species_raw))
+message("  Species missing phylum before lineage backfill: ", comma(missing_phylum_before_backfill))
+message("  Species phylum backfilled from lineage: ", comma(phylum_backfilled_count))
+message("  Species still missing phylum after backfill: ", comma(missing_phylum_after_backfill))
+message("  Known plant species (", taxonomy_label, ", raw): ", comma(total_known_plant_species_raw))
 message("  PBDB extinct species names (all extinct records): ", comma(pbdb_extinct_species_count))
 message("  PBDB extinct-only species names (not also marked extant): ", comma(pbdb_extinct_only_species_count))
 message("  Species removed by PBDB extinct filter: ", comma(gbif_species_removed_by_pbdb))

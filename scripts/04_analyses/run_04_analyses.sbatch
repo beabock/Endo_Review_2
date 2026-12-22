@@ -23,20 +23,6 @@ cd "$PROJECT_ROOT"
 mkdir -p results/logs
 mkdir -p .rlibs/R/library
 
-# Reuse shared GBIF backbone from parent checkout if local copy is missing.
-LOCAL_GBIF_DIR="data/Reference_datasets/gbif_backbone"
-PARENT_GBIF_DIR="../data/Reference_datasets/gbif_backbone"
-mkdir -p "$(dirname "$LOCAL_GBIF_DIR")"
-if [ -L "$LOCAL_GBIF_DIR" ]; then
-    echo "GBIF symlink already exists: $LOCAL_GBIF_DIR -> $(readlink "$LOCAL_GBIF_DIR")"
-elif [ -d "$LOCAL_GBIF_DIR" ]; then
-    echo "GBIF directory already exists at $LOCAL_GBIF_DIR; skipping symlink creation"
-elif [ -d "$PARENT_GBIF_DIR" ]; then
-    ln -s "$PARENT_GBIF_DIR" "$LOCAL_GBIF_DIR" && echo "Linked $LOCAL_GBIF_DIR -> $PARENT_GBIF_DIR" || echo "Warning: failed to create symlink $LOCAL_GBIF_DIR"
-else
-    echo "GBIF backbone not found in parent path: $PARENT_GBIF_DIR; continuing without symlink"
-fi
-
 # Default START_STEP for Stage 04 is step 1 unless overridden.
 if [ -z "${START_STEP:-}" ]; then
     START_STEP=1
@@ -51,14 +37,16 @@ if [ -x ".venv/bin/python" ]; then
 elif [ -x ".venv/Scripts/python.exe" ]; then
     PYTHON_BIN=".venv/Scripts/python.exe"
 else
-    module load python/3.11
-    python -m venv .venv
+    # Module names on Monsoon carry the patch version.
+    module load python/3.11.15 2>/dev/null || module load python/3.11 2>/dev/null || true
+    PY3="$(command -v python3 || command -v python)" || { echo "ERROR: no python found"; exit 1; }
+    "$PY3" -m venv .venv
     PYTHON_BIN=".venv/bin/python"
 fi
 
 # Python deps
-if ! "$PYTHON_BIN" -c "import pandas" >/dev/null 2>&1; then
-    "$PYTHON_BIN" -m pip install --upgrade pip pandas
+if ! "$PYTHON_BIN" -c "import pandas, numpy, scipy, openpyxl" >/dev/null 2>&1; then
+    "$PYTHON_BIN" -m pip install --upgrade pip pandas numpy scipy openpyxl
 fi
 
 export R_LIBS_USER="$PROJECT_ROOT/.rlibs/R/library"
@@ -87,6 +75,8 @@ Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=F
 Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); if (!requireNamespace('rnaturalearth', quietly=TRUE)) { install.packages('rnaturalearth', lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org') }"
 Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); if (!requireNamespace('rnaturalearthdata', quietly=TRUE)) { install.packages('rnaturalearthdata', lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org') }"
 
+Rscript -e "for (p in c('leaflet', 'htmlwidgets', 'jsonlite')) if (!requireNamespace(p, quietly=TRUE)) install.packages(p, lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org')"
+
 # Required inputs check
 REQUIRED_FILES=(
     "data/Ollama_cleaned_synresolved_standardized_final.csv"
@@ -100,6 +90,10 @@ for f in "${REQUIRED_FILES[@]}"; do
         exit 1
     fi
 done
+
+echo "--- Taxon reference: must be the taxonomy the dataset was resolved against ---"
+"$PYTHON_BIN" scripts/utils/build_taxon_reference.py ${TAXON_TSV:+--taxon-tsv "$TAXON_TSV"} \
+    --check-ids data/Ollama_cleaned_synresolved_standardized_final.csv
 
 echo "--- Starting Stage 04 Analyses ---"
 echo "Step 1: Geographic Bias Analysis (study count vs latitude)"
@@ -151,4 +145,53 @@ else
     echo "Skipping Step 7 (START_STEP=${START_STEP})"
 fi
 
-echo "Stage 04 complete. Check results/country_analysis, results/taxonomy_analysis, results/interaction_analysis, results/manuscript_dataset_summary.*, results/understudied_analysis, and results/crop_analysis"
+echo "Step 8: Geographic Bias Metrics and Map"
+if [ "$START_STEP" -le 8 ]; then
+    Rscript scripts/04_analyses/03_geographic_bias_mapping.R
+else
+    echo "Skipping Step 8 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 9: Biogeographic Realm Coverage"
+if [ "$START_STEP" -le 9 ]; then
+    Rscript scripts/04_analyses/03c_biogeographic_bias_mapping.R
+else
+    echo "Skipping Step 9 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 10: Plant Phyla by Continent"
+if [ "$START_STEP" -le 10 ]; then
+    Rscript scripts/04_analyses/05_continent_phylum_analysis.R
+else
+    echo "Skipping Step 10 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 11: Relationship Types (needed by stage 05)"
+if [ "$START_STEP" -le 11 ]; then
+    Rscript scripts/04_analyses/07_relationship_type_summary.R
+else
+    echo "Skipping Step 11 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 12: Biodiversity Priority Overlap"
+if [ "$START_STEP" -le 12 ]; then
+    Rscript scripts/04_analyses/08_biodiversity_priority_overlap.R
+else
+    echo "Skipping Step 12 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 13: Biodiversity Priority Robustness"
+if [ "$START_STEP" -le 13 ]; then
+    "$PYTHON_BIN" scripts/04_analyses/09_biodiversity_priority_robustness.py
+else
+    echo "Skipping Step 13 (START_STEP=${START_STEP})"
+fi
+
+echo "Step 14: Supplementary Tables"
+if [ "$START_STEP" -le 14 ]; then
+    "$PYTHON_BIN" scripts/make_supplementary_tables.py
+else
+    echo "Skipping Step 14 (START_STEP=${START_STEP})"
+fi
+
+echo "Stage 04 complete. Check results/ for the updated tables."

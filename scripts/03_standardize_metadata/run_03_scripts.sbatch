@@ -17,35 +17,23 @@ cd "$PROJECT_ROOT"
 mkdir -p results/logs
 mkdir -p .rlibs/R/library
 
-# Reuse the shared GBIF backbone from the parent Endo-Review checkout when
-# the local project copy is incomplete. This avoids copying the large dataset.
-LOCAL_GBIF_DIR="data/Reference_datasets/gbif_backbone"
-PARENT_GBIF_DIR="../data/Reference_datasets/gbif_backbone"
-
-if [ -L "$LOCAL_GBIF_DIR" ]; then
-    echo "GBIF symlink already exists: $LOCAL_GBIF_DIR -> $(readlink "$LOCAL_GBIF_DIR")"
-elif [ -d "$LOCAL_GBIF_DIR" ]; then
-    echo "GBIF directory already exists at $LOCAL_GBIF_DIR; skipping symlink"
-elif [ -d "$PARENT_GBIF_DIR" ]; then
-    mkdir -p data/Reference_datasets
-    ln -s "$PARENT_GBIF_DIR" "$LOCAL_GBIF_DIR"
-    echo "Linked $LOCAL_GBIF_DIR -> $PARENT_GBIF_DIR"
-else
-    echo "Warning: GBIF backbone not found at $PARENT_GBIF_DIR; script may fail."
-fi
-
-# Default to starting at filtering if the year-enriched file is already present.
-# Set START_STEP explicitly when you need to rerun earlier steps from scratch.
+# Start at step 1 whenever the resolver's output is here. The year-enriched CSV is in git, so its
+# presence does not mean it is up to date: starting from it would ignore a new extraction.
+# Set START_STEP=2 to skip standardization and the CrossRef year lookup on purpose.
+RESOLVED_FILE="data/Ollama_cleaned_synresolved.csv"
 YEAR_ENRICHED_FILE="data/Ollama_cleaned_synresolved_standardized_year.csv"
 if [ -z "${START_STEP:-}" ]; then
-    if [ -f "$YEAR_ENRICHED_FILE" ]; then
-        START_STEP=2
-        echo "Detected $YEAR_ENRICHED_FILE; defaulting START_STEP=2 to skip standardization and year enrichment."
-    else
+    if [ -f "$RESOLVED_FILE" ]; then
         START_STEP=1
-        echo "No year-enriched file detected; defaulting START_STEP=1."
+    else
+        echo "ERROR: $RESOLVED_FILE not found. Run stage 02 first, or set START_STEP=2 to use the existing $YEAR_ENRICHED_FILE."
+        exit 1
     fi
 fi
+if [ "$START_STEP" -ge 2 ] && [ "$RESOLVED_FILE" -nt "$YEAR_ENRICHED_FILE" ]; then
+    echo "WARNING: START_STEP=$START_STEP, but $RESOLVED_FILE is newer than $YEAR_ENRICHED_FILE."
+fi
+echo "START_STEP=$START_STEP"
 
 # Load necessary modules
 module purge
@@ -57,8 +45,10 @@ if [ -x ".venv/bin/python" ]; then
 elif [ -x ".venv/Scripts/python.exe" ]; then
     PYTHON_BIN=".venv/Scripts/python.exe"
 else
-    module load python/3.11
-    python -m venv .venv
+    # Module names on Monsoon carry the patch version.
+    module load python/3.11.15 2>/dev/null || module load python/3.11 2>/dev/null || true
+    PY3="$(command -v python3 || command -v python)" || { echo "ERROR: no python found"; exit 1; }
+    "$PY3" -m venv .venv
     PYTHON_BIN=".venv/bin/python"
 fi
 
@@ -91,6 +81,9 @@ Rscript -e "if (!requireNamespace('jsonlite', quietly=TRUE)) stop('Missing R pac
 Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); if (!requireNamespace('sf', quietly=TRUE)) { install.packages('sf', lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org'); if (!requireNamespace('sf', quietly=TRUE)) stop('Missing R package: sf (and automatic install failed)') }"
 Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); if (!requireNamespace('rnaturalearth', quietly=TRUE)) { install.packages('rnaturalearth', lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org') }"
 Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); if (!requireNamespace('rnaturalearthdata', quietly=TRUE)) { install.packages('rnaturalearthdata', lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org') }"
+
+echo "--- Taxon reference (from the same Taxon.tsv the resolver used) ---"
+"$PYTHON_BIN" scripts/utils/build_taxon_reference.py ${TAXON_TSV:+--taxon-tsv "$TAXON_TSV"}
 
 echo "--- Starting Python Processing ---"
 echo "Step 1: Standardizing Metadata..."

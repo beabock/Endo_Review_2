@@ -107,7 +107,7 @@ def load_taxonomy_index_cache(cache_path: str, source_path: str):
 
     if not isinstance(payload, dict):
         return None
-    if payload.get("cache_version") != 3:
+    if payload.get("cache_version") != 4:
         return None
 
     try:
@@ -136,7 +136,7 @@ def write_taxonomy_index_cache(cache_path: str, source_path: str, data) -> None:
     with open(cache_path, "wb") as handle:
         pickle.dump(
             {
-                "cache_version": 3,
+                "cache_version": 4,
                 "source_mtime_ns": source_stat.st_mtime_ns,
                 "source_size": source_stat.st_size,
                 "data": data,
@@ -404,7 +404,8 @@ def load_taxonomy_index(
     keep_kingdoms = {"Fungi", "Plantae", "Viridiplantae", "Chromista", "Chlorophyta", ""}
 
     with open(taxon_tsv, "r", encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\t")
+        # Darwin Core archives are unquoted; a stray " must not swallow the following rows
+        reader = csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)
         if taxonomy_source == "auto":
             taxonomy_source = detect_taxonomy_profile(reader.fieldnames or [])
         to_fields = TAXONOMY_PROFILES[taxonomy_source]
@@ -985,8 +986,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--taxon-tsv",
-        default="data/Reference_datasets/gbif_backbone/Taxon.tsv",
-        help="GBIF Taxon TSV path",
+        default=next((p for p in ("data/Reference_datasets/col_xr/Taxon.tsv",
+                                  "data/Reference_datasets/gbif_backbone/Taxon.tsv") if os.path.exists(p)),
+                     "data/Reference_datasets/col_xr/Taxon.tsv"),
+        help="Taxon.tsv path (default: Catalogue of Life XR if present, else the GBIF backbone)",
     )
     parser.add_argument(
         "--taxonomy-cache",

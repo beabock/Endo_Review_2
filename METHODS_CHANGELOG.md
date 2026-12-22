@@ -10,6 +10,54 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-22: downstream pipeline made ready for v6 output and Catalogue of Life
+No re-run yet, so no committed table or figure is updated, except the resolution percentages below.
+
+**Errors found in results already produced from the v5 data**
+- *Unstudied plant lists (Supplementary Tables S2 and S3) were wrong.* `03_identify_understudied_taxa.R`
+  used `top_studied_plant_species.csv` as the list of studied hosts, but that file holds only the top 100
+  species. At least 3,098 studied species, and genera such as Populus, Acer and Eucalyptus, were listed as
+  unstudied. On the v5 data the family list drops from 1,007 to about 760 (still an upper bound: genus-only
+  hosts could not be traced to a family with the cached files). Now uses every studied host, at any rank
+  (`studied_plant_taxa_all.csv`). The family lookup in `biome_plots.R` and the family time series in
+  `taxonomy_representation.R` had the same limit.
+- *Fungal phylum by continent and by tissue were wrong.* `04_interaction_bias.R` looked fungi up in a
+  plants-only table, so the outputs held only plant and algal phyla.
+- *`crop_analyses.R` dropped every full-text record* (it looked for "Full Text"; the data say
+  "Full-Text") and split accepted IDs on the wrong character. On v5 data: 15,254 papers with a resolved
+  host, not 12,527. Hosts named only to genus now count towards their family.
+- *Resolution rates were reported as 100 %.* They are 68.1 % (fungi) and 81.2 % (plants) of rows.
+  Corrected in `results/manuscript_dataset_summary.*`.
+- *The GBIF table read by the R scripts was missing accepted taxa* (for example Botrytis cinerea,
+  Swietenia macrophylla, Poa, Carex): 143,960 fungal species against 171,668 in the Python script. Likely
+  cause: a stray quote mark in the file swallowing the rows after it. Plant totals and coverage in the
+  submitted version are probably affected too. All readers now treat quotes as plain text.
+
+**Changes**
+- *One taxonomy table.* `scripts/utils/build_taxon_reference.py` writes
+  `data/Reference_datasets/taxon_reference.tsv` from the Taxon.tsv the resolver used (COL XR if present,
+  else GBIF). All coverage scripts read it, and stop if the dataset's IDs come from the other taxonomy.
+  The resolver now also defaults to COL if present. "Provisionally accepted" COL names count as accepted,
+  as in the resolver; counts per status are in `taxon_reference.meta.json`.
+- *v6 adapter.* `scripts/01_data_preproccessing/03_v6_to_pipeline.py` turns `v6_rows.csv` into the input of
+  `02_ollama_cleanup.R`. Reviews and non-fungus papers are left out there and logged. For v6 rows, stage 03
+  uses the model's fields as given and no longer searches notes and host names for extra countries,
+  tissues and guilds. v5 output of stage 03 is unchanged (checked on 3,000 rows).
+- *Stage 03 no longer skips new data.* It used to start at step 2 whenever the committed year file existed.
+  CrossRef failures are no longer stored as "no year"; the job stops if there is no internet.
+- *Job scripts.* Stage 04 now also runs the realm, continent, relationship, biodiversity and supplementary
+  table scripts; stage 05 finds the project folder under Slurm and adds two plots; the unpaired abstract
+  vs full-text plots no longer run. `central_run_everything.py` runs a fixed list, not every file.
+  `02_taxonomy.R` crashed on two helper functions deleted in d572e34; fixed.
+- *Scoring.* `score_groundtruth.py` reports 95 % intervals (papers resampled for precision, recall and F1;
+  Wilson for field accuracy). Plan: `docs/validation_with_existing_annotations.md`.
+
+**Open**
+- The mycorrhiza and PGPR exclusion in `02_dataset_filtering.py` only reaches the country results. The
+  taxonomy, tissue and biome scripts read the unfiltered file. Needs a decision before the final run.
+- v6 often writes hosts as common or shortened names ("hybrid poplar", "S. adstringens"). These fail
+  taxon resolution and count as misses in scoring.
+
 ## 2026-12-09 — v6 extraction fixes after scoring the PoC on DEV (schema `poc2` / `dev2`, pipeline 0.2)
 `scripts/01_data_preproccessing/extract_v6_poc.py`, `pdf_segment.py` (new `pack_segments`; v5's
 `chunk_segments` unchanged), `run_v6_poc.sbatch`, new `run_v6_parse.sbatch`; plan for the re-run in

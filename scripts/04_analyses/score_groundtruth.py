@@ -528,6 +528,32 @@ def load_extraction(path: Path):
 
 # ------------------------------------------------------------------ interaction P/R/F1
 
+def wilson_ci(ok: list) -> dict:
+    """95 % Wilson interval for a share of papers (holds up for small n)."""
+    n = len(ok)
+    if not n:
+        return {"accuracy_lo": np.nan, "accuracy_hi": np.nan}
+    p, z = float(np.mean(ok)), 1.96
+    mid, half = p + z * z / (2 * n), z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return {"accuracy_lo": round((mid - half) / (1 + z * z / n), 3),
+            "accuracy_hi": round((mid + half) / (1 + z * z / n), 3)}
+
+
+def prf_ci(counts: np.ndarray, n_boot: int = 2000, seed: int = 20260917) -> dict:
+    """95 % percentile intervals for precision, recall and F1, resampling whole papers.
+    `counts` has one row per paper: tp, fp, fn. Pairs from one paper are not independent, so
+    resampling pairs would make the intervals too narrow."""
+    rng = np.random.default_rng(seed)
+    tp, fp, fn = counts[rng.integers(0, len(counts), (n_boot, len(counts)))].sum(axis=1).T.astype(float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        stats = {"precision": tp / (tp + fp), "recall": tp / (tp + fn), "f1": 2 * tp / (2 * tp + fp + fn)}
+    out = {}
+    for k, v in stats.items():
+        lo, hi = np.nanpercentile(v, [2.5, 97.5]) if np.isfinite(v).any() else (np.nan, np.nan)
+        out[f"{k}_lo"], out[f"{k}_hi"] = round(lo, 3), round(hi, 3)
+    return out
+
+
 def prf_by_stage(gt_i: pd.DataFrame, ex: pd.DataFrame, out_dir: Path, partial=frozenset()):
     """`partial` = paper_ids whose human list is NOT exhaustive (Q10 > the 5 blocks). For those,
     model pairs the human did not list cannot be called false positives, so they add to
@@ -537,22 +563,23 @@ def prf_by_stage(gt_i: pd.DataFrame, ex: pd.DataFrame, out_dir: Path, partial=fr
         g = gt_i[gt_i["reading_stage"] == stage]
         e = ex[ex["stage"] == stage] if stage in set(ex["stage"]) else ex
         tp = fp = fn = tp_sp = 0
+        per_paper = []
         for pid, gg in g.groupby("paper_id"):
             ee = e[e["paper_id"] == pid]
             gp = {k for k in gg["g_key"] if k != ("", "")}
             ep = {k for k in ee["g_key"] if k != ("", "")}
             gsp = {k for k in gg["sp_key"] if all(k)}
             esp = {k for k in ee["sp_key"] if all(k)}
-            tp += len(gp & ep); fn += len(gp - ep)
-            if pid not in partial:
-                fp += len(ep - gp)
+            n_fp = 0 if pid in partial else len(ep - gp)
+            per_paper.append((len(gp & ep), n_fp, len(gp - ep)))
+            tp += len(gp & ep); fn += len(gp - ep); fp += n_fp
             tp_sp += len(gsp & esp)
         prec = tp / (tp + fp) if tp + fp else np.nan
         rec = tp / (tp + fn) if tp + fn else np.nan
         f1 = 2 * prec * rec / (prec + rec) if prec and rec else np.nan
         rows.append(dict(reading_stage=stage, tp=tp, fp=fp, fn=fn,
                          precision=round(prec, 3), recall=round(rec, 3), f1=round(f1, 3),
-                         species_level_tp=tp_sp))
+                         species_level_tp=tp_sp, n_papers=len(per_paper), **prf_ci(np.array(per_paper))))
     df = pd.DataFrame(rows)
     df.to_csv(out_dir / "interaction_prf_by_stage.csv", index=False)
     print("\n== interaction precision / recall / F1 ==\n", df.to_string(index=False))
@@ -827,7 +854,7 @@ def paper_fields_vs_model(ref_p, ex, out_dir):
                     if pd.notna(a) and pd.notna(b):
                         pairs.append(a == b)
             rows.append(dict(reading_stage=stage, field=key, n_papers=len(g), both_answered=len(pairs),
-                             accuracy=round(float(np.mean(pairs)), 3) if pairs else np.nan,
+                             accuracy=round(float(np.mean(pairs)), 3) if pairs else np.nan, **wilson_ci(pairs),
                              human_blank=int(g[hcol].map(_blank).sum()),
                              model_blank=int(g[mc].map(_blank).sum())))
         # method columns: does the model list the method the human marked "yes"?
@@ -838,7 +865,7 @@ def paper_fields_vs_model(ref_p, ex, out_dir):
                          for hs, ms in zip(g["methods_tok"], g[dm]) if not _blank(ms)]
                 rows.append(dict(reading_stage=stage, field=f"method: {tok}", n_papers=len(g),
                                  both_answered=len(pairs),
-                                 accuracy=round(float(np.mean(pairs)), 3) if pairs else np.nan))
+                                 accuracy=round(float(np.mean(pairs)), 3) if pairs else np.nan, **wilson_ci(pairs)))
     r = pd.DataFrame(rows)
     r.to_csv(out_dir / "paper_fields_vs_model.csv", index=False)
     print("\n== paper-level fields vs model (accuracy where both answered) ==\n",

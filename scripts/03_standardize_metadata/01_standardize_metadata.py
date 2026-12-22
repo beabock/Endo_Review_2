@@ -28,6 +28,8 @@ extract_tissue_values = country_mapping.extract_tissue_values
 extract_guild_values = country_mapping.extract_guild_values
 extract_biome_values = country_mapping.extract_biome_values
 ALIAS_TO_COUNTRY = country_mapping.ALIAS_TO_COUNTRY
+find_all_countries_in_text = country_mapping.find_all_countries_in_text
+VALID_ISO = set(country_mapping.COUNTRY_TO_ISO.values())
 
 DEFAULT_INPUT_FILE = 'data/Ollama_cleaned_synresolved.csv'
 DEFAULT_OUTPUT_FILE = 'data/Ollama_cleaned_synresolved_standardized_final.csv'
@@ -112,7 +114,8 @@ DOC_TYPE_MAP = {
     'title': 'title'
 }
 
-GBIF_TAXON_TSV = os.path.join('data', 'Reference_datasets', 'gbif_backbone', 'Taxon.tsv')
+# accepted Fungi + Plantae, written by scripts/utils/build_taxon_reference.py
+TAXON_REFERENCE_TSV = os.path.join('data', 'Reference_datasets', 'taxon_reference.tsv')
 
 DEFAULT_FUNGAL_PHYLUM_TERMS = {
     'ascomycota', 'basidiomycota', 'chytridiomycota', 'glomeromycota',
@@ -143,8 +146,8 @@ DEFAULT_PLANT_CLASS_TERMS = {
 
 
 @lru_cache(maxsize=1)
-def load_gbif_taxon_whitelists(taxon_tsv=GBIF_TAXON_TSV):
-    """Load accepted GBIF fungal and plant phylum/class terms from Taxon.tsv."""
+def load_taxon_whitelists(taxon_tsv=TAXON_REFERENCE_TSV):
+    """Load accepted fungal and plant phylum/class terms from the taxon reference."""
     fallback = {
         'fungal_phyla': frozenset(DEFAULT_FUNGAL_PHYLUM_TERMS),
         'plant_phyla': frozenset(DEFAULT_PLANT_PHYLUM_TERMS),
@@ -162,7 +165,7 @@ def load_gbif_taxon_whitelists(taxon_tsv=GBIF_TAXON_TSV):
 
     try:
         with open(taxon_tsv, 'r', encoding='utf-8', newline='') as handle:
-            reader = csv.DictReader(handle, delimiter='\t')
+            reader = csv.DictReader(handle, delimiter='\t', quoting=csv.QUOTE_NONE)
             for row in reader:
                 if standardize_value(row.get('taxonomicStatus', '')).lower() != 'accepted':
                     continue
@@ -214,7 +217,7 @@ def detect_taxon_kingdom(val, field_name=''):
         return None
 
     field_lower = (field_name or '').lower()
-    taxon_whitelists = load_gbif_taxon_whitelists()
+    taxon_whitelists = load_taxon_whitelists()
 
     if field_lower.endswith('_phylum'):
         if text in taxon_whitelists['fungal_phyla'] or text.endswith('mycota'):
@@ -388,6 +391,34 @@ def expand_multi_value_rows(rows, headers):
 
 
 
+def is_v6(row, h_idx):
+    """v6 rows already use the pipeline vocabulary (03_v6_to_pipeline.py)."""
+    i = h_idx.get('extraction_version')
+    return i is not None and i < len(row) and row[i].lower().startswith('v6')
+
+
+def expand_v6_rows(rows, headers):
+    """One row per country x tissue x biome that the model gave. Nothing is searched for in other columns."""
+    h_idx = {name: i for i, name in enumerate(headers)}
+    out = []
+    for row in rows:
+        def parts(col):
+            cells = [p.strip() for p in row[h_idx[col]].split(';')]
+            return [p for p in cells if p and p.lower() != 'na'] or ['NA']
+
+        countries = []
+        for name in parts('country'):
+            for iso in ([name.upper()] if name.upper() in VALID_ISO else sorted(find_all_countries_in_text(name))):
+                if iso not in countries:
+                    countries.append(iso)
+        for country, tissue, biome in itertools.product(countries or ['NA'], parts('tissue'), parts('biome')):
+            new = row[:]
+            new[h_idx['country']], new[h_idx['tissue']], new[h_idx['biome']] = country, tissue, biome
+            out.append(new)
+    print(f"  [expand_v6_rows] {len(rows)} rows -> {len(out)} rows", flush=True)
+    return out
+
+
 def clean_parentheticals(val):
     """Removes parentheticals like 'endophytic (diplodia allocellula)' to leave just 'endophytic'."""
     return re.sub(r'\(.*?\)', '', val).strip()
@@ -453,18 +484,21 @@ def run_standardization(input_file=DEFAULT_INPUT_FILE, output_file=DEFAULT_OUTPU
                 rate = row_num / elapsed if elapsed > 0 else 0
                 print(f"  Row {row_num:6d} (elapsed: {elapsed:.1f}s, rate: {rate:.0f} rows/sec)", flush=True)
                 
-            if 'tissue' in h_idx:
+            v6 = is_v6(row, h_idx)
+            if 'tissue' in h_idx and not v6:
                 row[h_idx['tissue']] = standardize_value(row[h_idx['tissue']], TISSUE_MAP)
-            if 'primary_guild' in h_idx:
+            if 'primary_guild' in h_idx and not v6:
                 row[h_idx['primary_guild']] = standardize_value(row[h_idx['primary_guild']], GUILD_MAP)
-            if 'biome' in h_idx:
+            if 'biome' in h_idx and not v6:
                 row[h_idx['biome']] = standardize_value(
                     row[h_idx['biome']], BIOME_MAP, match_mode='word'
                 )
-            if 'country' in h_idx:
+            if 'country' in h_idx and not v6:
                 row[h_idx['country']] = standardize_value(
                     row[h_idx['country']], COUNTRY_MAP, match_mode='word'
                 )
+            if v6 and not row[h_idx['primary_guild']]:
+                row[h_idx['primary_guild']] = 'NA'
             if 'doc_type_ai' in h_idx:
                 row[h_idx['doc_type_ai']] = standardize_value(row[h_idx['doc_type_ai']], DOC_TYPE_MAP)
 
@@ -489,7 +523,11 @@ def run_standardization(input_file=DEFAULT_INPUT_FILE, output_file=DEFAULT_OUTPU
 
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Expanding multi-value rows...", flush=True)
         expand_start = time.time()
-        expanded_rows = expand_multi_value_rows(taxonomy_recovered_rows, headers)
+        v6_rows = [r for r in taxonomy_recovered_rows if is_v6(r, h_idx)]
+        v5_rows = [r for r in taxonomy_recovered_rows if not is_v6(r, h_idx)]
+        expanded_rows = expand_multi_value_rows(v5_rows, headers) if v5_rows else []
+        if v6_rows:
+            expanded_rows += expand_v6_rows(v6_rows, headers)
         expand_time = time.time() - expand_start
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Multi-value expansion completed in {expand_time:.1f}s", flush=True)
         

@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Iterable, List
+from typing import List
 
 
 def find_r_executable() -> str:
@@ -35,18 +35,30 @@ def find_r_executable() -> str:
 	)
 
 
-def is_runnable_script(path: Path) -> bool:
-	return path.is_file() and path.suffix.lower() in {".py", ".r"}
-
-
-def collect_stage_scripts(stage_dir: Path, exclude: Iterable[Path] | None = None) -> List[Path]:
-	exclude_set = {p.resolve() for p in (exclude or [])}
-	scripts = [
-		p
-		for p in sorted(stage_dir.iterdir())
-		if is_runnable_script(p) and p.resolve() not in exclude_set
-	]
-	return scripts
+# Scripts to run, in order. Same steps as the sbatch files in each folder. Listed by hand because these
+# folders also hold tools that must not run here (ground-truth workbooks, scoring, PDF collection).
+PIPELINE = {
+	"01_data_preproccessing": ["02_ollama_cleanup.R"],
+	"02_taxa_resolution": ["taxa_synonym_resolution.py"],
+	"utils": ["build_taxon_reference.py"],
+	"03_standardize_metadata": [
+		"01_standardize_metadata.py", "01a_enrich_publication_year.py", "02_dataset_filtering.py",
+		"03_geographic_standardizing.R", "04_country_enrichment.R", "05_dataset_summary.py",
+		"06_preanalysis_check.py",
+	],
+	"04_analyses": [
+		"01_country_latitude_analysis.R", "02_taxonomy.R", "03_fungal_taxonomic_bias.py",
+		"04_interaction_bias.R", "05_manuscript_summary.py", "03_identify_understudied_taxa.R",
+		"crop_analyses.R", "03_geographic_bias_mapping.R", "03c_biogeographic_bias_mapping.R",
+		"05_continent_phylum_analysis.R", "07_relationship_type_summary.R",
+		"08_biodiversity_priority_overlap.R", "09_biodiversity_priority_robustness.py",
+	],
+	".": ["make_supplementary_tables.py"],
+	"05_plotting": [
+		"geographic_plotting.R", "taxonomy_representation.R", "tissue_plots.R", "biome_plots.R",
+		"relationship_type_plots.R", "biome_plots_by_realm.R", "biodiversity_priority_overlap_plot.R",
+	],
+}
 
 
 def build_command(script_path: Path, r_exec: str) -> List[str]:
@@ -86,40 +98,13 @@ def main() -> int:
 	repo_root = Path(__file__).resolve().parents[1]
 	scripts_root = repo_root / "scripts"
 
-	stage01_script = scripts_root / "01_data_preproccessing" / "02_ollama_cleanup.R"
-	stage02_script = scripts_root / "02_taxa_resolution" / "taxa_synonym_resolution.py"
-
-	stage03_dir = scripts_root / "03_standardize_metadata"
-	stage04_dir = scripts_root / "04_analyses"
-	stage05_dir = scripts_root / "05_plotting"
-	stage05_fallback_dir = scripts_root / "plotting"
-
-	if not stage01_script.exists():
-		raise FileNotFoundError(f"Missing required script: {stage01_script}")
-	if not stage02_script.exists():
-		raise FileNotFoundError(f"Missing required script: {stage02_script}")
-	if not stage03_dir.exists():
-		raise FileNotFoundError(f"Missing stage directory: {stage03_dir}")
-	if not stage04_dir.exists():
-		raise FileNotFoundError(f"Missing stage directory: {stage04_dir}")
+	execution_plan = [scripts_root / folder / name for folder, names in PIPELINE.items() for name in names]
+	missing = [str(p) for p in execution_plan if not p.is_file()]
+	if missing:
+		raise FileNotFoundError("Missing pipeline scripts: " + ", ".join(missing))
 
 	r_exec = find_r_executable()
 	failures: List[Path] = []
-
-	execution_plan: List[Path] = [stage01_script, stage02_script]
-
-	execution_plan.extend(collect_stage_scripts(stage03_dir))
-	execution_plan.extend(collect_stage_scripts(stage04_dir))
-
-	stage05_scripts: List[Path] = []
-	if stage05_dir.exists():
-		stage05_scripts = collect_stage_scripts(stage05_dir)
-
-	if not stage05_scripts and stage05_fallback_dir.exists():
-		print("[INFO] No runnable files in scripts/05_plotting; falling back to scripts/plotting")
-		stage05_scripts = collect_stage_scripts(stage05_fallback_dir)
-
-	execution_plan.extend(stage05_scripts)
 
 	print("[INFO] Sequential pipeline run starting")
 	print(f"[INFO] Repository root: {repo_root}")

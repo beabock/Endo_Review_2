@@ -11,8 +11,6 @@ library(scales)
 source("scripts/utils/pipeline_helpers.R")
 
 INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
-GBIF_REF_RDS <- file.path(CACHE_DIR, "gbif_reference_species.rds")
-GBIF_REF_QS <- file.path(CACHE_DIR, "gbif_reference_species.qs")
 OUTPUT_DIR <- "results/crop_analysis"
 
 if (!dir.exists(OUTPUT_DIR)) {
@@ -39,23 +37,24 @@ message("Loading study-level host data...")
 df <- read_csv(INPUT_FILE, show_col_types = FALSE) %>%
   filter(
     relevance == "Relevant",
-    doc_type_ai_clean %in% c("Abstract", "Full Text")
+    doc_type_ai_clean %in% c("Abstract", "Full-Text")
   )
 
-message("Loading GBIF cache...")
-gbif_taxa_min <- cache_read_object(GBIF_REF_QS, GBIF_REF_RDS)
+message("Loading plant families and genera from the taxon reference...")
+# All ranks: a host named only to genus still belongs to a family.
+plant_reference <- load_taxon_reference(columns = c("taxonID", "family", "genus"), kingdom = "Plantae")
 
 # Expand multiple accepted_ids in the plant host column
 df_expanded <- df %>%
-  mutate(accepted_id = str_split(plant_host_accepted_ids, "\\|")) %>%
+  mutate(accepted_id = str_split(plant_host_accepted_ids, "\\s*;\\s*")) %>%
   unnest(accepted_id) %>%
   filter(!is.na(accepted_id), accepted_id != "") %>%
   mutate(accepted_id = as.character(accepted_id))
 
-# Join with GBIF taxonomy to get family and genus
+# Join with the taxon reference to get family and genus
 study_species <- df_expanded %>%
   left_join(
-    gbif_taxa_min,
+    plant_reference,
     by = c("accepted_id" = "taxonID")
   )
 

@@ -17,8 +17,8 @@ This report contains aggregate statistics for manuscript inclusion.
 - **Papers with known publication year:** 18,110 (96.6%)
 
 ## 4. Taxonomic Resolution Quality
-- **Fungal taxa successfully resolved to GBIF:** 65,294 records (100.0%)
-- **Plant hosts successfully resolved to GBIF:** 65,294 records (100.0%)
+- **Fungal taxa resolved to an accepted name:** 44,468 records (68.1%)
+- **Plant hosts resolved to an accepted name:** 53,020 records (81.2%)
 
 ## 5. Scope & Diversity
 - **Unique countries represented:** 340

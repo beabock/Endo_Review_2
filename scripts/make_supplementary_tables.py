@@ -3,13 +3,16 @@
 # Builds the supplementary Excel file for the paper - understudied countries,
 # plant families, and plant genera (defined as n < 5 studies).
 
+import csv
+import json
+
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 RESULTS = "results"
-GBIF_TAXON = "data/Reference_datasets/gbif_backbone/Taxon.tsv"
+TAXON_REFERENCE = "data/Reference_datasets/taxon_reference.tsv"   # scripts/utils/build_taxon_reference.py
 OUT = f"{RESULTS}/supplementary_tables.xlsx"
 
 # ISO A3 -> continent lookup
@@ -83,34 +86,35 @@ CONTINENT = {
     "ATA":"Antarctica",
 }
 
-# Build family->phylum and genus->family,phylum from GBIF backbone
-print("Reading GBIF backbone...")
-gbif = pd.read_csv(
-    GBIF_TAXON, sep="\t", usecols=["canonicalName","taxonRank","taxonomicStatus","kingdom","phylum","family","genus"],
+# Build family->phylum and genus->family,phylum from the taxon reference
+print("Reading taxon reference...")
+taxonomy_label = json.load(open(TAXON_REFERENCE.replace(".tsv", ".meta.json")))["label"]
+ref = pd.read_csv(
+    TAXON_REFERENCE, sep="\t", quoting=csv.QUOTE_NONE, usecols=["canonicalName","taxonRank","taxonomicStatus","kingdom","phylum","family","genus"],
     dtype=str, low_memory=False
 )
-gbif = gbif[gbif["kingdom"] == "Plantae"].copy()
-gbif["taxonRank"] = gbif["taxonRank"].str.lower().str.strip()
-gbif["taxonomicStatus"] = gbif["taxonomicStatus"].str.lower().str.strip()
-gbif["canonicalName"] = gbif["canonicalName"].str.strip()
+ref = ref[ref["kingdom"] == "Plantae"].copy()
+ref["taxonRank"] = ref["taxonRank"].str.lower().str.strip()
+ref["taxonomicStatus"] = ref["taxonomicStatus"].str.lower().str.strip()
+ref["canonicalName"] = ref["canonicalName"].str.strip()
 
 def modal(series):
     m = series.mode()
     return m.iloc[0] if len(m) > 0 else ""
 
 # family -> phylum: prefer accepted family-rank rows, fall back to phylum from accepted species
-fam_rows = gbif[gbif["taxonRank"] == "family"][["canonicalName","phylum"]].dropna()
+fam_rows = ref[ref["taxonRank"] == "family"][["canonicalName","phylum"]].dropna()
 fam_to_phylum = fam_rows.groupby("canonicalName")["phylum"].agg(modal).to_dict()
 
 # Also build from accepted species in case family-rank rows are missing
-sp_accepted = gbif[(gbif["taxonRank"] == "species") & (gbif["taxonomicStatus"] == "accepted")]
+sp_accepted = ref[(ref["taxonRank"] == "species") & (ref["taxonomicStatus"] == "accepted")]
 sp_fam = sp_accepted[["family","phylum"]].dropna()
 for fam, grp in sp_fam.groupby("family"):
     if fam not in fam_to_phylum:
         fam_to_phylum[fam] = modal(grp["phylum"])
 
 # genus -> family, phylum: prefer accepted genus-rank rows, fall back to accepted species
-gen_rank = gbif[gbif["taxonRank"] == "genus"][["canonicalName","family","phylum"]].dropna(subset=["canonicalName"])
+gen_rank = ref[ref["taxonRank"] == "genus"][["canonicalName","family","phylum"]].dropna(subset=["canonicalName"])
 gen_to_fam    = gen_rank.groupby("canonicalName")["family"].agg(modal).to_dict()
 gen_to_phylum = gen_rank.groupby("canonicalName")["phylum"].agg(modal).to_dict()
 
@@ -187,9 +191,9 @@ note_lines = [
     ("  S2. Understudied Plant Families - Plant families with no endophyte studies identified in the dataset, with associated phylum.", False, 10),
     ("  S3. Understudied Plant Genera - Plant genera with no endophyte studies identified in the dataset, with associated family and phylum.", False, 10),
     ("", False, 10),
-    ("Note: The species-level list (>390,000 species) is available in the accompanying Zenodo data repository.", False, 10),
+    ("Note: The species-level list is available in the accompanying Zenodo data repository.", False, 10),
     ("", False, 10),
-    ("Taxonomic backbone: GBIF Backbone Taxonomy.", False, 10),
+    (f"Taxonomic backbone: {taxonomy_label}.", False, 10),
 ]
 
 for i, (text, bold, size) in enumerate(note_lines, 1):

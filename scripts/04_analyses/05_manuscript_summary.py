@@ -60,14 +60,14 @@ def main():
     # 4. Taxonomic Resolution
     summary_lines.append("\n## 4. Taxonomic Resolution Quality")
     
-    fungal_resolved = df['fungal_taxon_resolution_method'].notna() & (df['fungal_taxon_resolution_method'] != 'unresolved')
+    fungal_resolved = df['fungal_taxon_status'].isin(['Resolved', 'Partially_Resolved'])
     fungal_resolved_pct = fungal_resolved.sum() / len(df)
     
-    plant_resolved = df['plant_host_resolution_method'].notna() & (df['plant_host_resolution_method'] != 'unresolved')
+    plant_resolved = df['plant_host_status'].isin(['Resolved', 'Partially_Resolved'])
     plant_resolved_pct = plant_resolved.sum() / len(df)
     
-    summary_lines.append(f"- **Fungal taxa successfully resolved to GBIF:** {fungal_resolved.sum():,} records ({fungal_resolved_pct:.1%})")
-    summary_lines.append(f"- **Plant hosts successfully resolved to GBIF:** {plant_resolved.sum():,} records ({plant_resolved_pct:.1%})")
+    summary_lines.append(f"- **Fungal taxa resolved to an accepted name:** {fungal_resolved.sum():,} records ({fungal_resolved_pct:.1%})")
+    summary_lines.append(f"- **Plant hosts resolved to an accepted name:** {plant_resolved.sum():,} records ({plant_resolved_pct:.1%})")
 
     # 5. Geographic & Environmental Scope
     summary_lines.append("\n## 5. Scope & Diversity")

@@ -11,10 +11,10 @@ library(sf)
 source("scripts/utils/pipeline_helpers.R")
 source("scripts/utils/disputed_territory_parent_iso.R")
 
-STUDIED_SPECIES_FILE <- "results/taxonomy_analysis/top_studied_plant_species.csv"
+# Every studied host at any rank, from 02_taxonomy.R (not the top-100 table)
+STUDIED_TAXA_FILE <- "results/taxonomy_analysis/studied_plant_taxa_all.csv"
 COUNTRY_DATA_FILE <- "data/country_enriched_data.csv"
 COUNTRIES_ZERO_FILE <- "results/countries_study_count_zero.csv"
-GBIF_TAXON_FILE <- "data/Reference_datasets/gbif_backbone/Taxon.tsv"
 OUTPUT_DIR <- "results/understudied_analysis"
 
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -26,70 +26,27 @@ normalize_name <- function(x) {
     str_squish()
 }
 
-load_known_species_reference <- function() {
-  # Check both qs and rds cache paths from 02_taxonomy.
-  cache_candidates <- list(
-    c(file.path(CACHE_DIR, "gbif_reference_species.qs"), file.path(CACHE_DIR, "gbif_reference_species.rds")),
-    c(file.path(CACHE_DIR, "Taxon_reference_species.qs"), file.path(CACHE_DIR, "Taxon_reference_species.rds"))
-  )
-
-  for (candidate in cache_candidates) {
-    qs_path <- candidate[[1]]
-    rds_path <- candidate[[2]]
-    if (file.exists(qs_path) || file.exists(rds_path)) {
-      cat("Loading known species reference from cache...\n")
-      obj <- cache_read_object(qs_path, rds_path)
-      required_cols <- c("canonicalName", "genus", "family")
-      if (all(required_cols %in% names(obj))) {
-        return(obj %>% select(all_of(required_cols)) %>% distinct())
-      }
-      cat("Cache found but missing required columns (canonicalName/genus/family); falling back to raw GBIF Taxon.tsv\n")
-      break
-    }
-  }
-
-  # Fallback path: read minimal columns directly from GBIF Taxon.tsv.
-  if (!file.exists(GBIF_TAXON_FILE)) {
-    stop("Could not load known species reference. Neither usable cache nor GBIF Taxon.tsv was found.")
-  }
-
-  cat("Building known species reference from GBIF Taxon.tsv (fallback)...\n")
-  read_tsv(
-    GBIF_TAXON_FILE,
-    show_col_types = FALSE,
-    progress = FALSE,
-    col_select = all_of(c("kingdom", "taxonRank", "taxonomicStatus", "canonicalName", "genus", "family"))
-  ) %>%
-    mutate(
-      kingdom = str_squish(kingdom),
-      taxonRank = str_to_upper(str_squish(taxonRank)),
-      taxonomicStatus = str_to_lower(str_squish(taxonomicStatus))
-    ) %>%
-    filter(
-      kingdom == "Plantae",
-      taxonRank == "SPECIES",
-      taxonomicStatus == "accepted",
-      !is.na(canonicalName),
-      canonicalName != ""
-    ) %>%
-    select(canonicalName, genus, family) %>%
-    distinct()
-}
-
 # Identify Unstudied Plant Taxa
 
 cat("Identifying understudied plant taxa...\n")
 
-all_known_taxa <- load_known_species_reference()
+all_known_taxa <- load_taxon_reference(
+  columns = c("canonicalName", "genus", "family"),
+  kingdom = "Plantae", rank = "SPECIES"
+) %>%
+  distinct()
 
-# Load the list of species studied in the dataset
-cat("Loading studied species data...\n")
-studied_taxa <- read_csv(STUDIED_SPECIES_FILE, show_col_types = FALSE)
+# Load every host studied in the dataset
+cat("Loading studied host data...\n")
+if (!file.exists(STUDIED_TAXA_FILE)) {
+  stop("Run scripts/04_analyses/02_taxonomy.R first; missing ", STUDIED_TAXA_FILE)
+}
+studied_taxa <- read_csv(STUDIED_TAXA_FILE, show_col_types = FALSE)
 
-required_studied_cols <- c("canonicalName", "genus", "family")
+required_studied_cols <- c("canonicalName", "taxonRank", "genus", "family")
 missing_studied_cols <- setdiff(required_studied_cols, names(studied_taxa))
 if (length(missing_studied_cols) > 0) {
-  stop("Studied species file is missing required columns: ", paste(missing_studied_cols, collapse = ", "))
+  stop("Studied taxa file is missing required columns: ", paste(missing_studied_cols, collapse = ", "))
 }
 
 # Normalize names before setdiff so matching is robust to case/whitespace differences.
@@ -112,7 +69,7 @@ known_families_df <- all_known_taxa %>%
   distinct(key, .keep_all = TRUE)
 
 studied_species_keys <- studied_taxa %>%
-  filter(!is.na(canonicalName), canonicalName != "") %>%
+  filter(taxonRank == "SPECIES", !is.na(canonicalName), canonicalName != "") %>%
   transmute(key = normalize_name(canonicalName)) %>%
   distinct() %>%
   pull(key)
@@ -134,9 +91,9 @@ known_families <- known_families_df$key
 known_genera <- known_genera_df$key
 known_species <- known_species_df$key
 
-cat("Total known plant families in GBIF:", length(known_families), "\n")
-cat("Total known plant genera in GBIF:", length(known_genera), "\n")
-cat("Total known plant species in GBIF:", length(known_species), "\n")
+cat("Total known plant families:", length(known_families), "\n")
+cat("Total known plant genera:", length(known_genera), "\n")
+cat("Total known plant species:", length(known_species), "\n")
 
 studied_families <- studied_families_keys
 studied_genera <- studied_genera_keys

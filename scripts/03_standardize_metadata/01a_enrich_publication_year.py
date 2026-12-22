@@ -69,10 +69,9 @@ def get_publication_year(doi, cache):
         if e.code == 404:
             cache[doi] = None
             return None
-    except Exception as e:
-        pass
-    
-    cache[doi] = None
+        raise          # 429 / 5xx: temporary, so do not store "no year" for this DOI
+
+    cache[doi] = None  # CrossRef knows the DOI but gives no year
     return None
 
 def main():
@@ -96,18 +95,28 @@ def main():
     print("Enriching with publication year from CrossRef...")
     
     # Simple progress tracking
-    processed = 0
+    processed = failed = failures_in_a_row = 0
     total = len(unique_dois)
     for doi in unique_dois:
         if doi not in doi_year_cache:
-            get_publication_year(doi, doi_year_cache)
+            try:
+                get_publication_year(doi, doi_year_cache)
+                failures_in_a_row = 0
+            except (OSError, ValueError) as exc:      # network error or bad response; retried next run
+                failed += 1
+                failures_in_a_row += 1
+                if failures_in_a_row >= 20:
+                    save_cache(doi_year_cache)
+                    raise SystemExit(f"CrossRef cannot be reached ({exc}). {total - processed} DOIs not tried or "
+                                     "failed. Run this script where there is internet (e.g. the login node), "
+                                     "then resubmit with START_STEP=2.")
             processed += 1
             if processed % 100 == 0:
                 print(f"  Processed {processed}/{total} new DOIs...")
                 save_cache(doi_year_cache)
 
     save_cache(doi_year_cache)
-    print("Finished querying. Cache saved.")
+    print(f"Finished querying. Cache saved. {failed} lookups failed and will be retried next run.")
 
     print("Mapping publication year to dataset...")
     # Normalize DOIs to match CrossRef format (strip URL prefix)

@@ -7,8 +7,9 @@ library(readr)
 library(stringr)
 library(tidyr)
 
+source("scripts/utils/pipeline_helpers.R")
+
 INPUT_FILE <- "data/Ollama_cleaned_synresolved_standardized_final.csv"
-GBIF_TAXON_FILE <- "data/Reference_datasets/gbif_backbone/Taxon.tsv"
 
 cat("Loading data...\n")
 df <- read_csv(INPUT_FILE, show_col_types = FALSE)
@@ -18,16 +19,8 @@ valid_countries <- read_csv("data/country_enriched_data.csv", show_col_types = F
   pull(iso_a3) %>%
   unique()
 
-cat("Loading GBIF taxonomy to get phylum...\n")
-# Read only the necessary columns from GBIF
-gbif_taxa <- read_tsv(
-  GBIF_TAXON_FILE,
-  col_select = c("taxonID", "phylum", "kingdom"),
-  show_col_types = FALSE
-) %>%
-  filter(kingdom == "Plantae", !is.na(taxonID)) %>%
-  mutate(taxonID = as.character(taxonID)) %>%
-  select(taxonID, phylum) %>%
+cat("Loading the taxon reference to get phylum...\n")
+plant_phyla <- load_taxon_reference(columns = c("taxonID", "phylum"), kingdom = "Plantae") %>%
   distinct(taxonID, .keep_all = TRUE)
 
 cat("Matching plants to phyla...\n")
@@ -38,8 +31,8 @@ df_matched <- df %>%
   unnest_longer(accepted_id) %>%
   mutate(accepted_id = str_squish(accepted_id)) %>%
   filter(!is.na(accepted_id), accepted_id != "") %>%
-  # Join with GBIF
-  left_join(gbif_taxa, by = c("accepted_id" = "taxonID"))
+  # Join with the taxon reference
+  left_join(plant_phyla, by = c("accepted_id" = "taxonID"))
 
 # Filter to Bryophyta and count by country
 cat("Calculating Bryophyta studies by country...\n")

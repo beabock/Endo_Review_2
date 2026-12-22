@@ -36,7 +36,7 @@ country_lookup <- if (file.exists(COUNTRY_LOOKUP_FILE)) {
   NULL
 }
 
-TAXONOMY_LOOKUP_FILE <- "results/taxonomy_analysis/top_studied_plant_species.csv"
+TAXONOMY_LOOKUP_FILE <- "results/taxonomy_analysis/studied_plant_taxa_all.csv"
 if (!file.exists(TAXONOMY_LOOKUP_FILE)) {
   stop("Taxonomy lookup file not found! Please run the 04_analyses scripts first.\n  Expected file: ", TAXONOMY_LOOKUP_FILE)
 }

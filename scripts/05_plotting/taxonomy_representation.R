@@ -487,7 +487,7 @@ save_plot(compound_heatmap, "13_compound_taxonomy_heatmap.png", width = 6.5, hei
 # Plant Family Research Over Time
 if (!is.null(time_df)) {
 
-  TAXA_LOOKUP_FILE <- "results/taxonomy_analysis/top_studied_plant_species.csv"
+  TAXA_LOOKUP_FILE <- "results/taxonomy_analysis/studied_plant_taxa_all.csv"
   if (!file.exists(TAXA_LOOKUP_FILE)) {
     stop("Taxonomy lookup file not found! Please run the 04_analyses scripts first.\n  Expected file: ", TAXA_LOOKUP_FILE)
   }

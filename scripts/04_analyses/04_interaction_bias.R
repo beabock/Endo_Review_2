@@ -20,8 +20,6 @@ OUTPUT_DIR <- "results/interaction_analysis"
 
 dir.create(OUTPUT_DIR, recursive = TRUE, showWarnings = FALSE)
 
-# The cache_read_object function is now defined in pipeline_helpers.R
-
 if (!file.exists(INPUT_FILE)) stop("Input file not found: ", INPUT_FILE)
 
 message("Loading interaction data...")
@@ -33,15 +31,12 @@ continent_lookup <- ne_countries(scale = 110, returnclass = "sf") %>%
   select(iso_a3, continent) %>%
   distinct(iso_a3, .keep_all = TRUE)
 
-message("Loading minimal GBIF taxonomy for Phyla from cache...")
-gbif_qs_path <- file.path(CACHE_DIR, "gbif_taxa_min.qs")
-gbif_rds_path <- file.path(CACHE_DIR, "gbif_taxa_min.rds")
-gbif_min <- cache_read_object(gbif_qs_path, gbif_rds_path) %>%
-  select(taxonID, kingdom, phylum) %>%
-  mutate(
-    taxonID = as.character(taxonID),
-    phylum = ifelse(is.na(phylum) | phylum == "", "Unassigned", phylum)
-  )
+message("Loading phyla from the taxon reference...")
+taxon_phyla <- load_taxon_reference(columns = c("taxonID", "kingdom", "phylum")) %>%
+  mutate(phylum = ifelse(phylum == "", "Unassigned", phylum))
+fungal_phyla <- taxon_phyla %>% filter(kingdom == "Fungi") %>% select(fungal_id = taxonID, fungal_phylum = phylum)
+plant_phyla <- taxon_phyla %>% filter(kingdom == "Plantae") %>% select(plant_id = taxonID, plant_phylum = phylum)
+check_reference_match(str_extract(df$fungal_taxon_accepted_ids, "^[^;]+"), fungal_phyla$fungal_id, "Fungal taxon")
 
 # Extract first accepted ID and join phylum/continent data
 df_clean <- df %>%
@@ -49,8 +44,8 @@ df_clean <- df %>%
     fungal_id = str_extract(fungal_taxon_accepted_ids, "^[^;]+"),
     plant_id = str_extract(plant_host_accepted_ids, "^[^;]+")
   ) %>%
-  left_join(gbif_min %>% rename(fungal_phylum = phylum, f_king = kingdom), by = c("fungal_id" = "taxonID")) %>%
-  left_join(gbif_min %>% rename(plant_phylum = phylum, p_king = kingdom), by = c("plant_id" = "taxonID")) %>%
+  left_join(fungal_phyla, by = "fungal_id") %>%
+  left_join(plant_phyla, by = "plant_id") %>%
   left_join(continent_lookup, by = c("country" = "iso_a3")) %>%
   mutate(
     fungal_phylum = replace_na(fungal_phylum, "Unknown Fungi"),

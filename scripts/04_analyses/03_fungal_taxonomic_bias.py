@@ -9,7 +9,8 @@ from pathlib import Path
 from collections import defaultdict
 
 INPUT_FILE = "data/Ollama_cleaned_synresolved_standardized_final.csv"
-GBIF_TAXON_FILE = "data/Reference_datasets/gbif_backbone/Taxon.tsv"
+# accepted Fungi and Plantae from the taxonomy the dataset was resolved to
+TAXON_REFERENCE = "data/Reference_datasets/taxon_reference.tsv"
 PLANT_COVERAGE_FILE = "results/taxonomy_analysis/plant_species_coverage_summary.csv"
 RESULTS_DIR = "results/taxonomy_analysis"
 
@@ -18,12 +19,6 @@ def first_existing_path(*candidates):
         if Path(p).exists():
             return p
     return candidates[0]
-
-GBIF_TAXON_FILE = first_existing_path(
-    GBIF_TAXON_FILE,
-    "../data/Reference_datasets/gbif_backbone/Taxon.tsv",
-    "../../data/Reference_datasets/gbif_backbone/Taxon.tsv",
-)
 
 PLANT_COVERAGE_FILE = first_existing_path(
     PLANT_COVERAGE_FILE,
@@ -69,68 +64,19 @@ except Exception as e:
 
 print(f"  Loaded {len(study_data)} rows from {INPUT_FILE}")
 
-print("Loading GBIF backbone Fungi taxonomy...")
+print("Loading Fungi from the taxon reference...")
 
-gbif_taxa = {}
-gbif_phylum_map = {}
-gbif_parent_map = {}
+if not Path(TAXON_REFERENCE).exists():
+    sys.exit(f"{TAXON_REFERENCE} not found. Build it: python scripts/utils/build_taxon_reference.py")
 
-try:
-    with open(GBIF_TAXON_FILE, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f, delimiter='\t')
-        for row in reader:
-            tid = row.get('taxonID')
-            if not tid:
-                continue
-            
-            # Build parent map for lineage traversal
-            parent_id = row.get('parentNameUsageID', '')
-            if parent_id:
-                gbif_parent_map[tid] = parent_id
-            
-            # Only index Fungi
-            kingdom = row.get('kingdom', '').strip()
-            if kingdom != 'Fungi':
-                continue
-            
-            status = (row.get('taxonomicStatus', '').strip().lower())
-            if status != 'accepted':
-                continue
-            
-            rank = (row.get('taxonRank', '').strip().upper())
-            phylum = (row.get('phylum', '').strip() if row.get('phylum') else '')
-            
-            # Store for later lookup
-            gbif_taxa[tid] = {
-                'taxonID': tid,
-                'canonicalName': row.get('canonicalName', ''),
-                'taxonRank': rank,
-                'kingdom': kingdom,
-                'phylum': phylum,
-                'family': row.get('family', '').strip() if row.get('family') else '',
-                'genus': row.get('genus', '').strip() if row.get('genus') else '',
-            }
-            
-            # Store phylum info for backfilling
-            if phylum:
-                gbif_phylum_map[tid] = phylum
+# Every rank is kept. Phylum is already filled from the parent chain.
+ref_taxa = {}
+with open(TAXON_REFERENCE, 'r', encoding='utf-8', newline='') as f:
+    for row in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE):
+        if row['kingdom'] == 'Fungi':
+            ref_taxa[row['taxonID']] = row
 
-except Exception as e:
-    print(f"Error loading GBIF data: {e}")
-    sys.exit(1)
-
-print(f"  Indexed {len(gbif_taxa)} accepted Fungi taxa from GBIF")
-
-def resolve_phylum_from_lineage(taxon_id, max_steps=40):
-    """Traverse parent lineage to find phylum."""
-    current = taxon_id
-    steps = 0
-    while current and steps < max_steps:
-        if current in gbif_phylum_map:
-            return gbif_phylum_map[current]
-        current = gbif_parent_map.get(current)
-        steps += 1
-    return ""
+print(f"  Indexed {len(ref_taxa)} accepted Fungi taxa")
 
 print("Extracting studied fungal taxa...")
 
@@ -161,58 +107,53 @@ df_links = df_links.drop_duplicates(subset=['paper_id', 'fungal_taxon_resolved',
 
 print(f"  Found {len(df_links)} unique fungal host records across {df_links['paper_id'].nunique()} papers")
 
-print("Matching studied fungi to GBIF reference...")
+studied_ids = set(df_links['accepted_id'])
+matched_share = len(studied_ids & set(ref_taxa)) / len(studied_ids) if studied_ids else 0
+print(f"  {matched_share:.1%} of {len(studied_ids)} accepted fungal IDs are in the reference")
+if matched_share < 0.5:
+    sys.exit("Fungal IDs do not match the taxon reference: the dataset was probably resolved against a "
+             "different taxonomy. See scripts/utils/build_taxon_reference.py --check-ids")
 
-# Build full reference dataset of all GBIF fungi by rank
-gbif_fungi_species = {}
-gbif_fungi_genus = {}
-gbif_fungi_family = {}
+# Reference taxa by rank
+ref_fungi_species = {}
+ref_fungi_genus = {}
+ref_fungi_family = {}
 missing_phylum_count = 0
 backfilled_count = 0
 
-for tid, taxon_info in gbif_taxa.items():
+for tid, taxon_info in ref_taxa.items():
     rank = taxon_info['taxonRank']
-    phylum = taxon_info['phylum']
-    
-    # Backfill missing phylum from lineage
-    if not phylum or phylum == '':
-        resolved_phylum = resolve_phylum_from_lineage(tid)
-        if resolved_phylum:
-            phylum = resolved_phylum
-            backfilled_count += 1
-        else:
-            missing_phylum_count += 1
-    
-    if not phylum:
-        phylum = "Unassigned"
-    
-    taxon_info['phylum'] = phylum
-    
+    if not taxon_info['phylum']:
+        missing_phylum_count += 1
+        taxon_info['phylum'] = 'Unassigned'
+    elif taxon_info['phylum_backfilled'] == '1':
+        backfilled_count += 1
+
     if rank == 'SPECIES':
-        gbif_fungi_species[tid] = taxon_info
+        ref_fungi_species[tid] = taxon_info
     if rank == 'GENUS':
-        gbif_fungi_genus[tid] = taxon_info
+        ref_fungi_genus[tid] = taxon_info
     if rank == 'FAMILY':
-        gbif_fungi_family[tid] = taxon_info
+        ref_fungi_family[tid] = taxon_info
 
-total_fungi_species = len(gbif_fungi_species)
-total_fungi_genus = len(gbif_fungi_genus)
-total_fungi_family = len(gbif_fungi_family)
+total_fungi_species = len(ref_fungi_species)
+total_fungi_genus = len(ref_fungi_genus)
+total_fungi_family = len(ref_fungi_family)
 
-print(f"  GBIF Fungi reference stats:")
+print(f"  Fungi reference stats:")
 print(f"    - Species: {total_fungi_species}")
 print(f"    - Genera: {total_fungi_genus}")
 print(f"    - Families: {total_fungi_family}")
-print(f"    - Missing phylum before backfill: {missing_phylum_count}")
+print(f"    - No phylum even after backfill: {missing_phylum_count}")
 print(f"    - Backfilled from lineage: {backfilled_count}")
 
-print("Matching studied fungal IDs to GBIF reference...")
+print("Matching studied fungal IDs to the reference...")
 
 matched_taxa = []
 for idx, link in df_links.iterrows():
     acc_id = link['accepted_id']
-    if acc_id in gbif_fungi_species:
-        taxon = gbif_fungi_species[acc_id].copy()
+    if acc_id in ref_fungi_species:
+        taxon = ref_fungi_species[acc_id].copy()
         taxon['paper_id'] = link['paper_id']
         matched_taxa.append(taxon)
 
@@ -228,7 +169,7 @@ print("Computing fungal coverage by phylum...")
 
 # Reference: known fungi by phylum
 known_by_phylum = {}
-for tid, taxon in gbif_fungi_species.items():
+for tid, taxon in ref_fungi_species.items():
     phylum = taxon.get('phylum', 'Unassigned')
     if phylum not in known_by_phylum:
         known_by_phylum[phylum] = set()
@@ -265,7 +206,7 @@ print("Computing fungal coverage by genus and family...")
 
 # Genus coverage
 genus_by_phylum = defaultdict(set)
-for tid, taxon in gbif_fungi_genus.items():
+for tid, taxon in ref_fungi_genus.items():
     phylum = taxon.get('phylum', 'Unassigned')
     genus_by_phylum[phylum].add(tid)
 
@@ -296,7 +237,7 @@ print(f"  Saved genus coverage to {OUTPUT_GENUS}")
 
 # Family coverage
 family_by_phylum = defaultdict(set)
-for tid, taxon in gbif_fungi_family.items():
+for tid, taxon in ref_fungi_family.items():
     phylum = taxon.get('phylum', 'Unassigned')
     family_by_phylum[phylum].add(tid)
 

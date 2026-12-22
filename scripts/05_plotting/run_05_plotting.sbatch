@@ -12,6 +12,10 @@ set -euo pipefail
 # Resolve project root robustly
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+# Under sbatch the script runs from Slurm's spool folder, so use the folder it was submitted from.
+if [ -n "${SLURM_SUBMIT_DIR:-}" ] && [ -d "${SLURM_SUBMIT_DIR}/scripts/05_plotting" ]; then
+    PROJECT_ROOT="${SLURM_SUBMIT_DIR}"
+fi
 cd "$PROJECT_ROOT"
 
 # Ensure log directory exists
@@ -21,6 +25,8 @@ mkdir -p results/logs
 module purge
 module load R/4.5.2
 export R_LIBS_USER="$PROJECT_ROOT/.rlibs/R/library"
+
+Rscript -e "dir.create(Sys.getenv('R_LIBS_USER'), recursive=TRUE, showWarnings=FALSE); for (p in c('forcats', 'ggnewscale', 'ggpubr', 'ggrepel', 'gridExtra', 'purrr', 'reshape2', 'viridis')) if (!requireNamespace(p, quietly=TRUE)) install.packages(p, lib=Sys.getenv('R_LIBS_USER'), repos='https://cloud.r-project.org')"
 
 echo "--- Starting Stage 05: Plotting ---"
 
@@ -64,11 +70,21 @@ else
     echo "Skipping Step 5 (START_STEP=${START_STEP})"
 fi
 
-echo "Step 6: Abstract vs Full-Text Comparison Plots"
+echo "Step 6: Biome Plots by Realm"
 if [ "$START_STEP" -le 6 ]; then
-    Rscript scripts/05_plotting/abs_fulltext_comparison_plots.R
+    Rscript scripts/05_plotting/biome_plots_by_realm.R
 else
     echo "Skipping Step 6 (START_STEP=${START_STEP})"
 fi
+
+echo "Step 7: Biodiversity Priority Overlap Plot"
+if [ "$START_STEP" -le 7 ]; then
+    Rscript scripts/05_plotting/biodiversity_priority_overlap_plot.R
+else
+    echo "Skipping Step 7 (START_STEP=${START_STEP})"
+fi
+
+# abs_fulltext_comparison_plots.R is not run: it compares unpaired papers, and the paired
+# comparison replaces it.
 
 echo "--- Stage 05: Plotting complete ---"
