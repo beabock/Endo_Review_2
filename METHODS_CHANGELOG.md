@@ -15,8 +15,13 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
   unfiltered dataset now read `data/Ollama_cleaned_synresolved_filtered.csv`. That file also leaves out
   papers whose relevance is "Uncertain" (71 papers in v5).
 - The filter matched only the exact labels "mycorrhiza" and "pgpr". It now also catches "mycorrhizal" and
-  "plant growth promotion" (1,043 more rows in v5). On v5: 18,076 of 18,751 papers stay. The exclusion is
+  "plant growth promotion" (1,043 more rows in v5). With all the rules here, 17,774 of 18,751 v5 papers stay. The exclusion is
   by record, so a paper that also reports other endophytes stays in with those records.
+- All arbuscular mycorrhizal fungi (Glomeromycota) are left out too, whatever guild the model gave them
+  (Bea's decision), found by accepted ID or, for unresolved names, by genus. So are fungi described only as
+  mycorrhizal ("ectomycorrhizal fungi"). A record that lists a Glomeromycota fungus with another one is
+  removed whole (9 rows in v5). Glomeromycota therefore shows no studied species in the main fungal
+  coverage tables, which need a note saying it was excluded and not unstudied.
 - Supplementary check with the records kept: `scripts/run_supplementary_guilds_included.sbatch`, run after
   stages 03 and 04. It works in `runs/guilds_included/` and writes a side-by-side table to
   `results/supplementary_guilds_included/main_vs_guilds_included.csv`. Tested on v5 data without the
@@ -65,9 +70,6 @@ No re-run yet, so no committed table or figure is updated, except the resolution
   Wilson for field accuracy). Plan: `docs/validation_with_existing_annotations.md`.
 
 **Open**
-- About 420 v5 papers with arbuscular mycorrhizal fungi (Glomeromycota) are not labelled mycorrhizal, so
-  they stay in the main dataset. The phylum rule in `02_dataset_filtering.py` cannot catch them: its list
-  is empty and it reads columns the data does not have. Needs a decision.
 - v6 often writes hosts as common or shortened names ("hybrid poplar", "S. adstringens"). These fail
   taxon resolution and count as misses in scoring.
 

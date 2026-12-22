@@ -3,7 +3,8 @@
 # Filters out low-quality records - irrelevant papers, bad taxon entries,
 # and clear non-endophyte studies. Every stage 04 and 05 script reads the output.
 #
-# Mycorrhizal and plant-growth-promoting records are left out. Set INCLUDE_EXCLUDED_GUILDS=1 to keep
+# Mycorrhizal and plant-growth-promoting records are left out: by guild label, by a fungus described only
+# as mycorrhizal, and all arbuscular mycorrhizal fungi (Glomeromycota) whatever their label. Set INCLUDE_EXCLUDED_GUILDS=1 to keep
 # them; scripts/run_supplementary_guilds_included.sbatch does that in a separate folder.
 
 import csv
@@ -28,6 +29,7 @@ get_excluded_guilds = taxon_mapping.get_excluded_guilds
 INPUT_FILE = 'data/Ollama_cleaned_synresolved_standardized_year.csv'
 OUTPUT_FILE = 'data/Ollama_cleaned_synresolved_filtered.csv'
 FILTERED_ROWS_FILE = 'results/logs/filtered_rows.csv'
+TAXON_REFERENCE = 'data/Reference_datasets/taxon_reference.tsv'  # scripts/utils/build_taxon_reference.py
 
 # 1. Study-Specific Constraints (centralized)
 ALLOWED_KINGDOMS = set(get_allowed_kingdoms())
@@ -46,10 +48,51 @@ def normalize_guild(value):
         return 'pgpr'
     return text
 
+
+# Arbuscular mycorrhizal fungi. The classes are listed too, for taxonomies that place them in Mucoromycota.
+AMF_PHYLUM = 'glomeromycota'
+AMF_CLASSES = {'glomeromycetes', 'archaeosporomycetes', 'paraglomeromycetes'}
+
+
+def load_amf_reference():
+    """Accepted taxon IDs and genus names of the arbuscular mycorrhizal fungi."""
+    if not os.path.exists(TAXON_REFERENCE):
+        raise SystemExit(f"ERROR: {TAXON_REFERENCE} not found. Run scripts/utils/build_taxon_reference.py first.")
+    ids, genera = set(), set()
+    with open(TAXON_REFERENCE, encoding='utf-8', newline='') as handle:
+        for r in csv.DictReader(handle, delimiter='\t', quoting=csv.QUOTE_NONE):
+            if r['phylum'].lower() == AMF_PHYLUM or r['class'].lower() in AMF_CLASSES:
+                ids.add(r['taxonID'])
+                genera.add(r['genus'].lower())
+    genera.discard('')
+    if not ids:
+        raise SystemExit(f"ERROR: no Glomeromycota found in {TAXON_REFERENCE}.")
+    return ids, genera
+
+
+def is_amf(row, ids, genera):
+    """True if any fungus in the row is Glomeromycota: by accepted ID, or by genus if it did not resolve."""
+    if any(i.strip() in ids for i in str(row.get('fungal_taxon_accepted_ids') or '').split(';')):
+        return True
+    for col in ('fungal_taxon_resolved', 'fungal_taxon'):
+        for name in str(row.get(col) or '').lower().split(';'):
+            if name.split() and name.split()[0] in genera:
+                return True
+    return False
+
+
+def is_described_as_mycorrhizal(row):
+    """True for fungi given only as "ectomycorrhizal fungi" and the like, not mixed with endophytes."""
+    name = str(row.get('fungal_taxon') or '').lower()
+    return 'mycorrhiz' in name and not re.search(r'non.?(ecto|endo)?mycorrhiz|endophyt|\band\b', name)
+
+
 def filter_dataset():
     if not os.path.exists(INPUT_FILE):
         print(f"Error: {INPUT_FILE} not found.")
         return
+
+    amf_ids, amf_genera = (set(), set()) if INCLUDE_EXCLUDED_GUILDS else load_amf_reference()
 
     # First pass: count initial unique papers and rows
     initial_papers = set()
@@ -85,7 +128,9 @@ def filter_dataset():
                 'relevance': set(),
                 'kingdom': set(),
                 'phylum_class': set(),
-                'guild': set()
+                'guild': set(),
+                'described_as_mycorrhizal': set(),
+                'glomeromycota': set()
             }
 
             for row in reader:
@@ -119,7 +164,7 @@ def filter_dataset():
                     filtered_writer.writerow(filtered_row)
                     continue
 
-                # Rule 3: Explicit Phylum Exclusion (Removes AMF and Bacteria)
+                # Rule 3: Explicit phylum exclusion (both lists in taxon_mapping_config.json are empty now)
                 if phylum in EXCLUDED_PHYLA or class_val in EXCLUDED_CLASSES:
                     if paper_id:
                         papers_by_filter['phylum_class'].add(paper_id)
@@ -136,6 +181,16 @@ def filter_dataset():
                     filtered_row['filter_reason'] = 'guild'
                     filtered_writer.writerow(filtered_row)
                     continue
+
+                # Rule 5: mycorrhizal fungi that carry another guild label
+                if not INCLUDE_EXCLUDED_GUILDS:
+                    reason = ('glomeromycota' if is_amf(row, amf_ids, amf_genera)
+                              else 'described_as_mycorrhizal' if is_described_as_mycorrhizal(row) else None)
+                    if reason:
+                        if paper_id:
+                            papers_by_filter[reason].add(paper_id)
+                        filtered_writer.writerow({**row, 'filter_reason': reason})
+                        continue
 
                 # If it passes all rules, write to new file
                 writer.writerow(row)
@@ -157,6 +212,9 @@ def filter_dataset():
     print(f"  Kingdom check:      {len(after_relevance):,} -> {len(after_kingdom):,}  (lost {len(papers_by_filter['kingdom']):,})")
     print(f"  Phylum/class check: {len(after_kingdom):,} -> {len(after_phylum):,}  (lost {len(papers_by_filter['phylum_class']):,})")
     print(f"  Guild check:        {len(after_phylum):,} -> {len(after_guild):,}  (lost {len(papers_by_filter['guild']):,})")
+
+    for reason in ('glomeromycota', 'described_as_mycorrhizal'):
+        print(f"  {reason}: rows removed from {len(papers_by_filter[reason]):,} papers")
 
     print(f"\nFinal dataset: {out_count:,} interactions | {len(final_papers):,} unique papers")
     print(f"  Papers lost: {len(initial_papers) - len(final_papers):,}")
