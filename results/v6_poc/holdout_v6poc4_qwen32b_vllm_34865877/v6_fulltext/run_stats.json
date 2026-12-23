@@ -1,0 +1,98 @@
+{
+  "run_id": "20261223T092354-23dff1",
+  "wall_seconds": 255.9,
+  "papers": 6,
+  "n_calls": 106,
+  "per_stage": {
+    "stage1": {
+      "calls": 6,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 37219,
+      "completion_tokens": 5479,
+      "mean_seconds": 39.37,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage2": {
+      "calls": 35,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 63870,
+      "completion_tokens": 12052,
+      "mean_seconds": 8.92,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage3": {
+      "calls": 18,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 59901,
+      "completion_tokens": 8340,
+      "mean_seconds": 11.82,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    },
+    "stage4_rederive": {
+      "calls": 47,
+      "non_ok": 0,
+      "malformed": 0,
+      "timeouts": 0,
+      "prompt_tokens": 6420,
+      "completion_tokens": 589,
+      "mean_seconds": 0.32,
+      "truncated_finish": 0,
+      "first_attempt_truncated": 0,
+      "first_attempt_failed": 0
+    }
+  },
+  "calls_failed_first_attempt": 0,
+  "calls_unrecoverable": 0,
+  "calls_unrecoverable_then_split": 0,
+  "unrecoverable_rate": 0.0,
+  "status_counts": {
+    "ok": 106
+  },
+  "prompt_tokens": 167410,
+  "completion_tokens": 26460,
+  "completion_tokens_per_s": 103.4,
+  "papers_per_hour": 84.4,
+  "gpu_seconds_per_paper": 42.6,
+  "lifestyle_quote_support_rate_among_nonempty": 0.911,
+  "effect_quote_support_rate_among_nonempty": 0.818,
+  "entity_quote_support_counts": {
+    "exact": 53,
+    "fuzzy": 20
+  },
+  "entity_quote_support_rate": 1.0,
+  "pairs_flagged": 22,
+  "pairs_total": 73,
+  "card_quote_support_counts": {
+    "exact": 53,
+    "fuzzy": 7,
+    "none": 1
+  },
+  "card_quote_support_rate": 0.984,
+  "papers_ok": 6,
+  "papers_failed": {},
+  "chunks_per_paper": 5.8,
+  "chunk_splits": 0,
+  "parse_cache_hits": 6,
+  "references_cut": {
+    "heading": 6
+  },
+  "card_flags": {},
+  "dropped_nonfungal": 2,
+  "text_status_counts": {
+    "not_fungus_in_plant_study": 1,
+    "complete": 4,
+    "review_or_compilation": 1
+  }
+}
