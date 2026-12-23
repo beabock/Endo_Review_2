@@ -1,0 +1,100 @@
+{
+  "run_id": "20261222T172802-c21fd6",
+  "pipeline_version": "v6-poc-0.5",
+  "schema_version": "v5.4",
+  "started": "2026-12-22T17:28:02",
+  "args": {
+    "mode": "abstract",
+    "input": "results/manual_validation/dev_set/dev_set_selected.csv",
+    "pdf_dir": "None",
+    "prefix": "25",
+    "only_doc_type": "None",
+    "backend": "openai",
+    "base_url": "http://127.0.0.1:37077/v1",
+    "model": "qwen2.5-32b-awq",
+    "concurrency": "8",
+    "num_ctx": "16384",
+    "max_chars": "24000",
+    "max_tokens": "2048",
+    "max_pairs": "0",
+    "chunk_chars": "6000",
+    "stage2_max_tokens": "6144",
+    "split_failed_chunks": "True",
+    "min_split_chars": "3000",
+    "max_entities_per_chunk": "150",
+    "strip_references": "True",
+    "parse_cache": "None",
+    "parse_only": "False",
+    "timeout": "900",
+    "seed": "20261105",
+    "reverify": "True",
+    "verify_against_full": "False",
+    "genus_list": "None",
+    "arm": "arm7_v6poc4_qwen32b_vllm",
+    "schema_version": "poc4",
+    "country_table": "None",
+    "gazetteer": "None",
+    "country_polygons": "None",
+    "forbid_ids": "/scratch/bmb646/Endo_Review_2/results/manual_validation/groundtruth/sample_selected.csv",
+    "out_dir": "results/v6_poc/arm7_v6poc4_qwen32b_vllm_34854781/v6_abstract",
+    "geo": "None"
+  },
+  "git_commit": "868df0e5701daad8b1ac7cb2df0f98d2c3fc8d3f",
+  "git_dirty": true,
+  "script_sha256": "3d9be02d136a0e65",
+  "extract_schema_sha256": "48fa59e6cf7350af",
+  "input_sha256": "c9e1072c16a4e90f",
+  "prompt_hashes": {
+    "stage1": "b5d8d9c1c7ae",
+    "stage2": "735046b8501b",
+    "stage3": "fb292ab425d5"
+  },
+  "schema_variant": "poc4",
+  "geo_layers": null,
+  "seed": 20261105,
+  "host": "cn3",
+  "slurm_job_id": "34854781",
+  "gpu": "NVIDIA A100-PCIE-40GB, 40960 MiB",
+  "python": "3.10.14",
+  "server": {
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen2.5-32b-awq",
+          "object": "model",
+          "created": 1797985682,
+          "owned_by": "vllm",
+          "root": "/scratch/bmb646/hf/Qwen2.5-32B-Instruct-AWQ",
+          "parent": null,
+          "max_model_len": 20480,
+          "permission": [
+            {
+              "id": "modelperm-a4ef4520ea904c32",
+              "object": "model_permission",
+              "created": 1797985682,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "version": {
+      "version": "0.34.0"
+    }
+  },
+  "sampling": {
+    "temperature": 0,
+    "seed": 20261105,
+    "max_tokens": 2048,
+    "num_ctx_ollama": 16384
+  }
+}
