@@ -801,8 +801,12 @@ class LLM:
     def __init__(self, backend, base_url, model, seed, num_ctx, timeout, max_tokens):
         self.backend, self.base, self.model = backend, base_url.rstrip("/"), model
         self.seed, self.num_ctx, self.timeout, self.max_tokens = seed, num_ctx, timeout, max_tokens
+        self.system = None                # set by --neutral-system
         self.lock = threading.Lock()
         self.log: list[dict] = []
+
+    def messages(self, prompt: str) -> list[dict]:
+        return ([{"role": "system", "content": self.system}] if self.system else []) + [{"role": "user", "content": prompt}]
 
     # ---- one schema-constrained call; returns (obj | None, meta)
     def call(self, stage: str, paper: str, prompt: str, schema: dict, mock_fn=None, max_tokens: int | None = None):
@@ -825,7 +829,7 @@ class LLM:
                     r = requests.post(self.base + "/chat/completions", timeout=self.timeout, json={
                         "model": self.model, "temperature": temp, "seed": seed,
                         "max_tokens": mt,
-                        "messages": [{"role": "user", "content": prompt}],
+                        "messages": self.messages(prompt),
                         "response_format": {"type": "json_schema", "json_schema": {
                             "name": stage, "schema": schema, "strict": True}}})
                     r.raise_for_status()
@@ -839,7 +843,7 @@ class LLM:
                 else:                                                   # ollama
                     r = requests.post(self.base + "/api/chat", timeout=self.timeout, json={
                         "model": self.model, "stream": False, "format": schema,
-                        "messages": [{"role": "user", "content": prompt}],
+                        "messages": self.messages(prompt),
                         "options": {"temperature": temp, "seed": seed, "num_ctx": self.num_ctx,
                                     "num_predict": mt}})
                     r.raise_for_status()
@@ -1597,6 +1601,9 @@ def main() -> int:
                     help="accept a stage-3 quote found anywhere in the paper, not only in the shown evidence")
     ap.add_argument("--genus-list", type=Path, default=None, help="text file, one fungal genus per line (recall audit)")
     ap.add_argument("--arm", default="staged")
+    ap.add_argument("--neutral-system", action="store_true",
+                    help="send 'You are a helpful assistant.' as the system message. For models whose chat template "
+                         "otherwise inserts today's date and a persona (Mistral Small): results would depend on the day")
     ap.add_argument("--schema-version", choices=SCHEMA_VERSIONS, default="poc",
                     help="poc = as run in the 2026-12 PoC (default); dev1 = + location_text, host records, "
                          "country resolution (docs/geography_and_host_records_spec.md); poc2 / dev2 = poc / dev1 + "
@@ -1622,6 +1629,7 @@ def main() -> int:
     genera = set(Path(a.genus_list).read_text().split()) if a.genus_list else None
 
     llm = LLM(a.backend, a.base_url, a.model, a.seed, a.num_ctx, a.timeout, a.max_tokens)
+    llm.system = "You are a helpful assistant." if a.neutral_system else None
     a.geo = None
     if is_dev(a.schema_version):
         import v6_geo

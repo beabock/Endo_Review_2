@@ -16,7 +16,9 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
   `results/v6_poc/v6_poc_results.md`, section 12.
 - Arm 7 result: primary aim agreement 79 % on abstracts and 75 % on full texts (section 13).
 - Scorer: plural and singular common host names count as the same host.
-- To do: the 15 untouched DEV rows, then freeze.
+- Decision (Bea): compare two other local models first, Qwen3.8-27B (arm 8) and Mistral Small 3.1 24B (arm 9).
+  Versions, settings and the rule for switching were fixed before the runs: `NPH_v6_poc_runplan.md`, last section.
+- To do: arms 8 and 9, then the 15 untouched DEV rows with the chosen model, then freeze.
 
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that

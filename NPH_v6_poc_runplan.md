@@ -368,3 +368,26 @@ Budget: arms 4–6 ≈ 1–1.5 A100-hours, plus ≈ 0.3 h for the hold-out check
    collapse in pair F1 or in the gate), freeze model, revision, prompts (hashes in `run_manifest.json`)
    and settings. If they collapse, stop and report to Bea; no re-tuning on the hold-out.
 3. Log the runs and the decision in `METHODS_CHANGELOG.md` when they happen.
+
+## Model comparison, updated 2026-12-23 (arms 8 and 9; replaces the candidate list and commands above)
+
+Bea chose to compare models before using the 15 hold-out rows. Baseline: arm 7 (Qwen2.5-32B, schema `poc4`).
+
+| Arm | Model | Revision | Size | Notes |
+|---|---|---|---|---|
+| 8 | `nicosuter/Qwen3.8-27B-AWQ` (community compression of `Qwen/Qwen3.8-27B`) | `6918041e51da39125154efd3d987607c5d2bd287` | 21.6 GB | Newer than Qwen3-32B, so it replaces it. Thinking off |
+| 9 | `RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16` | `fedfd1d9ccd5713c28e84f946b91c511f2cbb80c` | 15.1 GB | Different family. `--neutral-system`, because its own template inserts today's date |
+
+Both are Apache-2.0 and not gated (model pages read 2026-12-23), and vLLM 0.34.0 lists both architectures. Neither has
+been run on Monsoon yet. `RedHatAI/Qwen3.8-27B-INT4` was passed over: its config asks for an FP8 KV cache, which
+may not work on A100s. Mistral Small 4 is 119B parameters and does not fit an A100-40.
+
+Download: `bash scripts/01_data_preproccessing/download_v6_models.sh` (36.7 GB, to /scratch).
+
+**Rule, fixed before the runs.** Same prompts, papers and settings for all; one run each; no prompt changes for a
+model. Change model only if it beats arm 7 on full-text pair F1 by more than two pairs' worth, is not worse
+on abstracts by more than two pairs, keeps study type right on at least 24 of 25 papers, has no more than 1 %
+failed calls, and does not lose agreement overall on the paper-level fields. Otherwise keep Qwen2.5-32B.
+The chosen model is then run once on the 15 hold-out rows.
+
+Limit: the prompts were tuned on Qwen2.5-32B, which favours it a little.
