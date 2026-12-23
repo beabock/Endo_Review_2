@@ -391,3 +391,17 @@ failed calls, and does not lose agreement overall on the paper-level fields. Oth
 The chosen model is then run once on the 15 hold-out rows.
 
 Limit: the prompts were tuned on Qwen2.5-32B, which favours it a little.
+
+**Result (2026-12-23):** neither model met the rule. Qwen2.5-32B (arm 7) stays; numbers in `v6_poc_results.md` section 14.
+
+## Hold-out check (written before the run, 2026-12-23)
+
+The 15 DEV rows outside `poc_prefix_25` (9 abstracts, 6 full texts), listed in
+`results/manual_validation/dev_set/dev_holdout_15.csv`. One run, arm 7 settings, no tuning on the result.
+
+Go on to freeze if all of these hold; otherwise stop and discuss before the TEST set is touched:
+- no more than 1 % of calls fail;
+- study type is right on at least 14 of 15 papers;
+- pair F1 is not below the lower end of arm 7's interval (0.47 abstracts, 0.49 full text).
+
+Score with `python3 scripts/04_analyses/score_v6_poc_dev.py --holdout` (output in `results/v6_poc/holdout_scoring/`).

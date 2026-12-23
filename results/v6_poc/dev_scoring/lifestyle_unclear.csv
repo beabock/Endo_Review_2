@@ -15,3 +15,7 @@ arm,stage,model_pairs,model_unclear,bea_blocks,bea_unclear,matched_pairs,matched
 "arm 6 (arm 5 + paper-level fields, schema poc3)",full text,199,88,27,3,19,3,0,0
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",abstract,43,11,28,7,19,5,3,2
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",full text,199,75,27,3,19,3,1,0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,17,0,28,7,13,0,0,1
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,60,13,27,3,7,0,1,0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,46,7,28,7,12,5,0,1
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,246,53,27,3,18,0,1,3

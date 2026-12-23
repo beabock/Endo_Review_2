@@ -45,3 +45,15 @@ arm,check,stage,n,agree,bea_named,model_named,model_named_bea_not,bea_named_mode
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",text_status,full text,10,10,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 8, 'not_fungus_in_plant_study': 2}"
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
+"arm 8 (as arm 7, Qwen3.8-27B)",country_named,abstract,14,12,6.0,8.0,2.0,0.0,0.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",text_status,abstract,15,15,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 14, 'not_fungus_in_plant_study': 1}"
+"arm 8 (as arm 7, Qwen3.8-27B)",text_status,full text,10,10,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 8, 'not_fungus_in_plant_study': 2}"
+"arm 8 (as arm 7, Qwen3.8-27B)",ubiquity_claim,abstract,14,13,,,,,,{'no': 14},"{'no': 13, 'yes': 1}"
+"arm 8 (as arm 7, Qwen3.8-27B)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",country_named,abstract,14,12,6.0,6.0,1.0,1.0,0.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",text_status,abstract,15,11,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 10, 'not_fungus_in_plant_study': 5}"
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",text_status,full text,10,10,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 8, 'not_fungus_in_plant_study': 2}"
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",ubiquity_claim,abstract,14,13,,,,,,{'no': 14},"{'no': 13, 'yes': 1}"
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}

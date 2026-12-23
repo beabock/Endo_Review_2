@@ -1,4 +1,4 @@
-# v6 PoC arms 0-7 vs Bea's DEV annotations (first 25 papers)
+# v6 PoC arms 0-9 vs Bea's DEV annotations (first 25 papers)
 
 Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. **Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement with a Claude-seeded, human-reviewed reference.
 
@@ -54,6 +54,18 @@ Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted).
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | text_status | full text | 10 | 10 |  |  |  |  |  |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | country_named | abstract | 14 | 12 | 6.0 | 8.0 | 2.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | text_status | abstract | 15 | 15 |  |  |  |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | text_status | full text | 10 | 10 |  |  |  |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | ubiquity_claim | abstract | 14 | 13 |  |  |  |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | country_named | abstract | 14 | 12 | 6.0 | 6.0 | 1.0 | 1.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | text_status | abstract | 15 | 11 |  |  |  |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | text_status | full text | 10 | 10 |  |  |  |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | ubiquity_claim | abstract | 14 | 13 |  |  |  |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
 
 Values seen (text_status, ubiquity_claim):
 
@@ -89,6 +101,14 @@ Values seen (text_status, ubiquity_claim):
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 8, 'not_fungus_in_plant_study': 2} |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 8 (as arm 7, Qwen3.8-27B) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 14, 'not_fungus_in_plant_study': 1} |
+| arm 8 (as arm 7, Qwen3.8-27B) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 8, 'not_fungus_in_plant_study': 2} |
+| arm 8 (as arm 7, Qwen3.8-27B) | ubiquity_claim | abstract | {'no': 14} | {'no': 13, 'yes': 1} |
+| arm 8 (as arm 7, Qwen3.8-27B) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 10, 'not_fungus_in_plant_study': 5} |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 8, 'not_fungus_in_plant_study': 2} |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | ubiquity_claim | abstract | {'no': 14} | {'no': 13, 'yes': 1} |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
 
 ### Lifestyle 'unclear'
 
@@ -110,6 +130,10 @@ Values seen (text_status, ubiquity_claim):
 | arm 6 (arm 5 + paper-level fields, schema poc3) | full text | 199 | 88 | 27 | 3 | 19 | 3 | 0 | 0 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | abstract | 43 | 11 | 28 | 7 | 19 | 5 | 3 | 2 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | 199 | 75 | 27 | 3 | 19 | 3 | 1 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | 17 | 0 | 28 | 7 | 13 | 0 | 0 | 1 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | 60 | 13 | 27 | 3 | 7 | 0 | 1 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | 46 | 7 | 28 | 7 | 12 | 5 | 0 | 1 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | 246 | 53 | 27 | 3 | 18 | 0 | 1 | 3 |
 
 Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares have different bases. The matched-pair columns compare like with like.
 
@@ -169,6 +193,18 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 6 (arm 5 + paper-level fields, schema poc3) | D025b | full text | ubiquity_claim | yes | no |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | D024a | abstract | country_named | not stated | Indonesia |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | D025b | full text | ubiquity_claim | yes | no |
+| arm 8 (as arm 7, Qwen3.8-27B) | D006a | abstract | ubiquity_claim | no | yes |
+| arm 8 (as arm 7, Qwen3.8-27B) | D020a | abstract | country_named | not stated | United States |
+| arm 8 (as arm 7, Qwen3.8-27B) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 8 (as arm 7, Qwen3.8-27B) | D025b | full text | ubiquity_claim | yes | no |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D006a | abstract | ubiquity_claim | no | yes |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D009a | abstract | text_status | complete | not_fungus_in_plant_study |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D009a | abstract | country_named | United States | not stated |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D011a | abstract | text_status | complete | not_fungus_in_plant_study |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D020a | abstract | text_status | complete | not_fungus_in_plant_study |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D022a | abstract | text_status | complete | not_fungus_in_plant_study |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | D025b | full text | ubiquity_claim | yes | no |
 
 ## 2. Pairs (precision / recall / F1, genus-level pair key)
 
@@ -190,6 +226,10 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 6 (arm 5 + paper-level fields, schema poc3) | full text | 18 | 5 | 7 | 0.783 | 0.72 | 0.75 | 13 | 8 | 0.474 | 0.97 | 0.48 | 0.885 | 0.486 | 0.906 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | abstract | 16 | 5 | 8 | 0.762 | 0.667 | 0.711 | 8 | 10 | 0.545 | 0.938 | 0.381 | 0.933 | 0.474 | 0.898 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | 18 | 5 | 7 | 0.783 | 0.72 | 0.75 | 11 | 8 | 0.474 | 0.97 | 0.48 | 0.885 | 0.486 | 0.906 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | 10 | 3 | 14 | 0.769 | 0.417 | 0.541 | 7 | 10 | 0.611 | 1.0 | 0.172 | 0.786 | 0.278 | 0.8 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | 7 | 3 | 18 | 0.7 | 0.28 | 0.4 | 6 | 8 | 0.333 | 1.0 | 0.083 | 0.5 | 0.138 | 0.609 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | 11 | 9 | 13 | 0.55 | 0.458 | 0.5 | 7 | 10 | 0.238 | 0.852 | 0.214 | 0.731 | 0.235 | 0.755 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | 17 | 22 | 8 | 0.436 | 0.68 | 0.531 | 15 | 8 | 0.205 | 0.857 | 0.343 | 0.963 | 0.273 | 0.807 |
 
 ## 3. Fields on matched pairs (accuracy where both sides coded)
 
@@ -291,6 +331,30 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | evidence_basis_lifestyle | 0.6 | 15.0 | 19 | 3 | 3 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | fungal_lifestyle | 0.737 | 19.0 | 19 | 0 | 0 |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | tissue | 0.789 | 19.0 | 19 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | effect_on_host | 0.615 | 13.0 | 13 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | evidence_basis | 0.333 | 12.0 | 13 | 1 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | evidence_basis_effect | 0.75 | 4.0 | 13 | 6 | 8 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | evidence_basis_lifestyle | 0.0 | 12.0 | 13 | 1 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | fungal_lifestyle | 0.923 | 13.0 | 13 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | tissue | 1.0 | 13.0 | 13 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | effect_on_host | 0.714 | 7.0 | 7 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | evidence_basis | 0.714 | 7.0 | 7 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | evidence_basis_effect |  |  | 7 | 7 | 5 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | evidence_basis_lifestyle | 0.714 | 7.0 | 7 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | fungal_lifestyle | 0.714 | 7.0 | 7 | 0 | 0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | tissue | 1.0 | 7.0 | 7 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | effect_on_host | 0.917 | 12.0 | 12 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | evidence_basis | 0.5 | 6.0 | 12 | 6 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | evidence_basis_effect | 0.667 | 3.0 | 12 | 8 | 9 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | evidence_basis_lifestyle | 0.333 | 6.0 | 12 | 6 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | fungal_lifestyle | 0.917 | 12.0 | 12 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | tissue | 0.833 | 12.0 | 12 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | effect_on_host | 0.778 | 18.0 | 18 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | evidence_basis | 0.6 | 15.0 | 18 | 3 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | evidence_basis_effect | 0.333 | 3.0 | 18 | 13 | 15 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | evidence_basis_lifestyle | 0.643 | 14.0 | 18 | 3 | 1 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | fungal_lifestyle | 0.667 | 18.0 | 18 | 0 | 0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | tissue | 0.722 | 18.0 | 18 | 0 | 0 |
 
 ## 4. Paper-level fields (accuracy where both answered)
 
@@ -520,3 +584,59 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | method: direct_sequencing | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | method: isolate_id_sequencing | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
 | arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4) | full text | method: resynthesis_inoculation | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | primary_aim | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | fungus_source | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | uncultured_taxa | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | strain_variation | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | sterilisation_checked | 14 | 14 | 0.786 | 0.524 | 0.924 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | biome | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | n_pairs | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | method: culture_sterilised | 14 | 11 | 0.909 | 0.623 | 0.984 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | method: microscopy_in_tissue | 14 | 11 | 0.636 | 0.354 | 0.848 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | method: direct_sequencing | 14 | 11 | 1.0 | 0.741 | 1.0 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | method: isolate_id_sequencing | 14 | 11 | 0.909 | 0.623 | 0.984 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | abstract | method: resynthesis_inoculation | 14 | 11 | 0.909 | 0.623 | 0.984 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | primary_aim | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | uncultured_taxa | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | strain_variation | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | sterilisation_checked | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | biome | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | n_pairs | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | method: culture_sterilised | 8 | 7 | 0.857 | 0.487 | 0.974 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | method: microscopy_in_tissue | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | method: direct_sequencing | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | method: isolate_id_sequencing | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 8 (as arm 7, Qwen3.8-27B) | full text | method: resynthesis_inoculation | 8 | 7 | 1.0 | 0.646 | 1.0 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | q1 | 14 | 14 | 0.714 | 0.454 | 0.883 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | primary_aim | 14 | 14 | 0.786 | 0.524 | 0.924 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | fungus_source | 14 | 14 | 0.571 | 0.326 | 0.786 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | strain_variation | 14 | 14 | 0.714 | 0.454 | 0.883 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | sterilisation_checked | 14 | 14 | 0.786 | 0.524 | 0.924 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | biome | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | n_pairs | 14 | 14 | 0.357 | 0.163 | 0.612 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | method: culture_sterilised | 14 | 11 | 0.818 | 0.523 | 0.949 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | method: microscopy_in_tissue | 14 | 11 | 0.727 | 0.434 | 0.903 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | method: direct_sequencing | 14 | 11 | 0.909 | 0.623 | 0.984 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | method: isolate_id_sequencing | 14 | 11 | 0.909 | 0.623 | 0.984 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | abstract | method: resynthesis_inoculation | 14 | 11 | 1.0 | 0.741 | 1.0 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | primary_aim | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | fungus_source | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | uncultured_taxa | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | strain_variation | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | sterilisation_checked | 8 | 8 | 0.5 | 0.215 | 0.785 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | biome | 8 | 8 | 0.375 | 0.137 | 0.694 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | n_pairs | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | method: culture_sterilised | 8 | 8 | 0.75 | 0.409 | 0.929 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | method: microscopy_in_tissue | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | method: direct_sequencing | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | method: isolate_id_sequencing | 8 | 8 | 0.625 | 0.306 | 0.863 |  |  |
+| arm 9 (as arm 7, Mistral Small 3.1 24B) | full text | method: resynthesis_inoculation | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |

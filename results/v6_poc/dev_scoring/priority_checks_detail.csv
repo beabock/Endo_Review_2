@@ -529,3 +529,141 @@ arm,row_id,stage,check,bea,model,agree,bea_named,model_named
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",D025b,full text,text_status,complete,complete,True,,
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",D025b,full text,ubiquity_claim,yes,no,False,,
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D001a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D002b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D003a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D003a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D004b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D005a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D005a,abstract,country_named,Malaysia,Malaysia,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D006a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D006a,abstract,ubiquity_claim,no,yes,False,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D006a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D007b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D008a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D009a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D009a,abstract,country_named,United States,United States,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D010a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D010a,abstract,country_named,China,China,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D011a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D011a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D012b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D012b,full text,country_named,India,India,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D013b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D013b,full text,country_named,China,China,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D014b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D014b,full text,country_named,India,India,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D015a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D015a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D016b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D018b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D018b,full text,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D019a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D019a,abstract,country_named,United States,United States,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D020a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D020a,abstract,country_named,not stated,United States,False,False,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D021b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D022a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D022a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D023a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D023a,abstract,country_named,not stated,not stated,True,False,False
+"arm 8 (as arm 7, Qwen3.8-27B)",D024a,abstract,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 8 (as arm 7, Qwen3.8-27B)",D025b,full text,text_status,complete,complete,True,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 8 (as arm 7, Qwen3.8-27B)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D001a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D001a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D001a,abstract,country_named,Shadegan International Wetland (southwest of Iran),Iran,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D002b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D003a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D003a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D003a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D004b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D005a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D005a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D005a,abstract,country_named,Malaysia,Malaysia,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D006a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D006a,abstract,ubiquity_claim,no,yes,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D006a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D007b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D007b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D007b,full text,country_named,Brazil,Brazil,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D008a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D008a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D008a,abstract,country_named,Ghana,Ghana,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D009a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D009a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D009a,abstract,country_named,United States,not stated,False,True,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D010a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D010a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D010a,abstract,country_named,China,China,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D011a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D011a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D011a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D012b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D012b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D012b,full text,country_named,India,India,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D013b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D013b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D013b,full text,country_named,China,China,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D014b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D014b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D014b,full text,country_named,India,India,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D015a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D015a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D015a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D016b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D016b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D016b,full text,country_named,Indonesia,Indonesia,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D017a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D018b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D018b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D018b,full text,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D019a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D019a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D019a,abstract,country_named,United States,USA,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D020a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D020a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D020a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D021b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D021b,full text,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D021b,full text,country_named,Lithuania,Lithuania,True,True,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D022a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D022a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D022a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D023a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D023a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D023a,abstract,country_named,not stated,not stated,True,False,False
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D024a,abstract,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D024a,abstract,ubiquity_claim,no,no,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D024a,abstract,country_named,not stated,Indonesia,False,False,True
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D025b,full text,text_status,complete,complete,True,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D025b,full text,ubiquity_claim,yes,no,False,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",D025b,full text,country_named,Czech Republic,Czech Republic,True,True,True

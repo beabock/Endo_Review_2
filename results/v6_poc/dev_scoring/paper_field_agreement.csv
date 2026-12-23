@@ -223,3 +223,59 @@ arm,reading_stage,field,n_papers,both_answered,accuracy,accuracy_lo,accuracy_hi,
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",full text,method: direct_sequencing,8,8,0.875,0.529,0.978,,
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",full text,method: isolate_id_sequencing,8,8,0.875,0.529,0.978,,
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",full text,method: resynthesis_inoculation,8,8,1.0,0.676,1.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,q1,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,primary_aim,14,14,0.857,0.601,0.96,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,fungus_source,14,14,0.929,0.685,0.987,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,language,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,uncultured_taxa,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,strain_variation,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,sterilisation_checked,14,14,0.786,0.524,0.924,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,biome,14,14,0.857,0.601,0.96,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,n_pairs,14,14,0.643,0.388,0.837,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,method: culture_sterilised,14,11,0.909,0.623,0.984,,
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,method: microscopy_in_tissue,14,11,0.636,0.354,0.848,,
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,method: direct_sequencing,14,11,1.0,0.741,1.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,method: isolate_id_sequencing,14,11,0.909,0.623,0.984,,
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,method: resynthesis_inoculation,14,11,0.909,0.623,0.984,,
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,q1,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,primary_aim,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,fungus_source,8,8,0.625,0.306,0.863,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,language,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,uncultured_taxa,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,strain_variation,8,8,0.75,0.409,0.929,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,sterilisation_checked,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,biome,8,8,0.5,0.215,0.785,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,n_pairs,8,8,0.125,0.022,0.471,0.0,0.0
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,method: culture_sterilised,8,7,0.857,0.487,0.974,,
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,method: microscopy_in_tissue,8,7,1.0,0.646,1.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,method: direct_sequencing,8,7,1.0,0.646,1.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,method: isolate_id_sequencing,8,7,1.0,0.646,1.0,,
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,method: resynthesis_inoculation,8,7,1.0,0.646,1.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,q1,14,14,0.714,0.454,0.883,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,primary_aim,14,14,0.786,0.524,0.924,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,fungus_source,14,14,0.571,0.326,0.786,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,language,14,14,1.0,0.785,1.0,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,uncultured_taxa,14,14,0.929,0.685,0.987,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,strain_variation,14,14,0.714,0.454,0.883,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,sterilisation_checked,14,14,0.786,0.524,0.924,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,biome,14,14,0.643,0.388,0.837,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,n_pairs,14,14,0.357,0.163,0.612,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,method: culture_sterilised,14,11,0.818,0.523,0.949,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,method: microscopy_in_tissue,14,11,0.727,0.434,0.903,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,method: direct_sequencing,14,11,0.909,0.623,0.984,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,method: isolate_id_sequencing,14,11,0.909,0.623,0.984,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,method: resynthesis_inoculation,14,11,1.0,0.741,1.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,q1,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,primary_aim,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,fungus_source,8,8,0.25,0.071,0.591,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,language,8,8,1.0,0.676,1.0,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,uncultured_taxa,8,8,0.875,0.529,0.978,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,strain_variation,8,8,0.625,0.306,0.863,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,sterilisation_checked,8,8,0.5,0.215,0.785,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,biome,8,8,0.375,0.137,0.694,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,n_pairs,8,8,0.0,0.0,0.324,0.0,0.0
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,method: culture_sterilised,8,8,0.75,0.409,0.929,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,method: microscopy_in_tissue,8,8,1.0,0.676,1.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,method: direct_sequencing,8,8,1.0,0.676,1.0,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,method: isolate_id_sequencing,8,8,0.625,0.306,0.863,,
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,method: resynthesis_inoculation,8,8,1.0,0.676,1.0,,

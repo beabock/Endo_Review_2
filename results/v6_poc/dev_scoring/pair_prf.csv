@@ -15,3 +15,7 @@ arm,reading_stage,tp,fp,fn,precision,recall,f1,species_level_tp,n_papers,precisi
 "arm 6 (arm 5 + paper-level fields, schema poc3)",full text,18,5,7,0.783,0.72,0.75,13,8,0.474,0.97,0.48,0.885,0.486,0.906
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",abstract,16,5,8,0.762,0.667,0.711,8,10,0.545,0.938,0.381,0.933,0.474,0.898
 "arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",full text,18,5,7,0.783,0.72,0.75,11,8,0.474,0.97,0.48,0.885,0.486,0.906
+"arm 8 (as arm 7, Qwen3.8-27B)",abstract,10,3,14,0.769,0.417,0.541,7,10,0.611,1.0,0.172,0.786,0.278,0.8
+"arm 8 (as arm 7, Qwen3.8-27B)",full text,7,3,18,0.7,0.28,0.4,6,8,0.333,1.0,0.083,0.5,0.138,0.609
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",abstract,11,9,13,0.55,0.458,0.5,7,10,0.238,0.852,0.214,0.731,0.235,0.755
+"arm 9 (as arm 7, Mistral Small 3.1 24B)",full text,17,22,8,0.436,0.68,0.531,15,8,0.205,0.857,0.343,0.963,0.273,0.807

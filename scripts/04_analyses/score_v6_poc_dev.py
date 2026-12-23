@@ -49,6 +49,8 @@ ARMS = [("arm 0 (v5, mistral)", "arm0_v5_mistral_*", "v5"),
         ("arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)", "arm7_v6poc4_qwen32b_vllm_*", "v6"),
         ("arm 8 (as arm 7, Qwen3.8-27B)", "arm8_v6poc4_qwen38_27b_vllm_*", "v6"),
         ("arm 9 (as arm 7, Mistral Small 3.1 24B)", "arm9_v6poc4_mistral24b_vllm_*", "v6")]
+HOLDOUT_ARMS = [("hold-out (as arm 7, Qwen2.5-32B)", "holdout_v6poc4_qwen32b_vllm_*", "v6")]
+HOLDOUT = False                          # --holdout: score the 15 DEV rows outside poc_prefix_25 instead
 NOT_NAMED = {"", "not stated", "not_stated", "none", "unclear", "nan", "na", "n/a", "not stated in text"}
 
 
@@ -64,7 +66,7 @@ def low(x) -> str:
 
 def load_reference():
     dev = pd.read_csv(DEV)
-    first25 = set(dev.loc[dev["poc_prefix_25"].astype(str).str.lower() == "true", "row_id"])
+    first25 = set(dev.loc[dev["poc_prefix_25"].astype(str).str.lower() == ("false" if HOLDOUT else "true"), "row_id"])
     with contextlib.redirect_stderr(io.StringIO()):
         gi, gp = G.load_completed(REF)
     gp = gp[gp["row_id"].isin(first25)].copy()
@@ -181,7 +183,7 @@ def priority_checks(label: str, kind: str, ex: pd.DataFrame, gi: pd.DataFrame, g
         for pid, gg in g.groupby("paper_id"):
             ee = e[e["paper_id"] == pid]
             for _, r in gg.iterrows():
-                c = ee[ee["g_key"] == r["g_key"]]
+                c = ee[np.array([k == r["g_key"] for k in ee["g_key"]], dtype=bool)]   # works when ee is empty
                 if c.empty:
                     continue
                 both += 1
@@ -264,7 +266,8 @@ def run(out_root: Path, arms=ARMS, fake: dict | None = None) -> int:
     pf.to_csv(out_root / "paper_field_agreement.csv", index=False)
 
     dis = det[(det.get("agree") == False) & det["check"].notna()]  # noqa: E712
-    L_ = ["# v6 PoC arms 0-9 vs Bea's DEV annotations (first 25 papers)\n",
+    L_ = ["# v6 on the 15 hold-out DEV papers vs Bea's annotations\n" if HOLDOUT else
+          "# v6 PoC arms 0-9 vs Bea's DEV annotations (first 25 papers)\n",
           "Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. "
           "**Reference caveat:** `devset_bea.xlsx` was made by reviewing and correcting Claude's DEV "
           "annotations, not blind (96 % of answer cells equal Claude's), so these numbers are agreement "
@@ -322,11 +325,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", type=Path, default=POC / "dev_scoring")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--holdout", action="store_true",
+                    help="score the 15 DEV rows that were never used for tuning -> results/v6_poc/holdout_scoring")
     a = ap.parse_args()
+    if a.holdout:
+        global HOLDOUT, ARMS
+        HOLDOUT, ARMS = True, HOLDOUT_ARMS
+        if a.out_dir == POC / "dev_scoring":
+            a.out_dir = POC / "holdout_scoring"
     if a.self_test:
         import tempfile
         return self_test(Path(tempfile.mkdtemp(prefix="v6dev_selftest_")))
-    return run(a.out_dir)
+    return run(a.out_dir, ARMS)
 
 
 if __name__ == "__main__":

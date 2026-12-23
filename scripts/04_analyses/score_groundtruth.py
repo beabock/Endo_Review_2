@@ -655,7 +655,7 @@ def field_accuracy(gt_i, ex, out_dir):
         for pid, gg in g.groupby("paper_id"):
             ee = e[e["paper_id"] == pid]
             for _, gr in gg.iterrows():
-                cand = ee[ee["g_key"] == gr["g_key"]]
+                cand = ee[np.array([k == gr["g_key"] for k in ee["g_key"]], dtype=bool)]   # works when ee is empty
                 if cand.empty:
                     continue
                 mr = cand.iloc[0]

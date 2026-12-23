@@ -415,3 +415,29 @@ Job 34854781, schema `poc4`. 25 of 25 abstracts, 10 of 10 full texts, no failed 
 - Cost: 4.6 s per abstract and 68.6 s per full text, about 140 A100-hours for the corpus.
 - These 25 papers guided every change, so the scores are optimistic. The 15 untouched DEV rows (9 abstracts,
   6 full texts; all reviewed) are the next check.
+
+## 14. Model comparison: arms 8 and 9 (added 2026-12-23)
+
+Same 25 DEV papers, prompts (schema `poc4`) and settings as arm 7. Jobs 34854989 and 34854990. The rule for
+switching was written before the runs (`NPH_v6_poc_runplan.md`, last section).
+
+| | arm 7 Qwen2.5-32B | arm 8 Qwen3.8-27B | arm 9 Mistral Small 3.1 24B |
+|---|---|---|---|
+| Pairs found, abstracts (of 24) | **16** | 10 | 11 |
+| Pairs found, full text (of 25) | **18** | 7 | 17 |
+| Wrong or extra pairs, abstract / full text | 5 / 5 | 3 / 3 | 9 / 22 |
+| Pair F1, abstract / full text | **0.71 / 0.75** | 0.54 / 0.40 | 0.50 / 0.53 |
+| Study type, abstract / full text | 15 of 15 / 10 of 10 | 15 of 15 / 10 of 10 | 11 of 15 / 10 of 10 |
+| Paper-level fields, mean agreement | 84 % / 74 % | **87 % / 79 %** | 75 % / 66 % |
+| Failed calls, abstract / full text | 0 / 0 | 0 / 0 | 1 of 143 / 3 of 301 |
+| Seconds per paper, abstract / full text | 4.6 / 68.6 | 4.4 / 27.4 | 7.6 / 66.1 |
+
+**Decision by the rule: keep Qwen2.5-32B.** Neither model beats it on full-text pairs, and both are worse on abstracts.
+
+- Arm 8 returned an empty list for 63 of 75 full-text windows and 15 of 25 abstracts (arm 7: 42 and 3). The
+  calls themselves succeeded. It was a little better on paper-level fields and faster. The prompts were tuned on
+  Qwen2.5-32B, so this shows that it does worse with these prompts, not that it is a weaker model.
+- Arm 9 finds about as many full-text pairs but adds many that are not in the reference.
+- Confidence intervals are wide (25 papers). They overlap between models.
+- Paper-level mean: all paper fields and methods in `paper_field_agreement.csv` except study type and language,
+  weighted by the number of papers where both sides answered.

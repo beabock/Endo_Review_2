@@ -18,7 +18,10 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 - Scorer: plural and singular common host names count as the same host.
 - Decision (Bea): compare two other local models first, Qwen3.8-27B (arm 8) and Mistral Small 3.1 24B (arm 9).
   Versions, settings and the rule for switching were fixed before the runs: `NPH_v6_poc_runplan.md`, last section.
-- To do: arms 8 and 9, then the 15 untouched DEV rows with the chosen model, then freeze.
+- Result: neither model met the rule, so Qwen2.5-32B stays (`v6_poc_results.md` section 14).
+- Hold-out check prepared: list of the 15 rows, `--holdout` option in the DEV scorer, pass conditions fixed in advance.
+  Scorers no longer crash on a paper for which a model lists no pairs.
+- To do: hold-out run, then freeze.
 
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that
