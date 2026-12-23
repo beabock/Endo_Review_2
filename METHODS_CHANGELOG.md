@@ -23,7 +23,9 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
   Scorers no longer crash on a paper for which a model lists no pairs.
 - Hold-out run done once: all pass conditions met (`v6_poc_results.md` section 15). No changes made from it.
 - Pair F1 skips papers with no reference pairs. For TEST, report it with and without them.
-- To do: freeze, then the single TEST run.
+- Decision (Bea): before freezing, one run of a larger model of the same family, Qwen2.5-72B (arm 10), on the 25 DEV
+  papers. Rule fixed beforehand: `NPH_v6_poc_runplan.md`, last section.
+- To do: arm 10, non-plant host filter, freeze, then the single TEST run.
 
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that

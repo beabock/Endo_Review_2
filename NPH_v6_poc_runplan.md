@@ -405,3 +405,19 @@ Go on to freeze if all of these hold; otherwise stop and discuss before the TEST
 - pair F1 is not below the lower end of arm 7's interval (0.47 abstracts, 0.49 full text).
 
 Score with `python3 scripts/04_analyses/score_v6_poc_dev.py --holdout` (output in `results/v6_poc/holdout_scoring/`).
+
+**Result (2026-12-23):** all conditions met; caveats in `v6_poc_results.md` section 15.
+
+## Arm 10: the larger model (written before the run, 2026-12-23)
+
+Asks whether a bigger model is worth its GPU time. The 70B tier was already in the design (section 6.3) as the ceiling.
+
+- Model: `Qwen/Qwen2.5-72B-Instruct-AWQ`, revision `698703eae6604af048a3d2f509995dc302088217`, 41.6 GB, official,
+  not gated, Qwen licence (not Apache-2.0). Same family and 4-bit AWQ type as arm 7, so mainly size differs.
+- Needs one H200 (the weights alone exceed an A100-40). Prompts, 25 papers and settings as arm 7. One run.
+- The switching rule is the one used for arms 8 and 9. "Two pairs" means: at least 3 more full-text pairs found
+  without more wrong pairs, or the same F1 gain another way.
+- If it wins, it is run once on the 15 hold-out rows with the same pass conditions. Those rows were already seen
+  for the 32B model, so this is a check for breakage only and is not used to choose between the two.
+- If it does not win, the 32B model is frozen.
+- Its seconds per paper also give the corpus cost in H200-hours, to be reported whichever way it goes.
