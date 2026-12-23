@@ -38,3 +38,15 @@ What happens next depends on your answers:
   definition will be tightened ("naming or describing fungi" = new species, revisions, phylogenies; a
   survey that identifies fungi is ecology), then checked on the hold-out.
 - **Your blind answers mostly say taxonomy:** the reference will be corrected and the prompt left alone.
+
+## Result (Bea, 2026-12-23)
+
+| row_id | Bea, re-check | Reference sheet | Match |
+|---|---|---|---|
+| D003a | plant pathology | plant pathology | yes |
+| D012b | endophyte ecology | endophyte ecology | yes |
+| D020a | endophyte ecology | endophyte ecology | yes |
+| D021b | endophyte ecology | endophyte ecology | yes |
+| D024a | plant pathology (leaning; new species was the other option) | plant pathology | yes |
+
+5 of 5 match the reference and 0 of 5 match the models. The reference stays; the prompt is changed (schema `poc4`).

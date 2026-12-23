@@ -11,3 +11,5 @@ arm,stage,model_pairs,model_unclear,bea_blocks,bea_unclear,matched_pairs,matched
 "arm 4 (as arm 3, schema poc2)",full text,47,10,27,3,3,0,0,0
 "arm 5 (arm 4 + name cleaning, smaller windows)",abstract,43,6,28,7,19,5,0,2
 "arm 5 (arm 4 + name cleaning, smaller windows)",full text,182,66,27,3,19,3,4,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,43,10,28,7,18,5,3,2
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,199,88,27,3,19,3,0,0

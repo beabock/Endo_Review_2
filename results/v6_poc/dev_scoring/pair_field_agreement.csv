@@ -71,3 +71,15 @@ arm,reading_stage,field,accuracy,n_both_coded,n_matched,human_blank,model_blank
 "arm 5 (arm 4 + name cleaning, smaller windows)",full text,evidence_basis_lifestyle,0.833,12.0,19,3,6
 "arm 5 (arm 4 + name cleaning, smaller windows)",full text,fungal_lifestyle,0.632,19.0,19,0,0
 "arm 5 (arm 4 + name cleaning, smaller windows)",full text,tissue,0.789,19.0,19,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,effect_on_host,0.667,18.0,18,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,evidence_basis,0.25,8.0,18,7,8
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,evidence_basis_effect,0.333,6.0,18,11,10
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,evidence_basis_lifestyle,0.125,8.0,18,7,8
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,fungal_lifestyle,0.444,18.0,18,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",abstract,tissue,0.722,18.0,18,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,effect_on_host,0.684,19.0,19,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,evidence_basis,0.688,16.0,19,3,2
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,evidence_basis_effect,1.0,2.0,19,15,15
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,evidence_basis_lifestyle,0.812,16.0,19,3,2
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,fungal_lifestyle,0.842,19.0,19,0,0
+"arm 6 (arm 5 + paper-level fields, schema poc3)",full text,tissue,0.789,19.0,19,0,0

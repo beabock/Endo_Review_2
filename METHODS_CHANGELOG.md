@@ -10,6 +10,12 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 
 ---
 
+## 2026-12-23: v6 pipeline 0.5 and schema poc4 (primary aim, sterilisation)
+- Primary aim options are defined in the prompt, after Bea's re-check agreed with the reference on 5 of 5
+  papers. Sterilisation is asked as three questions and combined in code. Results of arm 6 and reasons:
+  `results/v6_poc/v6_poc_results.md`, section 12.
+- To do: arm 7 on the 25 DEV papers, then the 15 untouched DEV rows, then freeze.
+
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that
   header (DEV and two of the three completed kappa workbooks). Fixed. Any agreement figure for that column
@@ -21,7 +27,6 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
   surface-sterilising; sterilisation is recorded in its own question. In the paper, describe this category as
   "cultured from plant tissue", not "from surface-sterilised tissue". The reviewer guide and column title
   still say "surface-sterilised", so reviewers may have answered more strictly; check this when scoring.
-- To do: arm 6 on the 25 DEV papers.
 
 ## 2026-12-22: v6 pipeline 0.3 (after arm 4)
 - Fixed: the gene-id filter dropped italic fungus names from PDFs. New: `v6_names.py` cleans fungus and host

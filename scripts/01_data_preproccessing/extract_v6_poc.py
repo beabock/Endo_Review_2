@@ -61,7 +61,7 @@ try:
 except Exception:                   # pragma: no cover
     requests = None
 
-PIPELINE_VERSION = "v6-poc-0.4"   # 0.3 (2026-12-22): names cleaned (v6_names.py), smaller windows, gene-id filter fixed
+PIPELINE_VERSION = "v6-poc-0.5"   # 0.3 (2026-12-22): names cleaned (v6_names.py), smaller windows, gene-id filter fixed
 #                                   0.2 (2026-12-09): packing, no pair cap, reference strip, poc2/dev2
 TIMEOUT_EXC = requests.exceptions.Timeout if requests else TimeoutError
 
@@ -94,7 +94,7 @@ def plain(props: dict, req: list, name: str, vals) -> None:
     req.append(name)
 
 
-SCHEMA_VERSIONS = ("poc", "dev1", "poc2", "dev2", "poc3", "dev3")
+SCHEMA_VERSIONS = ("poc", "dev1", "poc2", "dev2", "poc3", "dev3", "poc4", "dev4")
 # poc  = the schema the 2026-12 PoC jobs run (unchanged, default).
 # dev1 = + location_text (stage 1) + host-level records (stage 2) + deterministic country resolution
 #        (v6_geo.py); Bea approved 2026-12-01, spec docs/geography_and_host_records_spec.md. Adds fields
@@ -113,17 +113,22 @@ STERIL_FIX = [v for v in S.STERILISATION_CHECKED if v != "not_culture_based"]
 
 
 def is_fix(version: str) -> bool:
-    return version in ("poc2", "dev2", "poc3", "dev3")
+    return version in ("poc2", "dev2", "poc3", "dev3", "poc4", "dev4")
 
 
 def is_v3(version: str) -> bool:
     """poc3 / dev3 (2026-12-22): paper-level fields after arm 5 (see STAGE1_PROMPT_V3)."""
-    return version in ("poc3", "dev3")
+    return version in ("poc3", "dev3", "poc4", "dev4")
+
+
+def is_v4(version: str) -> bool:
+    """poc4 / dev4 (2026-12-23): primary_aim defined; sterilisation asked as three questions (after arm 6)."""
+    return version in ("poc4", "dev4")
 
 
 def is_dev(version: str) -> bool:
     """dev1 additions (location_text, host records, country resolution)."""
-    return version in ("dev1", "dev2", "dev3")
+    return version in ("dev1", "dev2", "dev3", "dev4")
 N_UNIT = ["isolates", "taxa", "OTUs", "morphotypes", "not_given"]
 
 
@@ -141,7 +146,12 @@ def stage1_schema(version: str = "poc") -> dict:
     judged(p, r, "uncultured_taxa", S.YES_NO_UNCLEAR)
     judged(p, r, "strain_variation", S.STRAIN_VARIATION)
     lab(p, r, "location_status", S.SAMPLING_LOCATION_STATUS)
-    judged(p, r, "sterilisation_checked", STERIL_FIX if fix else S.STERILISATION_CHECKED)
+    if is_v4(version):                      # sterilisation_checked is derived from these (derive_sterilisation)
+        judged(p, r, "tissue_processed", ["yes", "no", "unclear"])
+        judged(p, r, "surface_sterilised", ["yes", "no", "not_stated"])
+        judged(p, r, "sterilisation_test", ["yes", "no"])
+    else:
+        judged(p, r, "sterilisation_checked", STERIL_FIX if fix else S.STERILISATION_CHECKED)
     judged(p, r, "ubiquity_claim", ["yes", "no"])
     judged(p, r, "inoculation", INOCULATION)
     for m in ("culture_sterilised", "microscopy_in_tissue", "direct_sequencing", "isolate_id_sequencing"):
@@ -411,8 +421,57 @@ assert "SEPARATE TEST" in STAGE1_PROMPT_V3 and STAGE1_PROMPT_V3.count("- sterili
 assert _bullet("- primary_aim:", "- fungus_source:", STAGE1_PROMPT_V3) == _bullet("- primary_aim:", "- fungus_source:", STAGE1_PROMPT)
 
 
+# ---- poc4 / dev4 (2026-12-23), after arm 6 (v6_poc_results.md section 12). primary_aim had no definitions and
+# the models answered fungal_taxonomy for almost every paper; Bea's blind re-check agreed with the reference on
+# 5 of 5. Sterilisation: three plain questions, combined in code.
+_V4 = [
+    ("- primary_aim:", "- fungus_source:", """- primary_aim: the question the paper sets out to answer (title and stated objective), NOT the methods it uses.
+  Almost every paper names or identifies fungi; that alone never makes it fungal_taxonomy.
+  plant_pathology = a plant disease or the fungus causing it: its occurrence, cause, spread, losses, resistance,
+    pathogenicity of the isolates, or control with fungicides or farming practice.
+  endophyte_function_biocontrol = whether fungi living in or put onto plants protect them from disease or pests.
+  endophyte_function_growth = whether fungi change plant growth, nutrition or tolerance of drought, salt, heat.
+  natural_products = compounds, extracts or antimicrobial / medicinal activity of the fungi.
+  endophyte_ecology = which fungi live in, on or around plants or in a place; how their communities, diversity or
+    infection frequency vary; how infection affects plant communities or ecosystems. Use it for surveys of ANY
+    plant-associated fungi (root, leaf, mycorrhizal, rhizosphere), also when they are not called endophytes.
+  fungal_taxonomy = ONLY when the main result is a new species or genus, a revision, or a phylogeny of a group.
+  genomics_methods = a genome / transcriptome paper or a new laboratory method. other = none of these.
+"""),
+    ("- sterilisation_checked", "- methods (yes", """- tissue_processed: yes = in THIS study plant tissue (leaf, root, stem, seed, ...) was plated, extracted for DNA
+  or examined under the microscope to get or detect fungi. no = it was not: fungi only from a collection or an
+  earlier study, a field trial that only scores disease or yield, only soil analysed. unclear = cannot tell.
+- surface_sterilised: yes = that tissue was treated with a disinfectant (ethanol / alcohol, bleach, hypochlorite,
+  mercuric chloride, peroxide, ...) or the text says "surface-sterilised". no = the text describes how the tissue
+  was handled and names no disinfectant (washing in water, even sterile water, is not sterilising).
+  not_stated = the handling is not described, or no tissue was processed.
+- sterilisation_test: yes ONLY if the text describes a separate test that the sterilising worked: final rinse
+  water plated or sequenced, or tissue pressed onto a plate (imprint). Rinsing in sterile water and watching
+  plates for growth are NOT tests. Otherwise no.
+"""),
+]
+STAGE1_PROMPT_V4 = STAGE1_PROMPT_V3
+for _a, _b, _new in _V4:
+    STAGE1_PROMPT_V4 = STAGE1_PROMPT_V4.replace(_bullet(_a, _b, STAGE1_PROMPT_V4), _new)
+assert "sterilisation_checked" not in STAGE1_PROMPT_V4 and STAGE1_PROMPT_V4.count("- primary_aim:") == 1
+
+
+def derive_sterilisation(card: dict) -> tuple[str, str]:
+    """poc4: (sterilisation_checked, its quote) from the three answers, following reviewer-guide Q10."""
+    t, su, te = (card.get(k) for k in ("tissue_processed", "surface_sterilised", "sterilisation_test"))
+    if t == "no":
+        return "not_applicable_external", ""
+    if te == "yes":
+        return "yes_control", card.get("sterilisation_test_quote") or ""
+    if su == "yes":
+        return "no_check", card.get("surface_sterilised_quote") or ""
+    if su == "no" and t == "yes":
+        return "not_sterilised", card.get("surface_sterilised_quote") or ""
+    return "cannot_tell", ""
+
+
 def stage_prompt(stage: str, version: str = "poc") -> str:
-    s1 = STAGE1_PROMPT_V3 if is_v3(version) else STAGE1_PROMPT_FIX if is_fix(version) else STAGE1_PROMPT
+    s1 = STAGE1_PROMPT_V4 if is_v4(version) else STAGE1_PROMPT_V3 if is_v3(version) else STAGE1_PROMPT_FIX if is_fix(version) else STAGE1_PROMPT
     base = {"stage1": s1, "stage2": STAGE2_PROMPT, "stage3": STAGE3_PROMPT}[stage]
     if is_dev(version):
         base += {"stage1": STAGE1_DEV1_ADD, "stage2": STAGE2_DEV1_ADD}.get(stage, "")
@@ -824,6 +883,11 @@ def _mock_stage1(_p):
     for k in list(stage1_schema()["properties"]):
         if k.endswith("_quote"):
             d[k] = ""
+    if "- tissue_processed:" in _p:              # poc4
+        for k in ("sterilisation_checked", "sterilisation_checked_quote"):
+            d.pop(k, None)
+        d |= {"tissue_processed": "yes", "tissue_processed_quote": "", "surface_sterilised": "yes",
+              "surface_sterilised_quote": "", "sterilisation_test": "no", "sterilisation_test_quote": ""}
     if "- organisms_studied" in _p:              # poc2/dev2 have no quote on these label-only fields
         for k in ("text_status_quote", "sampling_approach_quote", "location_status_quote"):
             d.pop(k, None)
@@ -1059,6 +1123,8 @@ def card_checks(card: dict, text: str | None = None) -> list[str]:
         flags.append("gate_override_not_fungus")
     elif ts == "not_fungus_in_plant_study" and org in ("fungi", "fungi_and_other_microbes") and link == "yes":
         flags.append("gate_conflict")
+    if "tissue_processed" in card:
+        card["sterilisation_checked"], card["sterilisation_checked_quote"] = derive_sterilisation(card)
     if card.get("sterilisation_checked") == "not_applicable_external" and \
             card.get("fungus_source") in ("from_study_plants", "both"):
         flags.append("steril_na_but_isolated_here")

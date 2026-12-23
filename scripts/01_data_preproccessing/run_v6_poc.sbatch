@@ -44,7 +44,7 @@
 #   CALL_TIMEOUT  seconds per model call                    (default 900)
 #   RUN_BASELINE_V5=1   with STEP=poc|both also run the v5 baseline in the same job (old behaviour)
 #   OUT_ROOT      default results/v6_poc
-#   SCHEMA        extract_v6_poc.py --schema-version: poc | dev1 | poc2 | dev2 | poc3 | dev3   (default poc)
+#   SCHEMA        extract_v6_poc.py --schema-version: poc | dev1 | poc2 | dev2 | poc3 | dev3 | poc4 | dev4   (default poc)
 #                 poc2/dev2 = + the 2026-12-09 fixes (fungus gate, sterilisation definition, label-only fields)
 #   PARSE_CACHE   dir of PDFs parsed on a CPU node by run_v6_parse.sbatch; the GPU job then parses nothing
 #   V6_EXTRA_ARGS extra flags for extract_v6_poc.py (e.g. "--max-pairs 12 --chunk-chars 0" = PoC behaviour)

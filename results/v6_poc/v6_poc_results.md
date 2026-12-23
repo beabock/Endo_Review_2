@@ -359,3 +359,35 @@ characters in total.
 describe looking at cultures or morphology, which the reviewer guide does not count. The prompt follows the guide.
 
 The effect on the scores is not known until arm 6 runs. The fixes were written from these same papers.
+
+## 12. Arm 6 results, and arm 7 (added 2026-12-23)
+
+Arm 6 (job 34854482, schema `poc3`): 25 of 25 abstracts, 10 of 10 full texts, no failed calls. Agreement with the
+DEV reference (14 abstracts, 8 full texts):
+
+| Field | arm 5 abstract / full text | arm 6 abstract / full text |
+|---|---|---|
+| Biome | 50 % / 50 % | 86 % / 75 % |
+| Strain variation | 64 % / 50 % | 100 % / 63 % |
+| Sterilisation checked | 79 % / 38 % | 86 % / 25 % |
+| Fungus source | 64 % / 63 % | 64 % / 63 % |
+| Primary aim | 7 % / 13 % | 7 % / 0 % |
+| Study type (all 25 papers) | 15 of 15 / 9 of 10 | 15 of 15 / 10 of 10 |
+| Pair F1 | 0.71 / 0.75 | 0.67 / 0.75 |
+
+- Cultured from tissue: abstracts 56 % of 9 to 100 % of 10; full text 4 of 5 to 5 of 8. More papers now get an answer, so
+  these are not the same papers in both arms.
+- The abstract pair F1 changed by one pair, D019a: the reference says "tall fescue", arm 6 gave the scientific name
+  (*Schedonorus*). This is a naming difference, not a wrong host.
+- D018b is now read as a fungus-in-plant study.
+- Cost: 4.6 s per abstract and 66.2 s per full text, about 135 A100-hours for the corpus.
+
+Changes for arm 7 (schema `poc4`, pipeline 0.5):
+- **Primary aim** had no definitions in the prompt, and the models chose taxonomy for nearly everything. Bea's
+  re-check matched the reference on 5 of 5 papers (`dev_scoring/primary_aim_recheck.md`). Each option is now defined.
+- **Sterilisation** is asked as three plain questions (was tissue processed, was a disinfectant used, was it
+  tested) and combined in code. In arm 6 the model said "no plant tissue processed" for surveys that did.
+- Fungus source is still weak: plots that are simply infected are read as inoculated or isolated here. Not changed.
+
+These 25 papers have now guided several rounds of changes, so their scores are optimistic. Arm 7 should be the
+last tuning run on them; the 15 untouched DEV rows come next.

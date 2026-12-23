@@ -4,8 +4,6 @@ Descriptive only: 15 abstract rows + 10 full-text rows cannot rank models. **Ref
 
 Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted). Papers with Q9 > 5 count toward recall only: D007b, D009a, D012b, D021b, D024a, D025b.
 
-> arm 6 (arm 5 + paper-level fields, schema poc3): no output found (results/v6_poc/arm6_v6poc3_qwen32b_vllm_*)
-
 ## 1. Priority checks
 
 | arm | check | stage | n | agree | bea_named | model_named | model_named_bea_not | bea_named_model_not | both_named_diff_country |
@@ -44,6 +42,12 @@ Reference: 25 rows, 55 named pairs (3 blocks without a fungus name not counted).
 | arm 5 (arm 4 + name cleaning, smaller windows) | text_status | full text | 10 | 9 |  |  |  |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | country_named | abstract | 14 | 12 | 6.0 | 8.0 | 2.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | country_named | full text | 8 | 8 | 7.0 | 7.0 | 0.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | text_status | abstract | 15 | 15 |  |  |  |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | text_status | full text | 10 | 10 |  |  |  |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | ubiquity_claim | abstract | 14 | 14 |  |  |  |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | ubiquity_claim | full text | 8 | 7 |  |  |  |  |  |
 
 Values seen (text_status, ubiquity_claim):
 
@@ -71,6 +75,10 @@ Values seen (text_status, ubiquity_claim):
 | arm 5 (arm 4 + name cleaning, smaller windows) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 7, 'not_fungus_in_plant_study': 3} |
 | arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
 | arm 5 (arm 4 + name cleaning, smaller windows) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | text_status | abstract | {'complete': 14, 'not_fungus_in_plant_study': 1} | {'complete': 14, 'not_fungus_in_plant_study': 1} |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | text_status | full text | {'complete': 8, 'not_fungus_in_plant_study': 2} | {'complete': 8, 'not_fungus_in_plant_study': 2} |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | ubiquity_claim | abstract | {'no': 14} | {'no': 14} |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | ubiquity_claim | full text | {'no': 7, 'yes': 1} | {'no': 8} |
 
 ### Lifestyle 'unclear'
 
@@ -88,6 +96,8 @@ Values seen (text_status, ubiquity_claim):
 | arm 4 (as arm 3, schema poc2) | full text | 47 | 10 | 27 | 3 | 3 | 0 | 0 | 0 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | 43 | 6 | 28 | 7 | 19 | 5 | 0 | 2 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | 182 | 66 | 27 | 3 | 19 | 3 | 4 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | 43 | 10 | 28 | 7 | 18 | 5 | 3 | 2 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | 199 | 88 | 27 | 3 | 19 | 3 | 0 | 0 |
 
 Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares have different bases. The matched-pair columns compare like with like.
 
@@ -142,6 +152,9 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 5 (arm 4 + name cleaning, smaller windows) | D020a | abstract | country_named | not stated | United States |
 | arm 5 (arm 4 + name cleaning, smaller windows) | D024a | abstract | country_named | not stated | Indonesia |
 | arm 5 (arm 4 + name cleaning, smaller windows) | D025b | full text | ubiquity_claim | yes | no |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | D020a | abstract | country_named | not stated | United States |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | D024a | abstract | country_named | not stated | Indonesia |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | D025b | full text | ubiquity_claim | yes | no |
 
 ## 2. Pairs (precision / recall / F1, genus-level pair key)
 
@@ -159,6 +172,8 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 4 (as arm 3, schema poc2) | full text | 3 | 3 | 22 | 0.5 | 0.12 | 0.194 | 3 | 8 | 0.0 | 1.0 | 0.0 | 0.35 | 0.0 | 0.483 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | abstract | 16 | 5 | 8 | 0.762 | 0.667 | 0.711 | 8 | 10 | 0.545 | 0.938 | 0.381 | 0.933 | 0.474 | 0.898 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | 18 | 5 | 7 | 0.783 | 0.72 | 0.75 | 13 | 8 | 0.474 | 0.97 | 0.48 | 0.885 | 0.486 | 0.906 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | 15 | 6 | 9 | 0.714 | 0.625 | 0.667 | 8 | 10 | 0.462 | 0.889 | 0.333 | 0.889 | 0.391 | 0.862 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | 18 | 5 | 7 | 0.783 | 0.72 | 0.75 | 13 | 8 | 0.474 | 0.97 | 0.48 | 0.885 | 0.486 | 0.906 |
 
 ## 3. Fields on matched pairs (accuracy where both sides coded)
 
@@ -236,6 +251,18 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | evidence_basis_lifestyle | 0.833 | 12.0 | 19 | 3 | 6 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | fungal_lifestyle | 0.632 | 19.0 | 19 | 0 | 0 |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | tissue | 0.789 | 19.0 | 19 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | effect_on_host | 0.667 | 18.0 | 18 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | evidence_basis | 0.25 | 8.0 | 18 | 7 | 8 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | evidence_basis_effect | 0.333 | 6.0 | 18 | 11 | 10 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | evidence_basis_lifestyle | 0.125 | 8.0 | 18 | 7 | 8 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | fungal_lifestyle | 0.444 | 18.0 | 18 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | tissue | 0.722 | 18.0 | 18 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | effect_on_host | 0.684 | 19.0 | 19 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | evidence_basis | 0.688 | 16.0 | 19 | 3 | 2 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | evidence_basis_effect | 1.0 | 2.0 | 19 | 15 | 15 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | evidence_basis_lifestyle | 0.812 | 16.0 | 19 | 3 | 2 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | fungal_lifestyle | 0.842 | 19.0 | 19 | 0 | 0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | tissue | 0.789 | 19.0 | 19 | 0 | 0 |
 
 ## 4. Paper-level fields (accuracy where both answered)
 
@@ -409,3 +436,31 @@ Bea's blocks stop at 5 per paper; the arms list up to 12, so the overall shares 
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: direct_sequencing | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: isolate_id_sequencing | 8 | 5 | 0.8 | 0.376 | 0.964 |  |  |
 | arm 5 (arm 4 + name cleaning, smaller windows) | full text | method: resynthesis_inoculation | 8 | 5 | 1.0 | 0.566 | 1.0 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | q1 | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | primary_aim | 14 | 14 | 0.071 | 0.013 | 0.315 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | fungus_source | 14 | 14 | 0.643 | 0.388 | 0.837 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | language | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | uncultured_taxa | 14 | 14 | 0.929 | 0.685 | 0.987 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | strain_variation | 14 | 14 | 1.0 | 0.785 | 1.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | sterilisation_checked | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | biome | 14 | 14 | 0.857 | 0.601 | 0.96 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | n_pairs | 14 | 14 | 0.429 | 0.214 | 0.674 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | method: culture_sterilised | 14 | 10 | 1.0 | 0.722 | 1.0 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | method: microscopy_in_tissue | 14 | 10 | 0.7 | 0.397 | 0.892 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | method: direct_sequencing | 14 | 10 | 1.0 | 0.722 | 1.0 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | method: isolate_id_sequencing | 14 | 10 | 0.9 | 0.596 | 0.982 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | abstract | method: resynthesis_inoculation | 14 | 10 | 0.9 | 0.596 | 0.982 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | q1 | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | primary_aim | 8 | 8 | 0.0 | 0.0 | 0.324 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | fungus_source | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | language | 8 | 8 | 1.0 | 0.676 | 1.0 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | uncultured_taxa | 8 | 8 | 0.875 | 0.529 | 0.978 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | strain_variation | 8 | 8 | 0.625 | 0.306 | 0.863 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | sterilisation_checked | 8 | 8 | 0.25 | 0.071 | 0.591 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | biome | 8 | 8 | 0.75 | 0.409 | 0.929 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | n_pairs | 8 | 8 | 0.125 | 0.022 | 0.471 | 0.0 | 0.0 |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | method: culture_sterilised | 8 | 8 | 0.625 | 0.306 | 0.863 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | method: microscopy_in_tissue | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | method: direct_sequencing | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | method: isolate_id_sequencing | 8 | 8 | 0.875 | 0.529 | 0.978 |  |  |
+| arm 6 (arm 5 + paper-level fields, schema poc3) | full text | method: resynthesis_inoculation | 8 | 8 | 1.0 | 0.676 | 1.0 |  |  |
