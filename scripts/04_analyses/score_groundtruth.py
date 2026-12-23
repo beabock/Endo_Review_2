@@ -530,17 +530,23 @@ def match_either_spelling(ex: pd.DataFrame, gi: pd.DataFrame) -> pd.DataFrame:
     """v6 (pipeline 0.3+) writes the scientific name where the paper gives one and keeps the original in
     fungus_raw / host_plant_raw. A rater may have written either ("corn" or "Zea mays"), so a pair takes
     the spelling the reference for that paper and text type uses.
+    A plural host counts as the singular ("shallots" = "shallot"), also for runs without the raw columns.
     Each pair still counts once. Filled-in and split hosts are matched on the clean name only."""
-    if "fungus_raw" not in ex or "host_plant_raw" not in ex:
-        return ex
+    has_raw = "fungus_raw" in ex and "host_plant_raw" in ex
     ref = {(str(p).lower(), st): set(g["g_key"]) for (p, st), g in gi.groupby(["paper_id", "reading_stage"])}
     def key(r):
         k, known = r["g_key"], ref.get((str(r["paper_id"]).lower(), r["stage"]), set())
         if k == ("", ""):
             return k
-        f_raw = pair_name_key(r["fungus_raw"])
-        h_raw = k[1] if r.get("host_name_rule") in ("single_study_host", "split_list") else pair_name_key(r["host_plant_raw"])
-        return next((c for c in ((f_raw, h_raw), k, (k[0], h_raw), (f_raw, k[1])) if c in known), k)
+        f_raw = pair_name_key(r["fungus_raw"]) if has_raw else k[0]
+        h_raw = k[1] if not has_raw or r.get("host_name_rule") in ("single_study_host", "split_list") else pair_name_key(r["host_plant_raw"])
+        cands = [(f_raw, h_raw), k, (k[0], h_raw), (f_raw, k[1])]
+        hit = next((c for c in cands if c in known), None)
+        if hit is None:
+            def singular(h):
+                return h[:-1] if len(h) > 4 and h.endswith("s") else h
+            hit = next((q for c in cands for q in sorted(known) if q[0] == c[0] and singular(q[1]) == singular(c[1])), k)
+        return hit
     ex = ex.copy()
     ex["g_key"] = [key(r) for _, r in ex.iterrows()]
     return ex

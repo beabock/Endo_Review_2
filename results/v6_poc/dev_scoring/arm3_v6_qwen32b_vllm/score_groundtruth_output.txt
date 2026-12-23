@@ -1,23 +1,23 @@
 
 == interaction precision / recall / F1 ==
  reading_stage  tp  fp  fn  precision  recall    f1  species_level_tp  n_papers  precision_lo  precision_hi  recall_lo  recall_hi  f1_lo  f1_hi
-     abstract  15   7   9      0.682   0.625 0.652                15        10           0.4         0.882      0.333      0.889  0.364  0.857
-    full text   4  24  21      0.143   0.160 0.151                 4         8           0.0         0.546      0.000      0.391  0.000  0.400
+     abstract  15   7   9      0.682   0.625 0.652                15        10         0.400         0.882      0.333      0.889  0.364  0.857
+    full text   6  22  19      0.214   0.240 0.226                 4         8         0.034         0.550      0.033      0.500  0.041  0.424
 
 == field accuracy (matched interactions; accuracy = both-coded only) ==
  reading_stage                    field  accuracy  n_both_coded  n_matched  human_blank  model_blank
-     abstract           effect_on_host     0.667          18.0         18            0            0
-     abstract           evidence_basis     0.250           8.0         18            7            9
-     abstract    evidence_basis_effect     0.333           6.0         18           11           10
-     abstract evidence_basis_lifestyle     0.125           8.0         18            7            9
-     abstract         fungal_lifestyle     0.500          18.0         18            0            0
-     abstract                   tissue     0.722          18.0         18            0            0
-    full text           effect_on_host     0.500           4.0          4            0            0
-    full text           evidence_basis     1.000           3.0          4            1            1
-    full text    evidence_basis_effect       NaN           NaN          4            4            2
-    full text evidence_basis_lifestyle     1.000           3.0          4            1            1
-    full text         fungal_lifestyle     0.500           4.0          4            0            0
-    full text                   tissue     0.500           4.0          4            0            0
+     abstract           effect_on_host     0.667            18         18            0            0
+     abstract           evidence_basis     0.250             8         18            7            9
+     abstract    evidence_basis_effect     0.333             6         18           11           10
+     abstract evidence_basis_lifestyle     0.125             8         18            7            9
+     abstract         fungal_lifestyle     0.500            18         18            0            0
+     abstract                   tissue     0.722            18         18            0            0
+    full text           effect_on_host     0.500             6          6            0            0
+    full text           evidence_basis     0.600             5          6            1            1
+    full text    evidence_basis_effect     0.000             2          6            4            2
+    full text evidence_basis_lifestyle     1.000             4          6            1            2
+    full text         fungal_lifestyle     0.500             6          6            0            0
+    full text                   tissue     0.500             6          6            0            0
 
 == geography vs model (paper level, Q7a country is the headline) ==
  reading_stage               field  n  human_stated  model_stated  both_stated  accuracy_where_both  any_overlap_where_both
@@ -60,4 +60,4 @@
     full text method: resynthesis_inoculation         8              4     1.000        0.510        1.000          NaN          NaN
 
 == false positive / negative ==
- {'papers_marked_negative': 3, 'model_interactions_in_negative_papers': 9, 'model_only_pairs': 66, 'human_only_pairs': 30}
+ {'papers_marked_negative': 3, 'model_interactions_in_negative_papers': 9, 'model_only_pairs': 64, 'human_only_pairs': 28}

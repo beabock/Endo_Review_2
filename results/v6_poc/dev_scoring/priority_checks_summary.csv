@@ -39,3 +39,9 @@ arm,check,stage,n,agree,bea_named,model_named,model_named_bea_not,bea_named_mode
 "arm 6 (arm 5 + paper-level fields, schema poc3)",text_status,full text,10,10,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 8, 'not_fungus_in_plant_study': 2}"
 "arm 6 (arm 5 + paper-level fields, schema poc3)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
 "arm 6 (arm 5 + paper-level fields, schema poc3)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",country_named,abstract,14,13,6.0,7.0,1.0,0.0,0.0,,
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",country_named,full text,8,8,7.0,7.0,0.0,0.0,0.0,,
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",text_status,abstract,15,15,,,,,,"{'complete': 14, 'not_fungus_in_plant_study': 1}","{'complete': 14, 'not_fungus_in_plant_study': 1}"
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",text_status,full text,10,10,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 2}","{'complete': 8, 'not_fungus_in_plant_study': 2}"
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",ubiquity_claim,abstract,14,14,,,,,,{'no': 14},{'no': 14}
+"arm 7 (arm 6 + primary aim, sterilisation questions, schema poc4)",ubiquity_claim,full text,8,7,,,,,,"{'no': 7, 'yes': 1}",{'no': 8}

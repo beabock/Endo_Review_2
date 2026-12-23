@@ -1,0 +1,13 @@
+reading_stage,field,accuracy,n_both_coded,n_matched,human_blank,model_blank
+abstract,effect_on_host,0.632,19,19,0,0
+abstract,evidence_basis,0.333,9,19,7,8
+abstract,evidence_basis_effect,0.333,6,19,12,10
+abstract,evidence_basis_lifestyle,0.111,9,19,7,8
+abstract,fungal_lifestyle,0.474,19,19,0,0
+abstract,tissue,0.684,19,19,0,0
+full text,effect_on_host,0.737,19,19,0,0
+full text,evidence_basis,0.667,15,19,3,3
+full text,evidence_basis_effect,0.5,2,19,15,16
+full text,evidence_basis_lifestyle,0.6,15,19,3,3
+full text,fungal_lifestyle,0.737,19,19,0,0
+full text,tissue,0.789,19,19,0,0

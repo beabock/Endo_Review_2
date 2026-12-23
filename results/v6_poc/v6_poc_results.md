@@ -391,3 +391,27 @@ Changes for arm 7 (schema `poc4`, pipeline 0.5):
 
 These 25 papers have now guided several rounds of changes, so their scores are optimistic. Arm 7 should be the
 last tuning run on them; the 15 untouched DEV rows come next.
+
+## 13. Arm 7 results (added 2026-12-23)
+
+Job 34854781, schema `poc4`. 25 of 25 abstracts, 10 of 10 full texts, no failed calls (one retried).
+
+| Agreement with the DEV reference | arm 6 abstract / full text | arm 7 abstract / full text |
+|---|---|---|
+| Primary aim | 7 % / 0 % | **79 % / 75 %** |
+| Sterilisation checked | 86 % / 25 % | 86 % / **75 %** |
+| Fungus source | 64 % / 63 % | 79 % / 63 % |
+| Strain variation | 100 % / 63 % | 100 % / 75 % |
+| Biome | 86 % / 75 % | 86 % / 63 % |
+| Study type | 15 of 15 / 10 of 10 | 15 of 15 / 10 of 10 |
+| Pair F1 | 0.67 / 0.75 | 0.71 / 0.75 |
+
+- 14 abstracts and 8 full texts are scored for most fields, so one paper is 7 or 13 points. The biome drop is one paper (D025b).
+- **Scorer change:** a plural host now counts as the singular ("shallots" = "shallot"). It was found on arm 7
+  (full-text F1 0.67 before, 0.75 after) and applied to all arms. It also raises arm 1 full text from 0.21 to
+  0.26 and arm 3 from 0.15 to 0.23. Tables in earlier sections keep the numbers as first reported.
+- Remaining primary aim misses: D007b, D009a, D019a, D023a, D025b. Most have two plausible aims.
+- Still missed pairs: hosts not named next to the fungus when a paper has several hosts (D007b, D012b).
+- Cost: 4.6 s per abstract and 68.6 s per full text, about 140 A100-hours for the corpus.
+- These 25 papers guided every change, so the scores are optimistic. The 15 untouched DEV rows (9 abstracts,
+  6 full texts; all reviewed) are the next check.

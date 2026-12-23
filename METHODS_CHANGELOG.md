@@ -14,7 +14,9 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 - Primary aim options are defined in the prompt, after Bea's re-check agreed with the reference on 5 of 5
   papers. Sterilisation is asked as three questions and combined in code. Results of arm 6 and reasons:
   `results/v6_poc/v6_poc_results.md`, section 12.
-- To do: arm 7 on the 25 DEV papers, then the 15 untouched DEV rows, then freeze.
+- Arm 7 result: primary aim agreement 79 % on abstracts and 75 % on full texts (section 13).
+- Scorer: plural and singular common host names count as the same host.
+- To do: the 15 untouched DEV rows, then freeze.
 
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that
