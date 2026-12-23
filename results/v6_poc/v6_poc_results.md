@@ -441,3 +441,33 @@ switching was written before the runs (`NPH_v6_poc_runplan.md`, last section).
 - Confidence intervals are wide (25 papers). They overlap between models.
 - Paper-level mean: all paper fields and methods in `paper_field_agreement.csv` except study type and language,
   weighted by the number of papers where both sides answered.
+
+## 15. Hold-out check on the 15 untouched DEV rows (added 2026-12-23)
+
+Job 34865877, Qwen2.5-32B, same model, prompts and settings as arm 7. One run. Pass conditions were written before
+it (`NPH_v6_poc_runplan.md`, last section).
+
+| Condition | Result | Met |
+|---|---|---|
+| At most 1 % of calls fail | 0 of 197 | yes |
+| Study type right on at least 14 of 15 | 14 of 15 | yes, exactly at the limit |
+| Pair F1, abstracts, at least 0.47 | 0.82 (0.48 to 1.00), 8 papers | yes |
+| Pair F1, full text, at least 0.49 | 0.89 (0.67 to 1.00), 3 papers | yes |
+
+Paper-level fields, mean agreement: 85 % on abstracts (8 papers), 81 % on full text (4 papers).
+
+What the pair score hides:
+- **It skips papers for which the reference lists no pairs**, so wrong pairs there are not counted. D038b is
+  such a paper (its isolates are only codes) and the model listed 10 genus-host pairs, among them fungi cited from
+  other studies and the target pathogens isolated from python skin. Counting it, full-text F1 is **0.57**, still above
+  the limit. On the first 25 papers the same count gives 0.65 instead of 0.71 for abstracts (four papers); full
+  text does not change.
+- D032b is scored for recall only, because the reference holds 5 of its 21 pairs.
+- All 3 missed abstract pairs, and 3 of the 4 extra ones, are D037a: the reference has the host as "E.", the
+  model as "Eupatorium". This is a name-matching problem, not a model error. The scorer was left as it is.
+
+The study type miss is D031a (fungi on stored soybean seed): marked "not a fungus in plant study".
+The weakest field is full-text biome (1 of 4).
+
+Nothing was changed because of these results. For the TEST run, report pair F1 both ways: papers with
+reference pairs only, and all complete papers.

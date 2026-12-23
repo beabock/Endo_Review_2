@@ -1,0 +1,63 @@
+
+== interaction precision / recall / F1 ==
+ reading_stage  tp  fp  fn  precision  recall    f1  species_level_tp  n_papers  precision_lo  precision_hi  recall_lo  recall_hi  f1_lo  f1_hi
+     abstract  16   4   3      0.800   0.842 0.821                 9         8         0.461           1.0      0.500        1.0  0.480    1.0
+    full text   8   1   1      0.889   0.889 0.889                 0         3         0.667           1.0      0.667        1.0  0.667    1.0
+
+== field accuracy (matched interactions; accuracy = both-coded only) ==
+ reading_stage                    field  accuracy  n_both_coded  n_matched  human_blank  model_blank
+     abstract           effect_on_host     0.938            16         16            0            0
+     abstract           evidence_basis     0.812            16         16            0            0
+     abstract    evidence_basis_effect     1.000             6         16            9           10
+     abstract evidence_basis_lifestyle     0.727            11         16            5            5
+     abstract         fungal_lifestyle     1.000            16         16            0            0
+     abstract                   tissue     1.000            16         16            0            0
+    full text           effect_on_host     0.625             8          8            0            0
+    full text           evidence_basis     0.714             7          8            0            1
+    full text    evidence_basis_effect     1.000             1          8            6            6
+    full text evidence_basis_lifestyle     0.714             7          8            0            1
+    full text         fungal_lifestyle     0.875             8          8            0            0
+    full text                   tissue     1.000             6          8            0            2
+
+== geography vs model (paper level, Q7a country is the headline) ==
+ reading_stage               field  n  human_stated  model_stated  both_stated  accuracy_where_both  any_overlap_where_both
+     abstract country (exact set)  8           2.0           8.0            2                 1.00                     1.0
+     abstract   coordinates given  8           NaN           NaN            8                 1.00                     NaN
+     abstract  Q8 location status  8           NaN           NaN            8                 0.75                     NaN
+    full text country (exact set)  4           2.0           4.0            2                 0.50                     0.5
+    full text   coordinates given  4           NaN           NaN            4                 1.00                     NaN
+    full text  Q8 location status  4           NaN           NaN            4                 0.25                     NaN
+
+== paper-level fields vs model (accuracy where both answered) ==
+ reading_stage                           field  n_papers  both_answered  accuracy  accuracy_lo  accuracy_hi  human_blank  model_blank
+     abstract                              q1         8              8     0.875        0.529        0.978          0.0          0.0
+     abstract                     primary_aim         8              8     0.750        0.409        0.929          0.0          0.0
+     abstract                   fungus_source         8              8     0.625        0.306        0.863          0.0          0.0
+     abstract                        language         8              8     1.000        0.676        1.000          0.0          0.0
+     abstract                 uncultured_taxa         8              8     1.000        0.676        1.000          0.0          0.0
+     abstract                strain_variation         8              8     1.000        0.676        1.000          0.0          0.0
+     abstract           sterilisation_checked         8              8     0.750        0.409        0.929          0.0          0.0
+     abstract                           biome         8              8     0.625        0.306        0.863          0.0          0.0
+     abstract                         n_pairs         8              8     0.875        0.529        0.978          0.0          0.0
+     abstract      method: culture_sterilised         8              7     1.000        0.646        1.000          NaN          NaN
+     abstract    method: microscopy_in_tissue         8              7     1.000        0.646        1.000          NaN          NaN
+     abstract       method: direct_sequencing         8              7     0.714        0.359        0.918          NaN          NaN
+     abstract   method: isolate_id_sequencing         8              7     0.857        0.487        0.974          NaN          NaN
+     abstract method: resynthesis_inoculation         8              7     1.000        0.646        1.000          NaN          NaN
+    full text                              q1         4              4     1.000        0.510        1.000          0.0          0.0
+    full text                     primary_aim         4              4     1.000        0.510        1.000          0.0          0.0
+    full text                   fungus_source         4              4     0.750        0.301        0.954          0.0          0.0
+    full text                        language         4              4     0.750        0.301        0.954          0.0          0.0
+    full text                 uncultured_taxa         4              4     1.000        0.510        1.000          0.0          0.0
+    full text                strain_variation         4              4     0.750        0.301        0.954          0.0          0.0
+    full text           sterilisation_checked         4              4     1.000        0.510        1.000          0.0          0.0
+    full text                           biome         4              4     0.250        0.046        0.699          0.0          0.0
+    full text                         n_pairs         4              4     0.750        0.301        0.954          0.0          0.0
+    full text      method: culture_sterilised         4              4     1.000        0.510        1.000          NaN          NaN
+    full text    method: microscopy_in_tissue         4              4     0.500        0.150        0.850          NaN          NaN
+    full text       method: direct_sequencing         4              4     1.000        0.510        1.000          NaN          NaN
+    full text   method: isolate_id_sequencing         4              4     1.000        0.510        1.000          NaN          NaN
+    full text method: resynthesis_inoculation         4              4     0.750        0.301        0.954          NaN          NaN
+
+== false positive / negative ==
+ {'papers_marked_negative': 3, 'model_interactions_in_negative_papers': 36, 'model_only_pairs': 19, 'human_only_pairs': 4}

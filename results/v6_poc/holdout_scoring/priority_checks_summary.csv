@@ -1,0 +1,7 @@
+arm,check,stage,n,agree,bea_named,model_named,model_named_bea_not,bea_named_model_not,both_named_diff_country,bea_values,model_values
+"hold-out (as arm 7, Qwen2.5-32B)",country_named,abstract,8,7,2.0,3.0,1.0,0.0,0.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",country_named,full text,4,2,2.0,4.0,2.0,0.0,0.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",text_status,abstract,9,8,,,,,,"{'complete': 8, 'not_fungus_in_plant_study': 1}","{'complete': 7, 'not_fungus_in_plant_study': 2}"
+"hold-out (as arm 7, Qwen2.5-32B)",text_status,full text,6,6,,,,,,"{'complete': 4, 'not_fungus_in_plant_study': 1, 'review_or_compilation': 1}","{'complete': 4, 'not_fungus_in_plant_study': 1, 'review_or_compilation': 1}"
+"hold-out (as arm 7, Qwen2.5-32B)",ubiquity_claim,abstract,8,8,,,,,,{'no': 8},{'no': 8}
+"hold-out (as arm 7, Qwen2.5-32B)",ubiquity_claim,full text,4,4,,,,,,{'no': 4},{'no': 4}

@@ -1,0 +1,7 @@
+reading_stage,field,n,human_stated,model_stated,both_stated,accuracy_where_both,any_overlap_where_both
+abstract,country (exact set),8,2.0,8.0,2,1.0,1.0
+abstract,coordinates given,8,,,8,1.0,
+abstract,Q8 location status,8,,,8,0.75,
+full text,country (exact set),4,2.0,4.0,2,0.5,0.5
+full text,coordinates given,4,,,4,1.0,
+full text,Q8 location status,4,,,4,0.25,

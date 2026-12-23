@@ -1,0 +1,29 @@
+arm,reading_stage,field,n_papers,both_answered,accuracy,accuracy_lo,accuracy_hi,human_blank,model_blank
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,q1,8,8,0.875,0.529,0.978,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,primary_aim,8,8,0.75,0.409,0.929,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,fungus_source,8,8,0.625,0.306,0.863,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,language,8,8,1.0,0.676,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,uncultured_taxa,8,8,1.0,0.676,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,strain_variation,8,8,1.0,0.676,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,sterilisation_checked,8,8,0.75,0.409,0.929,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,biome,8,8,0.625,0.306,0.863,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,n_pairs,8,8,0.875,0.529,0.978,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,method: culture_sterilised,8,7,1.0,0.646,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,method: microscopy_in_tissue,8,7,1.0,0.646,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,method: direct_sequencing,8,7,0.714,0.359,0.918,,
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,method: isolate_id_sequencing,8,7,0.857,0.487,0.974,,
+"hold-out (as arm 7, Qwen2.5-32B)",abstract,method: resynthesis_inoculation,8,7,1.0,0.646,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",full text,q1,4,4,1.0,0.51,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,primary_aim,4,4,1.0,0.51,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,fungus_source,4,4,0.75,0.301,0.954,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,language,4,4,0.75,0.301,0.954,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,uncultured_taxa,4,4,1.0,0.51,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,strain_variation,4,4,0.75,0.301,0.954,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,sterilisation_checked,4,4,1.0,0.51,1.0,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,biome,4,4,0.25,0.046,0.699,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,n_pairs,4,4,0.75,0.301,0.954,0.0,0.0
+"hold-out (as arm 7, Qwen2.5-32B)",full text,method: culture_sterilised,4,4,1.0,0.51,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",full text,method: microscopy_in_tissue,4,4,0.5,0.15,0.85,,
+"hold-out (as arm 7, Qwen2.5-32B)",full text,method: direct_sequencing,4,4,1.0,0.51,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",full text,method: isolate_id_sequencing,4,4,1.0,0.51,1.0,,
+"hold-out (as arm 7, Qwen2.5-32B)",full text,method: resynthesis_inoculation,4,4,0.75,0.301,0.954,,

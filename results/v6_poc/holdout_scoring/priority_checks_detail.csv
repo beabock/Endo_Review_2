@@ -1,0 +1,40 @@
+arm,row_id,stage,check,bea,model,agree,bea_named,model_named
+"hold-out (as arm 7, Qwen2.5-32B)",D026a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D026a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D026a,abstract,country_named,not stated,not_stated,True,False,False
+"hold-out (as arm 7, Qwen2.5-32B)",D027b,full text,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D027b,full text,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D027b,full text,country_named,not stated; South China Sea,China,True,True,True
+"hold-out (as arm 7, Qwen2.5-32B)",D028a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D028a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D028a,abstract,country_named,not stated,not_stated,True,False,False
+"hold-out (as arm 7, Qwen2.5-32B)",D029a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D029a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D029a,abstract,country_named,not stated,Oregon; California,False,False,True
+"hold-out (as arm 7, Qwen2.5-32B)",D030b,full text,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D031a,abstract,text_status,complete,not_fungus_in_plant_study,False,,
+"hold-out (as arm 7, Qwen2.5-32B)",D031a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D031a,abstract,country_named,Tanzania,Tanzania,True,True,True
+"hold-out (as arm 7, Qwen2.5-32B)",D032b,full text,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D032b,full text,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D032b,full text,country_named,Brazil,Brazil,True,True,True
+"hold-out (as arm 7, Qwen2.5-32B)",D033a,abstract,text_status,not_fungus_in_plant_study,not_fungus_in_plant_study,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D034b,full text,text_status,review_or_compilation,review_or_compilation,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D035a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D035a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D035a,abstract,country_named,China,China,True,True,True
+"hold-out (as arm 7, Qwen2.5-32B)",D036b,full text,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D036b,full text,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D036b,full text,country_named,not stated,Canada,False,False,True
+"hold-out (as arm 7, Qwen2.5-32B)",D037a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D037a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D037a,abstract,country_named,not stated,not_stated,True,False,False
+"hold-out (as arm 7, Qwen2.5-32B)",D038b,full text,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D038b,full text,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D038b,full text,country_named,not stated,Indonesia,False,False,True
+"hold-out (as arm 7, Qwen2.5-32B)",D039a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D039a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D039a,abstract,country_named,not stated,not_stated,True,False,False
+"hold-out (as arm 7, Qwen2.5-32B)",D040a,abstract,text_status,complete,complete,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D040a,abstract,ubiquity_claim,no,no,True,,
+"hold-out (as arm 7, Qwen2.5-32B)",D040a,abstract,country_named,not stated,not_stated,True,False,False

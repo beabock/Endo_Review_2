@@ -21,7 +21,9 @@ Scope decisions live in `NPH_resubmission_checklist.md`; per-task plans in `NPH_
 - Result: neither model met the rule, so Qwen2.5-32B stays (`v6_poc_results.md` section 14).
 - Hold-out check prepared: list of the 15 rows, `--holdout` option in the DEV scorer, pass conditions fixed in advance.
   Scorers no longer crash on a paper for which a model lists no pairs.
-- To do: hold-out run, then freeze.
+- Hold-out run done once: all pass conditions met (`v6_poc_results.md` section 15). No changes made from it.
+- Pair F1 skips papers with no reference pairs. For TEST, report it with and without them.
+- To do: freeze, then the single TEST run.
 
 ## 2026-12-22: v6 pipeline 0.4 and schema poc3 (paper-level fields, after arm 5)
 - `score_groundtruth.py` skipped the "sequenced a cultured fungal isolate" column in workbooks that use that
